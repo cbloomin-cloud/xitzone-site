@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Xitzone website — V.14 "XZ/OS" + The Higher Self -->
+<!-- Xitzone website — V.15 "XZ/OS" + desktop buddy + guestbook -->
 <title>Xitzone | Caydrick Bloomquist, Performance Coach</title>
 <meta name="description" content="Performance coach Caydrick Bloomquist. Free 8-week training programs matched to the gym you train in: hybrid, strength, EMOM and Tabata, threshold running, triphasic and tactical. Plus WARP neuro performance coaching and a gym design journal.">
 <meta property="og:title" content="Xitzone | Caydrick Bloomquist, Performance Coach">
@@ -256,6 +256,41 @@ details.warm li{margin:3px 0 3px 18px}
 .mail textarea{flex:1;min-height:150px}
 .mail .bar{padding:2px}
 
+/* ---------- Guestbook ---------- */
+.gbspark{animation:spark 1.6s steps(2) infinite}@keyframes spark{50%{color:#B8432A;box-shadow:0 0 0 2px #F2C14E}}
+@media (prefers-reduced-motion:reduce){.gbspark{animation:none}}
+.win[data-id=guestbook]{display:flex;flex-direction:column}
+.gbtabs{display:flex;gap:4px;align-items:center;padding:6px 6px 0}.gbtabs .btn.on{font-weight:700;background:#fff}
+#gbcount{margin-left:auto;font-size:11px;color:#55524E}
+.gb{flex:1;min-height:0;overflow:auto;background:#FBF8F1;padding:10px 12px;background-image:repeating-linear-gradient(#FBF8F1 0 23px,#E7DFCF 23px 24px)}
+.gbe{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed #C9C4B8}
+.gbav{width:60px;height:60px;image-rendering:pixelated;border:2px solid #26231F}
+.gbh{font-size:11.5px;color:#55524E}.gbh b{color:#141414;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.gbb p{margin:3px 0 6px;font-size:13.5px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.gbbadge{display:inline-block;font:700 9.5px/1 var(--px,monospace);padding:4px 6px;background:#26231F;color:#F2C14E;letter-spacing:.06em}
+.gbbadge.b-box{background:#B8432A;color:#fff}.gbbadge.b-yet{background:#3E5670;color:#fff}.gbbadge.b-week8{background:#F2C14E;color:#141414}.gbbadge.b-visit{background:#C9C4B8;color:#26231F}
+.gbdood{display:block;margin-top:6px;width:180px;max-width:100%;border:2px solid #26231F;image-rendering:auto}
+.gbreply{margin-top:6px;padding:6px 8px;background:#fff;border-left:3px solid #B8432A;font-size:12.5px}
+.gbtools{display:flex;gap:4px;margin-top:6px}.gbtools .btn{font-size:11px;padding:2px 8px}
+.gbempty{color:#55524E;text-align:center;margin:30px 0}
+#gbmore{margin:10px auto 0;display:block}
+#gbsign{display:flex;flex-direction:column;gap:10px;background:#FBF8F1}
+.gbrow{display:grid;grid-template-columns:150px 1fr;gap:12px}
+.gbavbox{display:flex;flex-direction:column;align-items:center;gap:6px}#gbavc{width:96px;height:96px;image-rendering:pixelated;border:2px solid #26231F}
+.gbavbtns{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%}.gbavbtns .btn{font-size:11px;padding:2px 4px}
+.gbfields{display:flex;flex-direction:column;gap:8px}.gbfields label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700}
+.gbfields input,.gbfields textarea{font:13px Tahoma,Verdana,sans-serif;padding:5px;border:2px inset #DDD;background:#fff;resize:vertical}
+.gbfields small{font-weight:400;color:#55524E}
+.gbbadges{border:2px groove #DDD;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px}.gbbadges legend{font-weight:700;font-size:12px}
+.gbdl{font-size:12px}.gbhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.gbsend{display:flex;align-items:center;gap:10px;font-size:12.5px}#gbout{color:#6E2414;font-weight:700}
+@media (max-width:720px){.gbrow{grid-template-columns:1fr}}
+/* ---------- XZ Kart ---------- */
+.kart{background:#141414;display:flex;flex-direction:column;gap:6px;padding:6px;overflow:hidden}
+#kc{width:100%;height:auto;aspect-ratio:16/10;image-rendering:pixelated;background:#000;outline:none;touch-action:none;cursor:default;max-height:calc(100% - 34px);object-fit:contain}
+.kbar{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#C9C4B8;font-size:11px;flex-wrap:wrap}
+.kbar b{color:#F2C14E}.kmob{display:none}
+@media (hover:none){.kmob{display:inline}}
 /* ---------- XZ Paint ---------- */
 .paint{display:grid;grid-template-columns:62px 1fr;gap:4px;height:100%;min-height:0}
 .ptools{display:flex;flex-direction:column;gap:3px;padding:3px;background:var(--face)}
@@ -324,7 +359,8 @@ details.warm li{margin:3px 0 3px 18px}
 #shut p{font:700 clamp(18px,3vw,28px)/1.3 var(--px);color:var(--rust)}
 #shut small{display:block;margin-top:14px;font:400 18px var(--term);color:#8C867A}
 #saver{padding:0;background:transparent}
-#saver.nocur,#saver.nocur canvas{cursor:none}
+#saver.buddy{cursor:default}
+.ic.pick span{background:var(--rust);text-shadow:none}.ic.pick{border-color:#F3EFE8}
 #saver canvas{width:100%;height:100%;display:block}
 .sm-items .feat{font-weight:700;flex-wrap:wrap;column-gap:10px}
 .sm-items .feat small{flex-basis:100%;padding-left:34px;margin-top:-4px;font-weight:400;font-size:11px;opacity:.75}
@@ -379,6 +415,8 @@ details.warm li{margin:3px 0 3px 18px}
     <symbol id="i-xz" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="0" y="0" width="16" height="16" fill="#141414"/><rect x="2" y="3" width="2" height="2" fill="#F3EFE8"/><rect x="4" y="5" width="2" height="2" fill="#F3EFE8"/><rect x="6" y="7" width="2" height="2" fill="#F3EFE8"/><rect x="4" y="9" width="2" height="2" fill="#F3EFE8"/><rect x="2" y="11" width="2" height="2" fill="#F3EFE8"/><rect x="8" y="3" width="6" height="2" fill="#B8432A"/><rect x="10" y="5" width="2" height="2" fill="#B8432A"/><rect x="8" y="7" width="2" height="2" fill="#B8432A"/><rect x="8" y="9" width="2" height="2" fill="#B8432A"/><rect x="8" y="11" width="6" height="2" fill="#B8432A"/></symbol>
     <symbol id="i-info" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="14" fill="#26231F"/><rect x="1" y="3" width="14" height="10" fill="#26231F"/><rect x="2" y="3" width="12" height="10" fill="#B8432A"/><rect x="4" y="2" width="8" height="12" fill="#B8432A"/><rect x="7" y="4" width="2" height="2" fill="#fff"/><rect x="7" y="7" width="2" height="5" fill="#fff"/></symbol>
     <symbol id="i-paint" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="12" height="11" fill="#26231F"/><rect x="2" y="4" width="10" height="9" fill="#F3EFE8"/><rect x="3" y="5" width="2" height="2" fill="#B8432A"/><rect x="6" y="5" width="2" height="2" fill="#3E5670"/><rect x="9" y="5" width="2" height="2" fill="#F2C14E"/><rect x="3" y="8" width="2" height="2" fill="#5E8C3A"/><rect x="6" y="8" width="2" height="2" fill="#A9D8DE"/><rect x="11" y="0" width="2" height="2" fill="#8C867A"/><rect x="10" y="2" width="2" height="2" fill="#8C867A"/><rect x="9" y="4" width="2" height="2" fill="#B8432A"/><rect x="13" y="1" width="2" height="2" fill="#8A3A23"/><rect x="12" y="3" width="2" height="2" fill="#8A3A23"/></symbol>
+    <symbol id="i-kart" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="3" fill="#4A3426"/><rect x="6" y="2" width="4" height="1" fill="#3E5670"/><rect x="7" y="4" width="2" height="2" fill="#D9A27E"/><rect x="3" y="7" width="10" height="4" fill="#B8432A"/><rect x="4" y="6" width="8" height="1" fill="#B8432A"/><rect x="6" y="8" width="4" height="1" fill="#F2C14E"/><rect x="1" y="10" width="4" height="4" fill="#141414"/><rect x="11" y="10" width="4" height="4" fill="#141414"/><rect x="2" y="11" width="2" height="2" fill="#8C867A"/><rect x="12" y="11" width="2" height="2" fill="#8C867A"/><rect x="0" y="14" width="16" height="1" fill="#F3EFE8"/></symbol>
+    <symbol id="i-book" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="14" fill="#6E2414"/><rect x="3" y="1" width="11" height="13" fill="#B8432A"/><rect x="3" y="14" width="11" height="1" fill="#F3EFE8"/><rect x="5" y="4" width="7" height="3" fill="#F3EFE8"/><rect x="6" y="5" width="5" height="1" fill="#26231F"/><rect x="2" y="1" width="1" height="14" fill="#26231F"/><rect x="8" y="9" width="1" height="1" fill="#F2C14E"/><rect x="7" y="10" width="3" height="1" fill="#F2C14E"/><rect x="8" y="11" width="1" height="1" fill="#F2C14E"/></symbol>
     <symbol id="i-power" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="7" fill="#B8432A"/><rect x="4" y="3" width="2" height="2" fill="#26231F"/><rect x="10" y="3" width="2" height="2" fill="#26231F"/><rect x="2" y="5" width="2" height="6" fill="#26231F"/><rect x="12" y="5" width="2" height="6" fill="#26231F"/><rect x="4" y="11" width="2" height="2" fill="#26231F"/><rect x="10" y="11" width="2" height="2" fill="#26231F"/><rect x="6" y="13" width="4" height="2" fill="#26231F"/></symbol>
     <symbol id="i-net" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="5" width="6" height="5" fill="#26231F"/><rect x="2" y="6" width="4" height="3" fill="#B9E08A"/><rect x="9" y="3" width="6" height="5" fill="#26231F"/><rect x="10" y="4" width="4" height="3" fill="#B9E08A"/><rect x="3" y="10" width="2" height="3" fill="#26231F"/><rect x="11" y="8" width="2" height="5" fill="#26231F"/><rect x="3" y="12" width="10" height="1" fill="#26231F"/></symbol>
   </defs>
@@ -401,6 +439,8 @@ details.warm li{margin:3px 0 3px 18px}
     <button class="ic" data-open="agent"><svg><use href="#i-bot"/></svg><span>XZ-1 Agent</span></button>
     <a class="ic" href="portal/" style="text-decoration:none"><svg><use href="#i-key"/></svg><span>Client Login</span></a>
     <button class="ic" data-open="paint"><svg><use href="#i-paint"/></svg><span>XZ Paint</span></button>
+    <button class="ic" data-open="kart"><svg><use href="#i-kart"/></svg><span>XZ Kart</span></button>
+    <button class="ic" data-open="guestbook"><svg><use href="#i-book"/></svg><span>Guestbook</span></button>
     <button class="ic" data-open="trash"><svg><use href="#i-trash"/></svg><span>Comfort Zone</span></button>
   </nav>
 
@@ -419,7 +459,7 @@ details.warm li{margin:3px 0 3px 18px}
           <div class="kicker">Caydrick Bloomquist &middot; Performance Coach</div>
           <h1>Exit the<br><em>comfort zone.</em></h1>
           <p>Free 8-week training programs matched to the gym you actually train in, plus a journal on gym design, trends and what's next in the industry.</p>
-          <div class="cta"><button class="btn primary" data-open="programs">Find your free program</button><button class="btn" data-open="agent">Ask XZ-1</button><button class="btn" data-open="warp">Explore WARP</button></div>
+          <div class="cta"><button class="btn primary" data-open="programs">Find your free program</button><button class="btn" data-open="agent">Ask XZ-1</button><button class="btn" data-open="warp">Explore WARP</button><button class="btn gbspark" data-gbsign>&#10022; Sign my guestbook!</button></div>
         </div>
         <div class="grid4">
           <button class="tile" data-open="programs"><h3><svg><use href="#i-folder"/></svg>Free programs</h3><p>Seven 8-week programs. Pick where you train, get 8 weeks built for that room.</p><u>Open folder &rsaquo;</u></button>
@@ -434,7 +474,7 @@ details.warm li{margin:3px 0 3px 18px}
             <div class="ring">&#9668; <button data-ring="-1">prev</button> | Performance Webring | <button data-ring="1">next</button> &#9658;</div>
             <span class="badge88"><b>8</b>WEEKS<br>FREE</span>
           </div>
-          <p>Xitzone LLC provides general fitness education and coaching, not medical advice. Free programs are for healthy adults of all fitness levels; check with a healthcare provider before starting a new program. Individual results vary. Opinions are my own and do not represent Johnson Commercial Fitness, lululemon or any other brand. &copy; 2026 Xitzone LLC &middot; V.14</p>
+          <p>Xitzone LLC provides general fitness education and coaching, not medical advice. Free programs are for healthy adults of all fitness levels; check with a healthcare provider before starting a new program. Individual results vary. Opinions are my own and do not represent Johnson Commercial Fitness, lululemon or any other brand. &copy; 2026 Xitzone LLC &middot; V.15</p>
         </div>
       </div>
     </div>
@@ -619,6 +659,35 @@ details.warm li{margin:3px 0 3px 18px}
     </div>
     <div class="status"><span id="ptool-s">Pencil</span><span id="pxy">0, 0</span><span>720 x 460</span></div>
   </section>
+  <section class="win" data-id="kart" data-icon="i-kart" data-title="XZ Kart: Comfort Zone Grand Prix" data-w="700" data-h="540" data-x="c" data-y="30" aria-label="XZ Kart racing game">
+    <div class="wb kart">
+      <canvas id="kc" width="640" height="400" tabindex="0" aria-label="Race: arrow keys or WASD to drive, Space to use your item"></canvas>
+      <div class="kbar"><span><b>&#8593;</b> gas &nbsp;<b>&#8592; &#8594;</b> steer &nbsp;<b>Space</b> item &nbsp;<span class="kmob">Phone: hold left or right side to steer, gas is automatic.</span></span><span><button class="btn" id="kitem">Use item</button> <button class="btn" id="kreset">Restart</button></span></div>
+    </div>
+    <div class="status"><span>3 laps &middot; Cayd vs Master Kettle, XZ-1 and the Inner Critic</span><span>Item boxes: ? on the track</span></div>
+  </section>
+  <section class="win" data-id="guestbook" data-icon="i-book" data-title="Guestbook.exe" data-w="640" data-h="580" data-x="c" data-y="40" aria-label="Guestbook">
+    <div class="gbtabs"><button class="btn on" data-gbtab="read">Read the book</button><button class="btn" data-gbtab="sign">Sign it</button><span id="gbcount"></span></div>
+    <div class="wb in gb">
+      <div id="gbread"><div id="gblist"></div><button class="btn" id="gbmore" hidden>Older entries &raquo;</button></div>
+      <form id="gbsign" hidden autocomplete="off">
+        <div class="gbrow">
+          <div class="gbavbox"><canvas id="gbavc" width="96" height="96"></canvas>
+            <div class="gbavbtns"><button type="button" class="btn" data-av="0">Hair</button><button type="button" class="btn" data-av="1">Band</button><button type="button" class="btn" data-av="2">Shirt</button><button type="button" class="btn" data-av="3">Skin</button><button type="button" class="btn" data-av="4">Style</button><button type="button" class="btn" id="gbrand">Random</button></div></div>
+          <div class="gbfields">
+            <label>Name<input name="name" maxlength="40" required placeholder="Jordan"></label>
+            <label>Where you train<input name="where" maxlength="40" placeholder="Denver, CO / Fire Station 8 / my garage"></label>
+            <label>Message <small><span id="gbleft">280</span> left</small><textarea name="msg" id="gbmsg" maxlength="280" rows="3" required placeholder="Did week 1 of Threshold Run. Lungs on fire."></textarea></label>
+          </div>
+        </div>
+        <fieldset class="gbbadges"><legend>Proof of exit</legend><label><input type="radio" name="badge" value="first"> FIRST REP TAKEN</label><label><input type="radio" name="badge" value="box"> LEFT THE BOX</label><label><input type="radio" name="badge" value="yet"> SAID &quot;YET&quot;</label><label><input type="radio" name="badge" value="week8"> WEEK 8 FINISHER</label><label><input type="radio" name="badge" value="visit" checked> JUST VISITING</label></fieldset>
+        <label class="gbdl"><input type="checkbox" name="doodle" id="gbdoodle"> <span id="gbdoodlenote">Attach my XZ Paint doodle</span></label>
+        <input name="website" tabindex="-1" autocomplete="off" class="gbhp" aria-hidden="true">
+        <div class="gbsend"><button class="btn primary" id="gbgo">Sign the guestbook</button><span id="gbout" role="status"></span></div>
+      </form>
+    </div>
+    <div class="status"><span id="gbstatus">Be nice. Cayd reads every one.</span><span>No links. Public.</span></div>
+  </section>
 
   <!-- ===== Comfort zone (trash) ===== -->
   <section class="win" data-id="trash" data-icon="i-trash" data-title="Comfort Zone" data-w="420" data-x="c" data-y="c" aria-label="Comfort zone">
@@ -641,10 +710,12 @@ details.warm li{margin:3px 0 3px 18px}
     <button data-open="watch" role="menuitem"><svg><use href="#i-tv"/></svg>The Weekly Rep</button>
     <button data-open="about" role="menuitem"><svg><use href="#i-id"/></svg>About Me</button>
     <button data-open="paint" role="menuitem"><svg><use href="#i-paint"/></svg>XZ Paint</button>
+    <button data-open="kart" role="menuitem"><svg><use href="#i-kart"/></svg>XZ Kart</button>
+    <button data-open="guestbook" role="menuitem"><svg><use href="#i-book"/></svg>Guestbook</button>
     <button data-open="contact" role="menuitem"><svg><use href="#i-mail"/></svg>Contact</button>
     <hr>
     <button data-open="agent" role="menuitem"><svg><use href="#i-bot"/></svg>Ask XZ-1</button>
-    <button id="watch-skit" role="menuitem"><svg><use href="#i-tv"/></svg>Watch: The Higher Self</button>
+    <button id="watch-skit" role="menuitem"><svg><use href="#i-tv"/></svg>Let Cayd use your computer</button>
     <hr>
     <button id="shutdown" role="menuitem"><svg><use href="#i-power"/></svg>Shut Down...</button>
   </div>
@@ -1232,7 +1303,9 @@ const INTENTS = [
   [/youtube|video|watch|weekly rep|channel/, () => { openWin("watch"); say("Now playing The Weekly Rep."); }],
   [/about|who|cayd|caydrick|bio|coach\b|photo|picture/, () => { openWin("about"); say("Here's Cayd. Photos are in the viewer on the left."); }],
   [/contact|email|hire|talk|message|reach|price|cost|coaching/, () => { openWin("contact"); say("Message window's open. Pricing and coaching questions go straight to Cayd."); }],
-  [/paint|draw|art|sketch/, () => { openWin("paint"); say("XZ Paint is open. Make something, then download it or send it to Cayd."); }],
+  [/guest ?book|\bsign (it|the|your)\b/, () => { openWin("guestbook", { sign: true }); say("The guestbook is open. Pick your pixel look and leave your mark."); }],
+  [/\b(race|racing|kart|go-?kart|video ?game|play a game)\b/, () => { openWin("kart"); say("XZ Kart is open. Beat the Inner Critic. Arrows to drive, Space for items."); }],
+  [/\b(paint|draw|drawing|sketch|doodle)\b/, () => { openWin("paint"); say("XZ Paint is open. Make something, then download it or send it to Cayd."); }],
   [/login|portal|client|sign in/, () => { say("Taking you to the client portal..."); setTimeout(() => (location.href = "portal/"), 700); }],
   [/comfort/, () => { openWin("trash"); say("Your comfort zone is in the bin. Empty it."); }],
   [/^(hi|hey|hello|yo|sup)\b/, () => say("Hey. Where do you train?", gymChips())],
@@ -1277,19 +1350,17 @@ async function boot() {
 $("#shutdown").onclick = () => { $("#startmenu").hidden = true; $("#shut").hidden = false; Object.keys(wins).forEach((k) => !wins[k].hidden && closeWin(k)); };
 $("#shut").onclick = async () => { $("#shut").hidden = true; await boot(); startDesktop(); };
 
-/* ============================================================ idle skit: THE HIGHER SELF
-   Plays after 5s without mouse movement (mouse/trackpad devices only). Any movement ends it;
-   it resumes where it left off next time. After the credits, idles go straight to the post-credits bounce. */
+/* ============================================================ idle buddy: CAYD USES YOUR COMPUTER
+   After 5s without mouse movement (mouse/trackpad devices only), pixel Cayd climbs out of the Start button
+   and starts doing things on the real desktop: opening real windows, painting on the real canvas, fixing the
+   computer's insides and talking to you through the glass. Any movement hands the computer back. */
 const SKC = $("#saver-c"), SKG = SKC.getContext("2d");
-const SK = { on: false, ch: 0, t0: 0, raf: 0, last: 0, start: [0, 0], manual: false, prevStart: 0, prevUntil: 0, done: false, interrupted: false, flash: 0, s: {} };
-try { const v = sessionStorage.getItem("xz_skit"); if (v === "done") SK.done = true; else if (v) { SK.ch = +v || 0; SK.interrupted = SK.ch > 0; } } catch (e) {}
 const K = { rust: "#B8432A", rustd: "#6E2414", pink: "#E8A894", lcd: "#B9E08A", bone: "#F3EFE8", ink: "#141414", face: "#E6E1D6", gray: "#8C867A", dk: "#26231F", gold: "#F2C14E" };
-const TOP = 50, BOTM = 112;
-let W = innerWidth, H = innerHeight, P = [], FT = [], shake = 0, HR = { x: 300, y: 200, vx: 230, vy: 170 };
+let W = innerWidth, H = innerHeight, P = [], FT = [];
 const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const cl = (x, a, b) => Math.max(a, Math.min(b, x));
-const once = (s, k, t, at, fn) => { if (t >= at && !s[k]) { s[k] = 1; fn(); } };
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const FAM = { px: "Silkscreen, monospace", term: "VT323, monospace", ui: "Tahoma, Verdana, sans-serif" };
 function font(px, fam = "px", w = 700) { SKG.font = `${w} ${px}px ${FAM[fam]}`; }
 function txt(s, x, y, { size = 16, fam = "px", col = K.bone, align = "center", base = "middle", w = 700, alpha = 1, shadow = 0 } = {}) {
@@ -1297,8 +1368,8 @@ function txt(s, x, y, { size = 16, fam = "px", col = K.bone, align = "center", b
   if (shadow) { g.fillStyle = "#000"; g.fillText(s, x + shadow, y + shadow); }
   g.fillStyle = col; g.fillText(s, x, y); g.restore();
 }
-function sprite(map, x, y, s, pal) {
-  const g = SKG, w = map[0].length, h = map.length;
+function sprite(map, x, y, s, pal, g = SKG) {
+  const w = map[0].length, h = map.length;
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const c = pal[map[j][i]]; if (!c) continue;
     g.fillStyle = c; g.fillRect(Math.round(x + (i - w / 2) * s), Math.round(y + (j - h / 2) * s), Math.ceil(s), Math.ceil(s));
@@ -1309,16 +1380,11 @@ function wrap(s, maxW) {
   for (const w of s.split(" ")) { const t = line ? line + " " + w : w; if (SKG.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
   if (line) out.push(line); return out;
 }
-function bev(x, y, w, h, inset) {
-  const g = SKG; g.fillStyle = inset ? K.dk : "#fff"; g.fillRect(x, y, w, 2); g.fillRect(x, y, 2, h);
-  g.fillStyle = inset ? "#fff" : K.dk; g.fillRect(x, y + h - 2, w, 2); g.fillRect(x + w - 2, y, 2, h);
-}
-function bubble(x, y, s, { alpha = 1, below = false, big = false } = {}) {
-  const g = SKG; g.save(); g.globalAlpha *= alpha; font(big ? 30 : 15, big ? "px" : "ui", 700);
-  const lines = wrap(s, 250), lh = big ? 34 : 19;
-  const w = Math.max(...lines.map((l) => g.measureText(l).width)) + 22, h = lines.length * lh + 14;
-  const bx = cl(x - w / 2, 8, W - w - 8), by = below ? y + 20 : y - h - 20, tx = cl(x, bx + 14, bx + w - 14);
-  g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(bx + 5, by + 5, w, h);
+function bubble(x, y, s) {
+  const g = SKG; g.save(); font(15, "ui", 700);
+  const lines = wrap(s, 260), lh = 19, w = Math.max(...lines.map((l) => g.measureText(l).width)) + 22, h = lines.length * lh + 14;
+  const below = y - h - 20 < 6, bx = cl(x - w / 2, 8, W - w - 8), by = below ? y + 130 : y - h - 20, tx = cl(x, bx + 14, bx + w - 14);
+  g.fillStyle = "rgba(0,0,0,.45)"; g.fillRect(bx + 5, by + 5, w, h);
   g.fillStyle = "#fff"; g.fillRect(bx, by, w, h); g.strokeStyle = K.ink; g.lineWidth = 2; g.strokeRect(bx, by, w, h);
   g.beginPath();
   if (below) { g.moveTo(tx - 8, by); g.lineTo(tx, by - 13); g.lineTo(tx + 8, by); } else { g.moveTo(tx - 8, by + h); g.lineTo(tx, by + h + 13); g.lineTo(tx + 8, by + h); }
@@ -1326,416 +1392,842 @@ function bubble(x, y, s, { alpha = 1, below = false, big = false } = {}) {
   g.fillStyle = K.ink; g.textAlign = "left"; g.textBaseline = "top"; lines.forEach((l, i) => g.fillText(l, bx + 11, by + 8 + i * lh));
   g.restore();
 }
-function says(list, t, pos) { for (const [a, b, who, s, big] of list) if (t >= a && t < b) bubble(pos[who][0], pos[who][1], s, { alpha: cl((t - a) / 0.15, 0, 1), big }); }
-function dialog(x, y, w, title, lines, btns = [], press = -1, alpha = 1) {
-  const g = SKG; g.save(); g.globalAlpha *= alpha; font(14, "ui", 400);
-  const L = lines.flatMap((l) => wrap(l, w - 66)), h = 36 + L.length * 19 + (btns.length ? 52 : 14);
-  g.fillStyle = "rgba(0,0,0,.4)"; g.fillRect(x + 9, y + 11, w, h);
-  g.fillStyle = K.face; g.fillRect(x, y, w, h); bev(x, y, w, h, false);
-  const gr = g.createLinearGradient(x, 0, x + w, 0); gr.addColorStop(0, K.rustd); gr.addColorStop(0.7, K.rust); gr.addColorStop(1, "#D06A4F");
-  g.fillStyle = gr; g.fillRect(x + 3, y + 3, w - 6, 21);
-  font(12, "ui", 700); g.fillStyle = "#fff"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(title, x + 9, y + 14);
-  g.fillStyle = K.face; g.fillRect(x + w - 22, y + 6, 16, 15); bev(x + w - 22, y + 6, 16, 15, false);
-  g.fillStyle = K.ink; g.textAlign = "center"; g.fillText("x", x + w - 14, y + 13);
-  g.fillStyle = K.rust; g.fillRect(x + 14, y + 36, 26, 26); g.fillStyle = "#fff"; g.fillRect(x + 25, y + 40, 4, 4); g.fillRect(x + 25, y + 47, 4, 11);
-  font(14, "ui", 400); g.fillStyle = K.ink; g.textAlign = "left"; g.textBaseline = "top"; L.forEach((l, i) => g.fillText(l, x + 52, y + 36 + i * 19));
-  const rects = [], bw = Math.min(150, (w - 30) / Math.max(1, btns.length) - 8), by = y + h - 40;
-  let bx = x + w / 2 - (btns.length * (bw + 8) - 8) / 2;
-  btns.forEach((b, i) => {
-    const p = i === press; g.fillStyle = K.face; g.fillRect(bx, by, bw, 28); bev(bx, by, bw, 28, p);
-    font(12, "ui", i === 0 ? 700 : 400); g.fillStyle = K.ink; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(b, bx + bw / 2 + (p ? 1 : 0), by + 14 + (p ? 1 : 0));
-    rects.push([bx, by, bw, 28]); bx += bw + 8;
-  });
-  g.restore(); return { h, rects };
-}
-const ARROW = ["k.........", "kk........", "kwk.......", "kwwk......", "kwwwk.....", "kwwwwk....", "kwwwwwk...", "kwwwwwwk..", "kwwwwkkkk.", "kwwkwk....", "kwk.kwk...", "kk...kwk..", "k.....kwk.", "......kk.."];
 const KETTLE = ["....aaaaaa....", "...a......a...", "..a........a..", "..a........a..", "...aaaaaaaa...", "..rrrrrrrrrr..", ".bbbbbbbbbbbb.", "bbbwwbbbbwwbbb", "bbbwkbbbbwkbbb", "bbbbbbbbbbbbbb", "bbbbwwwwwwbbbb", ".bbbwwwwwwbbb.", "..bbbwwwwbbb..", "...bbbwwbbb..."];
-const BOT = [".......rr.......", ".......gg.......", "...ffffffffff...", "...fkkkkkkkkf...", "..gfkllkkllkfg..", "..gfkllkkllkfg..", "..gfkkkkkkkkfg..", "...fkkrrrrkkf...", "...ffffffffff...", ".....rrrrrr.....", ".....rppppr.....", ".....rrrrrr....."];
-const BIN = ["......gggg......", "..gggggggggggg..", "..gggggggggggg..", "..ffffffffffff..", "..fkkffffffkkf..", "..ffkkffffkkff..", "..fwwkffffwwkf..", "..fwkkffffwkkf..", "..ffffffffffff..", "..fgfrrrrrrfgf..", "..fgrkkkkkkrgf..", "..fgfrrrrrrfgf..", "..fgffgffgffgf..", "..fgffgffgffgf..", "..fgffgffgffgf..", "..gggggggggggg.."];
 const CAYD_TOP = ["....hhhhhh....", "...hHhhhHhh...", "..hnnnnnnnnh..", "..hnnnnnnnnh..", "..hsssssssshh.", "..hsesssesshh.", "..hssssSssshh.", "..hhssmmsshhh.", "...hSssssShhh.", ".....sSSs..hh.", "..sstttttss...", ".sssttttttsss.", "ssSttttttttSss", "ss.tTttttTt.ss", "ss.tttttttt.ss", "Ss.tTttttTt.sS", "sx.tttttttt.xs", "ss.jjjjjjjj.ss", "...jjjjjjjj...", "...jjjJJjjj..."];
 const CAYD = [CAYD_TOP.concat(["...jjj..jjj...", "...jjj..jjj...", "...jJj..jJj...", "...jjj..jjj...", "..kkkk..kkkk..", "..wwww..wwww.."]),
   CAYD_TOP.concat(["..jjj....jjj..", "..jjj....jjj..", ".jJj......jJj.", ".jjj......jjj.", "kkkk......kkkk", "wwww......wwww"])];
+// arms-up pose for pull-ups / overhead press
+const CAYD_UP = ["ss..hhhhhh..ss", "ss.hHhhhHhh.ss", "sshnnnnnnnnhss", "sshnnnnnnnnhss", ".shsssssssshs.", ".shsesssesshs.", ".shssssSsssh..", "..hhssmmsshh..", "...hSssssSh...", ".....sSSs.....", "...stttttts...", "...tttttttt...", "...tttttttt...", "...tTttttTt...", "...tttttttt...", "...tTttttTt...", "...tttttttt...", "...jjjjjjjj...", "...jjjjjjjj...", "...jjjJJjjj...", "...jjj..jjj...", "...jjj..jjj...", "...jJj..jJj...", "...jjj..jjj...", "..kkkk..kkkk..", "..wwww..wwww.."];
 const CPAL = { h: "#4A3426", H: "#6B4A34", n: "#3E5670", s: "#D9A27E", S: "#B9805F", e: "#141414", m: "#8A4A3A", t: "#A9D8DE", T: "#86BCC4", j: "#6D7680", J: "#555D66", k: "#1A1A1A", w: "#E6E1D6", x: "#141414" };
-const PAL = { a: K.gray, r: K.rust, b: K.dk, w: "#fff", k: K.ink, f: K.face, g: K.gray, l: K.lcd, p: K.pink, c: K.rustd, d: K.rust, e: "#8A3A23" };
-
-function dim(a = 0.95) { SKG.fillStyle = `rgba(12,11,10,${a})`; SKG.fillRect(0, 0, W, H); }
-function world(t, a = 1) {
-  const g = SKG; g.save(); g.globalAlpha = a; const hz = H * 0.58;
-  const sky = g.createLinearGradient(0, 0, 0, hz); sky.addColorStop(0, "#120B10"); sky.addColorStop(0.6, "#4A1A14"); sky.addColorStop(1, "#D06A4F");
-  g.fillStyle = sky; g.fillRect(0, 0, W, hz);
-  g.fillStyle = K.pink; for (let i = 0; i < 70; i++) { if ((i + Math.floor(t * 3)) % 9) g.fillRect((i * 97.3) % W, (i * 53.7) % (hz * 0.55), 2, 2); }
-  const r = Math.min(W, H) * 0.17, sx = W * 0.5, sy = hz - r * 0.3;
-  g.save(); g.beginPath(); g.arc(sx, sy, r, 0, Math.PI * 2); g.clip();
-  const sg = g.createLinearGradient(0, sy - r, 0, sy + r); sg.addColorStop(0, K.gold); sg.addColorStop(1, K.rust); g.fillStyle = sg; g.fillRect(sx - r, sy - r, 2 * r, 2 * r);
-  g.fillStyle = "#4A1A14"; for (let i = 0; i < 7; i++) g.fillRect(sx - r, sy - r * 0.05 + i * r * 0.15, 2 * r, 1 + i * 1.7);
-  g.restore();
-  g.fillStyle = "#0F0A0A"; g.fillRect(0, hz, W, H - hz);
-  g.strokeStyle = "rgba(185,224,138,.42)"; g.lineWidth = 1; g.beginPath();
-  for (let i = -24; i <= 24; i++) { g.moveTo(W / 2 + i * 18, hz); g.lineTo(W / 2 + i * W * 0.11, H); }
-  const off = (t * 0.7) % 1; for (let k = 0; k < 16; k++) { const p = (k + off) / 16, yy = hz + (H - hz) * p * p; g.moveTo(0, yy); g.lineTo(W, yy); }
-  g.stroke(); g.restore();
-}
+const PAL = { a: K.gray, r: K.rust, b: K.dk, w: "#fff", k: K.ink, f: K.face, g: K.gray, l: K.lcd, p: K.pink, c: K.rustd, d: K.rust };
+const BUGSPR = [".k..k.", "..kk..", "krrrrk", ".rkrr.", "krrrrk", ".k..k."];
 function boom(x, y, n = 30, sp = 280, cols = [K.rust, K.pink, K.lcd, K.gold]) {
-  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = sp * (0.3 + Math.random()); P.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, life: 0.9 + Math.random() * 0.7, col: cols[i % cols.length], s: (3 + Math.random() * 4) | 0 }); }
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = sp * (0.3 + Math.random()); P.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, life: 0.8 + Math.random() * 0.6, col: cols[i % cols.length], s: (3 + Math.random() * 3) | 0 }); }
 }
-function wordBoom(x, y, list) { list.forEach((w, i) => { const a = -Math.PI / 2 + (i - (list.length - 1) / 2) * 0.42; P.push({ x, y, vx: Math.cos(a) * 340, vy: Math.sin(a) * 340, life: 2.4, col: K.bone, txt: w, s: 24 }); }); }
-function float(x, y, s, col = K.lcd, size = 18) { FT.push({ x, y, s, col, size, life: 1.2 }); }
+function float(x, y, s, col = K.gold, size = 16) { FT.push({ x, y, s, col, size, life: 1.3 }); }
 function stepFX(dt) {
   const g = SKG; P = P.filter((p) => (p.life -= dt) > 0);
-  for (const p of P) {
-    p.vy += 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-    if (p.txt) txt(p.txt, p.x, p.y, { size: p.s, fam: "term", w: 400, col: p.col, alpha: Math.min(1, p.life) });
-    else { g.globalAlpha = Math.min(1, p.life); g.fillStyle = p.col; g.fillRect(p.x, p.y, p.s, p.s); g.globalAlpha = 1; }
+  for (const p of P) { p.vy += 520 * dt; p.x += p.vx * dt; p.y += p.vy * dt; g.globalAlpha = Math.min(1, p.life * 1.5); g.fillStyle = p.col; g.fillRect(p.x, p.y, p.s, p.s); }
+  g.globalAlpha = 1; FT = FT.filter((f) => (f.life -= dt) > 0);
+  for (const f of FT) { f.y -= 45 * dt; txt(f.s, f.x, f.y, { size: f.size, col: f.col, alpha: Math.min(1, f.life * 1.6), shadow: 2 }); }
+}
+
+/* ---------- engine ---------- */
+const BS = 4; // sprite scale: 56 x 104 px
+const B = { on: false, exiting: false, manual: false, x: 0, y: 0, dir: 1, mode: "stand", say: null, tk: 0, raf: 0, last: 0, dt: 0, layer: null, items: [], prop: null, clipY: null, cleanups: [], start: [0, 0], started: 0, queue: [], lift: 0 };
+class Stop extends Error {}
+const live = (tk) => { if (tk !== B.tk || !B.on || B.exiting) throw new Stop(); };
+const nap = (ms, tk) => new Promise((res, rej) => setTimeout(() => (tk === B.tk && B.on && !B.exiting ? res() : rej(new Stop())), ms));
+const frame = (tk) => new Promise((res, rej) => requestAnimationFrame(() => (tk === B.tk && B.on && !B.exiting ? res() : rej(new Stop()))));
+const fx = (x) => cl(x, 34, W - 34), fy = (y) => cl(y, 112, H - 44);
+async function walk(x, y, tk, speed = 300) {
+  x = fx(x); y = fy(y); B.mode = "walk";
+  for (;;) {
+    await frame(tk);
+    const dx = x - B.x, dy = y - B.y, d = Math.hypot(dx, dy);
+    if (d < 3) { B.x = x; B.y = y; break; }
+    const st = Math.min(d, speed * B.dt); B.x += (dx / d) * st; B.y += (dy / d) * st; if (Math.abs(dx) > 1) B.dir = Math.sign(dx);
   }
-  FT = FT.filter((f) => (f.life -= dt) > 0);
-  for (const f of FT) { f.y -= 55 * dt; txt(f.s, f.x, f.y, { size: f.size, col: f.col, alpha: Math.min(1, f.life * 1.6), shadow: 2 }); }
+  B.mode = "stand";
 }
-function narr(lines, t) {
-  let cur = null; for (const l of lines) if (t >= l[0]) cur = l;
-  if (!cur) return;
-  const g = SKG, s = cur[1], n = Math.floor((t - cur[0]) * 48);
-  font(24, "term", 400); const bw = Math.min(W - 40, 820), L = wrap(s, bw - 40), h = L.length * 24 + 22, x = W / 2 - bw / 2, y = H - h - 18;
-  g.fillStyle = "rgba(0,0,0,.84)"; g.fillRect(x, y, bw, h); g.strokeStyle = "#3A3631"; g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, bw - 1, h - 1);
-  g.fillStyle = K.rust; g.fillRect(x, y, 4, h);
-  g.fillStyle = "#E7E2D6"; g.textAlign = "left"; g.textBaseline = "top";
-  let left = n; L.forEach((l, i) => { if (left > 0) g.fillText(l.slice(0, left), x + 20, y + 11 + i * 24); left -= l.length + 1; });
+async function talk(text, tk, ms) { B.say = text; await nap(ms ?? 1100 + text.length * 42, tk); B.say = null; await nap(160, tk); }
+async function tween(ms, tk, fn) { const t0 = performance.now(); for (;;) { await frame(tk); const p = Math.min(1, (performance.now() - t0) / ms); fn(p); if (p >= 1) return; } }
+async function dbl(el, tk) {
+  const r = el.getBoundingClientRect(); float(r.left + r.width / 2, r.top - 6, "click click", K.bone, 12);
+  el.classList.add("pick"); await nap(380, tk); el.classList.remove("pick");
 }
-const NAMES = ["", "THE ORDINARY WORLD", "THE CALL TO ADVENTURE", "REFUSAL OF THE CALL", "MEETING THE MENTOR", "CROSSING THE THRESHOLD", "TESTS, ALLIES, ENEMIES", "THE ORDEAL", "THE REWARD", "THE RETURN", "CREDITS", "POST-CREDITS"];
-function label(i, t) {
-  const g = SKG, s = i <= 9 ? `CH.${i}/9  ${NAMES[i]}` : NAMES[i]; font(12); const w = g.measureText(s).width + 20;
-  g.fillStyle = K.rust; g.fillRect(14, 14, w, 24); g.fillStyle = "#fff"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(s, 24, 27);
-  if (i <= 9 && t < 2) {
-    const a = t < 0.3 ? t / 0.3 : t > 1.5 ? (2 - t) / 0.5 : 1;
-    txt(`CHAPTER ${i}`, W / 2, H * 0.17, { size: 14, col: K.pink, alpha: a });
-    txt(NAMES[i], W / 2, H * 0.17 + 34, { size: Math.min(40, W / 20), col: K.bone, alpha: a, shadow: 3 });
-  }
-}
-function hint() { txt(SK.manual ? "THE HIGHER SELF  ·  click or press Esc to exit" : "THE HIGHER SELF  ·  move your mouse to exit", W - 14, W < 980 ? 52 : 27, { size: 18, fam: "term", w: 400, col: K.gray, align: "right" }); }
-// ---------- THE HIGHER SELF: cast, sets and helpers
-const GOLD = { h: "#C9902E", H: "#E8B85A", n: "#FFF1C1", s: "#F6D58A", S: "#E0B35E", e: "#6E4A12", m: "#B07A2A", t: "#FFF6D6", T: "#F2DFA0", j: "#E8C16E", J: "#D2A752", k: "#8A5A12", w: "#FFF6D6", x: "#6E4A12" };
-const GREY = { h: "#3A3836", H: "#4A4744", n: "#55524E", s: "#8C867A", S: "#6B665E", e: "#141414", m: "#3A3836", t: "#A8A298", T: "#8C867A", j: "#57524A", J: "#45413B", k: "#26231F", w: "#8C867A", x: "#26231F" };
-const CRITIC = ["...kkkkkkkk...", ".kkggggggggkk.", "kggggggggggggk", "kgkkggggggkkgk", "kggkkggggkkggk", "kggwkggggwkggk", "kggggggggggggk", "kgggggkkgggggk", "kggggkggkggggk", ".kggggggggggk.", "..kkk.kk.kkk.."];
-const LABELS = ["not a morning person", "not athletic", "too old to start", "I'll start Monday", "that's just how I am", "not a gym person"];
-const PS = () => Math.max(3.4, Math.min(6, H / 150));
-const headOf = (y, s = PS()) => y - 13 * s - 4;
-function aura(x, y, r, a = 1) {
-  const g = SKG, gr = g.createRadialGradient(x, y, 0, x, y, r);
-  gr.addColorStop(0, `rgba(242,193,78,${0.55 * a})`); gr.addColorStop(0.5, `rgba(242,193,78,${0.18 * a})`); gr.addColorStop(1, "rgba(242,193,78,0)");
-  g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
-}
-function person(x, y, { s = PS(), pal = CPAL, run = false, alpha = 1, glow = 0 } = {}) {
-  const g = SKG, fr = run ? Math.floor(SK.last / 160) % 2 : 0;
-  if (glow) aura(x, y, 20 * s, glow);
-  g.save(); g.globalAlpha *= alpha; sprite(CAYD[fr], x, y - (run && fr ? s : 0), s, pal); g.restore();
-}
-function lay() {
-  const wide = W >= 900;
-  return { wide, bx: wide ? W * 0.36 : W / 2, by: wide ? H * 0.5 : H * 0.6, bw: Math.min(wide ? W * 0.36 : W * 0.72, 420), bh: Math.min(H * 0.34, 280), mx: wide ? W * 0.8 : W / 2, my: wide ? H * 0.46 : H * 0.25 };
-}
-function box(cx, cy, w, h, { labels = 6, alpha = 1 } = {}) {
-  const g = SKG; g.save(); g.globalAlpha *= alpha;
-  g.fillStyle = "rgba(184,67,42,.10)"; g.fillRect(cx - w / 2, cy - h / 2, w, h);
-  g.setLineDash([9, 7]); g.strokeStyle = K.rust; g.lineWidth = 3; g.strokeRect(cx - w / 2, cy - h / 2, w, h); g.setLineDash([]);
-  font(11); const tw = g.measureText("COMFORT ZONE").width + 16;
-  g.fillStyle = K.rust; g.fillRect(cx - w / 2, cy - h / 2 - 22, tw, 20); g.fillStyle = "#fff"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("COMFORT ZONE", cx - w / 2 + 8, cy - h / 2 - 12);
-  const spots = [[-0.5, -0.2, -0.06], [0.5, 0.12, 0.05], [-0.15, 0.5, 0.03], [0.22, -0.5, -0.04], [-0.5, 0.32, 0.07], [0.5, -0.32, -0.05]];
-  for (let i = 0; i < labels; i++) {
-    const [rx, ry, rot] = spots[i]; g.save(); g.translate(cx + rx * w, cy + ry * h); g.rotate(rot);
-    font(12, "ui", 700); const lw = g.measureText(LABELS[i]).width + 14;
-    g.fillStyle = "#F2E6B8"; g.fillRect(-lw / 2, -11, lw, 22); g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(-lw / 2, 11, lw, 3);
-    g.fillStyle = K.ink; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(LABELS[i], 0, 1); g.restore();
-  }
+function ensureOpen(id) { const w = wins[id]; if (w.hidden) { openWin(id, { quiet: true }); B.cleanups.push(() => { if (!w.hidden) closeWin(id); }); } else focusWin(w); return w; }
+const ic = (id) => $(`.ic[data-open="${id}"]`);
+const headY = () => B.y - 26 * BS - 6;
+
+function drawCayd(g) {
+  const fr = B.mode === "walk" || B.mode === "run" ? Math.floor(B.last / 140) % 2 : 0;
+  const map = B.mode === "up" ? CAYD_UP : CAYD[fr];
+  const bob = B.mode === "run" && fr ? -BS : 0, cy = B.y - 13 * BS + bob - B.lift;
+  g.save();
+  if (B.clipY != null) { g.beginPath(); g.rect(0, 0, W, B.clipY); g.clip(); }
+  g.fillStyle = "rgba(0,0,0,.28)"; g.beginPath(); g.ellipse(B.x, B.y + 2, 22, 5, 0, 0, Math.PI * 2); g.fill();
+  g.translate(B.x, cy); if (B.dir < 0) g.scale(-1, 1);
+  sprite(map, 0, 0, BS, CPAL, g);
+  if (B.prop === "brush") { g.fillStyle = "#8A3A23"; g.fillRect(26, -6, 4, 30); g.fillStyle = B.brushCol || K.rust; g.fillRect(25, -14, 6, 9); }
+  if (B.prop === "kettle") { g.save(); g.translate(30, B.swing ? -40 : 10); sprite(KETTLE, 0, 0, 2.2, PAL, g); g.restore(); }
+  if (B.prop === "cloth") { g.fillStyle = "#A9D8DE"; g.fillRect(24 + Math.sin(B.last / 60) * 6, -40, 16, 12); }
   g.restore();
 }
-function mirror(x, y, t, a = 1) {
-  const g = SKG, s = PS() * 0.85, w = 14 * s + 40, h = 26 * s + 44;
-  g.save(); g.globalAlpha *= a;
-  g.fillStyle = K.face; g.fillRect(x - w / 2 - 6, y - h / 2 - 6, w + 12, h + 12); bev(x - w / 2 - 6, y - h / 2 - 6, w + 12, h + 12, false);
-  const gr = g.createLinearGradient(0, y - h / 2, 0, y + h / 2); gr.addColorStop(0, "#2B2A3A"); gr.addColorStop(1, "#141418");
-  g.fillStyle = gr; g.fillRect(x - w / 2, y - h / 2, w, h);
-  g.save(); g.beginPath(); g.rect(x - w / 2, y - h / 2, w, h); g.clip();
-  person(x, y + 4 + Math.sin(t * 2) * 3, { s, pal: GOLD, glow: 0.9, alpha: 0.55 + Math.sin(t * 3) * 0.2 });
-  g.fillStyle = "rgba(255,255,255,.08)"; g.beginPath(); g.moveTo(x - w / 2, y - h / 2); g.lineTo(x - w / 2 + 30, y - h / 2); g.lineTo(x - w / 2, y - h / 2 + 60); g.fill();
-  g.restore(); g.restore();
-  txt("FUTURE YOU", x, y + h / 2 + 22, { size: 12, col: K.gold, alpha: a });
-  return { top: y - h / 2 - 8 };
-}
-function bounceIn(h, dt, b, s = PS()) {
-  const hw = 7 * s, hh = 13 * s; let hx = 0, hy = 0;
-  h.x += h.vx * dt; h.y += h.vy * dt;
-  if (h.x < b.l + hw) { h.x = b.l + hw; h.vx = Math.abs(h.vx); hx = 1; } if (h.x > b.r - hw) { h.x = b.r - hw; h.vx = -Math.abs(h.vx); hx = 1; }
-  if (h.y < b.t + hh) { h.y = b.t + hh; h.vy = Math.abs(h.vy); hy = 1; } if (h.y > b.b - hh) { h.y = b.b - hh; h.vy = -Math.abs(h.vy); hy = 1; }
-  return hx + hy + (hx && hy ? 10 : 0);
-}
-const inBox = (L, k = 1) => ({ l: L.bx - (L.bw * k) / 2 + 6, r: L.bx + (L.bw * k) / 2 - 6, t: L.by - (L.bh * k) / 2 + 6, b: L.by + (L.bh * k) / 2 - 6 });
-const futureMsg = () => { const w = Math.min(400, W - 40); return { x: W / 2 - w / 2, y: H * 0.16, w }; };
-function drawFuture(press = -1, dy = 0) { const c = futureMsg(); return dialog(c.x, c.y + dy, c.w, "Message from: Future You", ["I'm out here, past the edge of the box.", "Come find me. Bring nothing but one rep."], ["Come find you", "Not today"], press); }
-function kettle(x, y, s = 6) { sprite(KETTLE, x, y, s, PAL); }
-
-const CH = [
-  { dur: 6, draw(t) {
-    dim(0.95);
-    const big = Math.min(80, W / 10), y0 = H * 0.36;
-    txt("XZ/OS PICTURES PRESENTS", W / 2, H * 0.22, { size: 24, fam: "term", w: 400, col: K.gray, alpha: cl(t / 0.8, 0, 1) });
-    if (t > 1) { const a = cl((t - 1) / 0.5, 0, 1); aura(W / 2, y0 + big * 0.5, big * 3, a * 0.7); txt("THE HIGHER", W / 2, y0, { size: big, col: K.bone, alpha: a, shadow: 4 }); txt("SELF", W / 2, y0 + big, { size: big, col: K.gold, alpha: a, shadow: 4 }); }
-    if (t > 2.2) txt("a hero's journey in 9 chapters", W / 2, y0 + big * 1.9, { size: 24, fam: "term", w: 400, col: K.pink, alpha: cl((t - 2.2) / 0.5, 0, 1) });
-    if (t > 3) txt("This could be anyone. Today, it's Cayd.", W / 2, y0 + big * 1.9 + 30, { size: 24, fam: "term", w: 400, col: K.bone, alpha: cl((t - 3) / 0.5, 0, 1) });
-    if (t > 4) txt(SK.manual ? "(click anytime to leave)" : "(move your mouse anytime to leave)", W / 2, y0 + big * 1.9 + 60, { size: 20, fam: "term", w: 400, col: K.gray, alpha: cl((t - 4) / 0.5, 0, 1) });
-  } },
-  { dur: 12, init(s) { const L = lay(); HR = { x: L.bx, y: L.by, vx: 150, vy: 115 }; s.days = 3650; },
-    draw(t, dt, s) {
-      dim(); const L = lay(); box(L.bx, L.by, L.bw, L.bh);
-      const hit = bounceIn(HR, dt, inBox(L));
-      if (hit) { s.days++; float(HR.x, headOf(HR.y), "bonk", K.gray, 12); }
-      person(HR.x, HR.y, { run: true });
-      txt(`DAYS IN THE BOX: ${s.days.toLocaleString()}`, W - 14, 84, { size: 20, fam: "term", w: 400, col: K.gray, align: "right" });
-      narr([[0.4, "Meet Cayd. Cayd lives in a box. It's not a bad box. It's warm, it's familiar, and nothing in it is ever hard."], [6.4, "The walls are made of labels. Sentences that start with \"I'm just not...\" Most limits aren't walls. They're labels."]], t);
-      label(1, t);
-    } },
-  { dur: 11, init(s) { s.fx = HR.x; s.fy = HR.y; },
-    draw(t, dt, s) {
-      dim(); const L = lay(); box(L.bx, L.by, L.bw, L.bh);
-      const e = ease(t / 1.4); HR.x = lerp(s.fx, L.bx, e); HR.y = lerp(s.fy, L.by, e);
-      person(HR.x, HR.y);
-      const m = t > 1.2 ? mirror(L.mx, L.my, t, cl((t - 1.2) / 0.8, 0, 1)) : null;
-      once(s, "ding", t, 1.2, () => float(L.mx, L.my - 120, "*shimmer*", K.gold, 14));
-      if (m) says([[2.6, 5.2, "g", "Hey. It's you. From later."], [5.4, 8.4, "g", "I'm waiting out here, past the edge of the box."]], t, { g: [L.mx, m.top] });
-      says([[8.6, 11, "c", "...wait. That's ME?"]], t, { c: [HR.x, headOf(HR.y)] });
-      narr([[0.4, "Then one day, Cayd noticed a reflection outside the box. Stronger. Calmer. Waiting."], [6, "That's the call. It usually shows up as a feeling: \"I think I could be more than this.\""]], t);
-      label(2, t);
-    } },
-  { dur: 14, init(s) { const L = lay(); HR.x = L.bx; HR.y = L.by; },
-    draw(t, dt, s) {
-      dim(); const L = lay(), k = t < 2.4 ? 1 : lerp(1, 0.62, ease((t - 2.4) / 6));
-      box(L.bx, L.by, L.bw * k, L.bh * k, { labels: 6 });
-      person(L.bx, L.by + (t > 2.4 ? ease((t - 2.4) / 1) * 6 : 0));
-      if (t < 2.4) {
-        const d = drawFuture(t > 2 ? 1 : -1), [bx, by, bw, bh] = d.rects[1], e = ease(t / 1.6);
-        sprite(ARROW, lerp(L.bx + 40, bx + bw * 0.55, e) + 7, lerp(L.by, by + bh * 0.6, e) + 10, 2, PAL);
-      }
-      once(s, "nt", t, 2.4, () => float(W / 2, H * 0.2, "NOT TODAY", K.gold, 22));
-      const cx = L.wide ? L.bx - L.bw / 2 - 90 : 70, cy = L.wide ? L.by - 30 : L.by - L.bh / 2 - 60;
-      if (t > 3) {
-        const a = cl((t - 3) / 0.5, 0, 1), cs = Math.max(4, PS() * 0.9);
-        SKG.save(); SKG.globalAlpha = a; sprite(CRITIC, cx, cy + Math.sin(t * 4) * 4, cs, { k: K.dk, g: "#6B665E", w: K.face }); SKG.restore();
-        txt("THE INNER CRITIC", cx, cy + 7 * cs + 14, { size: 11, col: K.gray, alpha: a });
-        says([[3.6, 5.6, "x", "Who do you think you are?"], [5.8, 7.8, "x", "People like you don't do that."], [8, 10, "x", "Remember last time?"], [10.2, 14, "x", "Stay. It's safe in here."]], t, { x: [cx + 40, cy - 6 * cs] });
-      }
-      narr([[0.3, "But the box was comfortable, and the reflection was a lot of work. So Cayd said: not today."], [4, "Enter the inner critic. Its job is to keep Cayd safe. Its method is to keep Cayd small."], [10, "And here's the sneaky part: a comfort zone you never stretch slowly gets smaller."]], t);
-      label(3, t);
-    } },
-  { dur: 17,
-    draw(t, dt, s) {
-      dim(); const L = lay(), k = 0.62; box(L.bx, L.by, L.bw * k, L.bh * k);
-      const stand = t > 14.6, py = L.by + (stand ? 0 : 6);
-      person(L.bx, py, { glow: t > 14.4 ? cl((t - 14.4) / 0.6, 0, 1) * 0.6 : 0 });
-      const ks = Math.max(5, Math.min(8, H / 110)), kx = L.bx + (L.bw * k) / 2 + 60, ky = lerp(-90, L.by - 60, ease(t / 1.7)) + Math.sin(t * 2.2) * 3;
-      SKG.strokeStyle = K.gray; SKG.lineWidth = 2; SKG.beginPath(); SKG.moveTo(kx, 0); SKG.lineTo(kx, ky - 7 * ks); SKG.stroke();
-      kettle(kx, ky, ks);
-      if (t > 1.7) txt("MASTER KETTLE · 24 KG", kx, ky + 7 * ks + 16, { size: 11, col: K.pink });
-      if (t > 13 && t < 14.4) { const p = ease((t - 13) / 1.2), sx = lerp(kx, L.bx, p), sy = lerp(ky, headOf(py), p) - Math.sin(p * Math.PI) * 50; SKG.fillStyle = K.gold; SKG.fillRect(sx - 26, sy - 10, 52, 20); txt("1 REP", sx, sy, { size: 10, col: K.ink }); }
-      once(s, "got", t, 14.4, () => { boom(L.bx, headOf(py), 24, 200); float(L.bx, headOf(py) - 20, "+1 REP", K.gold, 18); });
-      says([[1.9, 3.6, "k", "Get up, Cayd."], [3.8, 5.8, "c", "I'm not ready. I don't even believe I can."], [6, 8, "k", "Perfect. Belief comes second."], [8.2, 10.6, "k", "You don't think your way into a new identity. You rep your way in."], [10.8, 12.8, "k", "Every rep is a vote for who you're becoming."], [14.6, 17, "c", "Just one?"]], t, { k: [kx, ky - 7 * ks - 4], c: [L.bx - 40, headOf(py)] });
-      if (t > 15.4) bubble(kx, ky - 7 * ks - 4, "One. Then tomorrow, one more.");
-      narr([[0.3, "Every hero needs a mentor. This one is cast iron, with a beard."], [8.2, "Lesson one: confidence isn't something you wait to feel. It's evidence you collect, one rep at a time."]], t);
-      label(4, t);
-    } },
-  { dur: 13, init(s) { s.fell = 0; },
-    draw(t, dt, s) {
-      const L = lay(), cx = L.wide ? W * 0.3 : W * 0.5, cy = H * 0.48, base = Math.min(W, H) * 0.12;
-      const RING = [["COMFORT", K.rust], ["FEAR", "#D06A4F"], ["LEARNING", K.gold], ["GROWTH", K.lcd]];
-      const p = ease((t - 1) / 9), r3 = base * (1 + 3 * 0.62) * 1.25, px = cx + p * (r3 + 70), py = cy, dx = px - cx;
-      const out = dx > r3 * 0.98, fo = cl((dx - r3) / 50, 0, 1);
-      if (out) world(t, fo);
-      dim(out ? 0.95 - fo * 0.95 : 0.95);
-      RING.slice().reverse().forEach(([n, c], ri) => {
-        const i = 3 - ri, r = base * (1 + i * 0.62); SKG.strokeStyle = c; SKG.lineWidth = 3; SKG.setLineDash(i ? [] : [8, 6]);
-        SKG.beginPath(); SKG.ellipse(cx, cy, r * 1.25, r, 0, 0, Math.PI * 2); SKG.stroke(); SKG.setLineDash([]);
-        txt(n, cx, cy - r - 12, { size: 12, col: c, shadow: 2 });
-      });
-      const zone = [0, 1, 2].filter((i) => dx > base * (1 + i * 0.62) * 1.25).length;
-      once(s, "peel", t, 1.6, () => { LABELS.forEach((w, i) => P.push({ x: cx + (i - 2.5) * 40, y: cy - 30 + i * 12, vx: (Math.random() - 0.5) * 120, vy: -120, life: 2.4, col: "#F2E6B8", txt: w, s: 20 })); });
-      const shaky = zone === 1 || (zone === 2 && t < 6);
-      person(px + (shaky ? (Math.random() - 0.5) * 4 : 0), py, { run: t > 1 && t < 10, glow: zone >= 3 ? 0.6 : 0 });
-      if (out) txt("YOU ARE NOW LEAVING THE COMFORT ZONE. POPULATION: NOT YOU.", W / 2, H * 0.16, { size: 20, fam: "term", w: 400, col: K.gold, alpha: fo });
-      // the reframe card
-      if (t > 3.2 && t < 9.5) {
-        const flip = cl((t - 5.6) / 0.5, 0, 1), sc = Math.abs(Math.cos(flip * Math.PI)), word = flip < 0.5 ? "NERVOUS" : "EXCITED", col = flip < 0.5 ? "#D06A4F" : K.lcd;
-        SKG.save(); SKG.translate(px, headOf(py) - 24); SKG.scale(1, Math.max(0.05, sc)); SKG.fillStyle = "#000"; SKG.fillRect(-62, -14, 124, 28); SKG.strokeStyle = col; SKG.lineWidth = 2; SKG.strokeRect(-62, -14, 124, 28); txt(word, 0, 1, { size: 14, col }); SKG.restore();
-      }
-      txt(`ZONE: ${out ? "BEYOND" : ["COMFORT", "FEAR", "LEARNING", "GROWTH"][zone]}`, W - 14, 84, { size: 20, fam: "term", w: 400, col: K.bone, align: "right" });
-      narr([[0.3, "So Cayd took one step. The labels started peeling off. Then came the scary part."], [4.4, "Pro tip: nerves and excitement feel almost the same in the body. Cayd renamed the feeling. It helped."], [9.6, "Past fear is learning. Past learning is growth. Nobody gets to skip the middle."]], t);
-      label(5, t);
-    } },
-  { dur: 15, init(s) { s.votes = 0; s.st = {}; },
-    draw(t, dt, s) {
-      world(t); const sp = PS(), cx = Math.max(W * 0.26, 7 * sp + 20), cy = H * 0.46 + Math.sin(t * 2.4) * 8;
-      person(cx, cy, { run: true, glow: 0.3 });
-      const EX = [["I can't.", "I can't... yet."], ["I'm not a runner.", "I'm someone who runs."], ["I failed.", "I learned something."], ["This is too hard.", "Hard is the point."], ["What if I look dumb?", "Everyone starts as a beginner."], ["I'll start Monday.", "I'll start with one rep."]];
-      EX.forEach(([a, b], k) => {
-        const t0 = 1 + k * 1.9, st = s.st[k] || (s.st[k] = {}); if (t < t0 || st.dead) return;
-        const ew = Math.min(250, W * 0.4), contact = cx + 7 * sp + 14, ey = cy - 70 + ((k % 3) - 1) * 26;
-        let ex = W + 10 - (t - t0) * (W - contact) / 1.1;
-        if (ex <= contact && !st.hitT) { st.hitT = t; s.votes++; float(contact + ew / 2, ey - 10, "+1 VOTE", K.lcd, 18); boom(contact, ey + 30, 12, 160, [K.lcd, "#fff"]); }
-        if (st.hitT) { ex = contact; if (t - st.hitT > 0.9) { st.dead = 1; boom(ex + ew / 2, ey + 30, 26, 260); return; } }
-        dialog(ex, ey, ew, st.hitT ? "Rewritten by Cayd" : "Inner Critic", [st.hitT ? b : a]);
-        if (st.hitT) { SKG.fillStyle = K.lcd; SKG.fillRect(ex + 3, ey + 3, 6, 21); }
-      });
-      const bx = lerp(-60, cx - 7 * sp - 40, ease((t - 1.8) / 0.8)), by = cy - 13 * sp - 10 + Math.sin(t * 5) * 6;
-      if (t > 1.8) sprite(BOT, bx, by, 3.2, PAL);
-      says([[3.4, 5, "b", "Proof beats hype!"], [6.8, 8.4, "b", "That's a vote!"], [10.2, 12, "b", "Keep stacking!"], [12.6, 15, "b", "I'm a robot. I only believe in data. You're data now."]], t, { b: [bx, by - 22] });
-      txt(`VOTES FOR THE NEW CAYD: ${s.votes}`, W - 14, 84, { size: 20, col: K.lcd, align: "right", shadow: 2 });
-      narr([[0.3, "In the growth zone, the critic kept talking. So Cayd started editing."], [7.4, "A new sentence alone is just a wish. A new sentence plus an action is a vote. Votes add up to an identity."]], t);
-      label(6, t);
-    } },
-  { dur: 16, init(s) { s.hp = 1; s.hit = 0; s.shots = []; },
-    draw(t, dt, s) {
-      world(t); SKG.fillStyle = `rgba(20,18,30,${0.45 + Math.sin(t * 3) * 0.06})`; SKG.fillRect(0, 0, W, H);
-      const sp = PS(), bs = Math.max(6, Math.min(16, (H * 0.5) / 26, W / 70)), bx = W * 0.73 + (s.hitT > t - 0.15 ? (Math.random() - 0.5) * 14 : 0), by = H * 0.47 + Math.sin(t * 1.6) * 6;
-      const cx = Math.max(W * 0.24, 7 * sp + 30), cy = H * 0.5;
-      if (!s.gone) {
-        LABELS.forEach((w, i) => { const a = t * 0.8 + (i / LABELS.length) * Math.PI * 2; txt(w, bx + Math.cos(a) * 11 * bs, by + Math.sin(a) * 9 * bs, { size: 20, fam: "term", w: 400, col: "#D8D2C6", alpha: 0.85 }); });
-        sprite(CAYD[0], bx, by, bs, s.hitT > t - 0.12 ? { ...GREY, t: "#fff", s: "#fff", j: "#fff" } : GREY);
-        const hw = Math.min(380, W * 0.5); SKG.fillStyle = "#000"; SKG.fillRect(W / 2 - hw / 2 - 3, 74, hw + 6, 20); SKG.fillStyle = "#8C867A"; SKG.fillRect(W / 2 - hw / 2, 77, hw * s.hp, 14);
-        txt("BOSS: THE OLD STORY", W / 2, 108, { size: 12, col: K.bone, shadow: 2 });
-      }
-      const R = ["SHOWED UP x24", "KEPT MY WORD", "DID IT SCARED", "NEVER MISSED TWICE"];
-      R.forEach((r, i) => once(s, "f" + i, t, 7 + i, () => s.shots.push({ r, t0: t })));
-      s.shots = s.shots.filter((q) => {
-        const p = (t - q.t0) / 0.6; if (p >= 1) { s.hit++; s.hp = Math.max(0, 1 - s.hit * 0.25); s.hitT = t; shake = 0.6; boom(bx - 4 * bs, by, 30, 300, [K.gold, "#fff", K.lcd]); float(bx - 4 * bs, by - 13 * bs - 10, "RECEIPT!", K.gold, 20); return false; }
-        const qx = lerp(cx + 40, bx - 5 * bs, p), qy = lerp(cy - 20, by - 20, p) - Math.sin(p * Math.PI) * 60;
-        font(14); const qw = SKG.measureText(q.r).width + 16; SKG.fillStyle = "#FFF6D6"; SKG.fillRect(qx - qw / 2, qy - 12, qw, 24); SKG.strokeStyle = K.gold; SKG.strokeRect(qx - qw / 2, qy - 12, qw, 24); txt(q.r, qx, qy + 1, { size: 12, col: K.ink });
-        return true;
-      });
-      once(s, "die", t, 11.3, () => { s.gone = 1; shake = 1.2; SK.flash = 0.6; boom(bx, by, 80, 460, ["#8C867A", "#fff", K.gold]); wordBoom(bx, by, LABELS); });
-      person(cx, cy, { glow: t > 6.6 ? 0.5 : 0, run: t > 6.6 && t < 11 });
-      says([[1, 3.4, "b", "You're not that person."], [3.6, 6, "b", "You've ALWAYS been this way."], [6.1, 7.2, "c", "Then watch me.", true], [12, 16, "c", "I'm not who I was. I'm who I practice."]], t, { b: [bx, by - 13 * bs - 6], c: [cx, headOf(cy)] });
-      narr([[0.3, "The final boss wasn't a monster. It was an old story: \"This is just who I am.\""], [6.6, "You can't out-argue an old story. But you can outvote it, with receipts."], [11.6, "It didn't lose to motivation. It lost to evidence."]], t);
-      label(7, t);
-    } },
-  { dur: 14, init(s) {},
-    draw(t, dt, s) {
-      world(t); const sp = PS(), gx = W * 0.64, gy = H * 0.46, merge = ease((t - 8.6) / 0.8);
-      const cx = lerp(W * 0.16, W * 0.44, ease(t / 3)), cy = gy;
-      const hx = lerp(gx, cx, merge);
-      if (t < 9.4) { aura(hx, gy, 26 * sp, 1); person(hx, gy + Math.sin(t * 2) * 3, { pal: GOLD, alpha: 1 - merge * 0.6 }); }
-      person(cx, cy, { run: t < 3, glow: t > 9.4 ? 1 : 0 });
-      once(s, "merge", t, 9.4, () => { shake = 0.8; SK.flash = 1; boom(cx, cy, 70, 380, [K.gold, "#fff", K.pink]); });
-      if (t > 9.4 && t < 13.5 && t > (s.fw || 0)) { s.fw = t + 0.5; boom(W * (0.15 + Math.random() * 0.7), H * (0.15 + Math.random() * 0.3), 36, 300); }
-      says([[3.2, 5.2, "g", "There you are."], [5.4, 7, "c", "You've been waiting this whole time?"], [7.2, 9.2, "g", "I'm not somewhere else. I'm you, a few hundred reps from now."]], t, { g: [gx, headOf(gy)], c: [cx, headOf(cy)] });
-      if (t > 9.6) { const a = cl((t - 9.6) / 0.4, 0, 1); txt("IDENTITY UNLOCKED", W / 2, H * 0.17, { size: Math.min(46, W / 16), col: K.gold, shadow: 4, alpha: a }); txt("\"I'm someone who does hard things.\"", W / 2, H * 0.17 + 42, { size: 26, fam: "term", w: 400, col: K.bone, alpha: a }); }
-      narr([[0.3, "At the edge of the growth zone, someone had been waiting the whole time."], [9.8, "The higher self was never a different person. It was a direction."]], t);
-      label(8, t);
-    } },
-  { dur: 18,
-    draw(t, dt, s) {
-      dim(); const sp = PS(), L = lay();
-      const px = L.wide ? W * 0.18 : W / 2, py = L.wide ? H * 0.46 : TOP + 13 * sp + 30;
-      person(px, py + Math.sin(t * 2) * 3, { glow: 0.8 });
-      const left = L.wide ? W * 0.32 : Math.max(20, W / 2 - 260), top = L.wide ? H * 0.2 : py + 13 * sp + 40, step = Math.min(36, H * 0.048);
-      txt("THE HIGHER SELF PLAYBOOK", left, top, { size: Math.min(26, W / 28), col: K.gold, align: "left", shadow: 3, alpha: cl((t - 0.6) / 0.4, 0, 1) });
-      const PB = ["1. Notice the label.  (\"I'm just not a ___ person.\")", "2. Add one word: \"yet.\"", "3. Take one rep. Smaller than you think.", "4. Collect the evidence. Write it down.", "5. Repeat until it's simply who you are."];
-      PB.forEach((l, i) => { if (t > 1.6 + i * 1.3) txt(l, left, top + 44 + i * step, { size: Math.min(26, W / 30), fam: "term", w: 400, col: K.bone, align: "left", alpha: cl((t - 1.6 - i * 1.3) / 0.3, 0, 1) }); });
-      const yy = top + 44 + 5 * step + 34;
-      if (t > 9) { const p = 1 + Math.sin(t * 5) * 0.03; txt("YOUR HIGHER SELF IS WAITING.", L.wide ? left : W / 2, yy, { size: Math.min(34, W / 24) * p, col: K.rust, shadow: 4, align: L.wide ? "left" : "center", alpha: cl((t - 9) / 0.4, 0, 1) }); }
-      if (t > 10.4 && Math.floor(t * 2) % 2) txt(SK.manual ? "> click to take the first rep <" : "> move your mouse to take the first rep <", L.wide ? left : W / 2, yy + 42, { size: 26, fam: "term", w: 400, col: K.lcd, align: L.wide ? "left" : "center" });
-      narr([[0.3, "Cayd came home different. Same body. New story. And a playbook worth stealing."], [10, "(Your first rep is in the Programs folder: eight weeks, free, built for the gym you actually train in.)"]], t);
-      label(9, t);
-    } },
-  { dur: 18,
-    draw(t) {
-      dim(0.95);
-      const R = [["THE HIGHER SELF", "", 1], ["", ""], ["Cayd", "himself"], ["The Higher Self", "Cayd, a few hundred reps later"], ["The Inner Critic", "itself (still talks, gets fewer votes)"], ["Master Kettle", "himself (24 kg)"], ["XZ-1", "the robot who believes in data"], ["The Old Story", "\"this is just who I am\""], ["The Box", "the comfort zone"], ["", ""], ["Directed by", "Caydrick Bloomquist"], ["", ""], ["Nobody is born confident.", "", 2], ["Everybody builds it.", "", 2], ["", ""], ["XITZONE.COM", "", 1]];
-      R.forEach(([a, b, h], i) => {
-        const y = H + 30 + i * 46 - t * 72; if (y < -40 || y > H + 40) return;
-        if (!b) txt(a, W / 2, y, h === 1 ? { size: 30, col: K.gold } : { size: 26, fam: "term", w: 400, col: K.pink });
-        else { txt(a, W / 2 - 14, y, { size: 24, fam: "term", w: 400, col: K.gray, align: "right" }); txt(b, W / 2 + 14, y, { size: 24, fam: "term", w: 400, col: K.bone, align: "left" }); }
-      });
-      label(10, t);
-    } },
-  { dur: Infinity, init(s) { s.reps = 0; s.stars = Array.from({ length: 200 }, () => [Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random()]); HR = { x: W * 0.3, y: H * 0.45, vx: 220, vy: 165 }; },
-    draw(t, dt, s) {
-      dim(0.94);
-      for (const st of s.stars) {
-        st[2] -= dt * 0.45; if (st[2] <= 0.02) { st[0] = Math.random() * 2 - 1; st[1] = Math.random() * 2 - 1; st[2] = 1; }
-        SKG.fillStyle = st[2] < 0.3 ? K.gold : "#57524A"; SKG.fillRect(W / 2 + (st[0] / st[2]) * W * 0.3, H / 2 + (st[1] / st[2]) * H * 0.3, 2, 2);
-      }
-      const hit = bounceIn(HR, dt, { l: 0, r: W, t: TOP + 40, b: H - BOTM });
-      if (hit >= 10) { s.reps += 10; boom(HR.x, HR.y, 50, 360); float(HR.x, headOf(HR.y) - 10, "CORNER! +10", K.gold, 20); } else if (hit) { s.reps++; float(HR.x, headOf(HR.y), "+1 rep", K.lcd, 14); }
-      person(HR.x, HR.y, { run: true, glow: 0.6 });
-      txt(`REPS OUTSIDE THE BOX: ${s.reps}`, W - 14, 84, { size: 20, fam: "term", w: 400, col: K.gray, align: "right" });
-      narr([[0.6, "Post-credits: Cayd kept showing up, one rep at a time. Somewhere, your higher self is waiting too."]], t);
-      label(11, t);
-    } },
-];
-
-function previously(t) {
-  dim(0.95);
-  txt("PREVIOUSLY ON", W / 2, H * 0.3, { size: 18, col: K.pink });
-  txt("THE HIGHER SELF...", W / 2, H * 0.3 + 40, { size: Math.min(44, W / 18), col: K.bone, shadow: 3 });
-  for (let i = 1; i < SK.ch; i++) if (t > 0.5 + i * 0.18) txt(`[x] ${NAMES[i]}`, W / 2, H * 0.3 + 70 + i * 26, { size: 22, fam: "term", w: 400, col: K.lcd });
-}
-function skFrame(now) {
-  if (!SK.on) return;
-  const dt = Math.min(0.05, (now - SK.last) / 1000), dpr = Math.min(2, devicePixelRatio || 1);
-  SK.last = now; W = innerWidth; H = innerHeight;
+function bRender(now) {
+  if (!B.on) return;
+  B.dt = Math.min(0.05, (now - B.last) / 1000); B.last = now; W = innerWidth; H = innerHeight;
+  const dpr = Math.min(2, devicePixelRatio || 1);
   if (SKC.width !== Math.round(W * dpr) || SKC.height !== Math.round(H * dpr)) { SKC.width = Math.round(W * dpr); SKC.height = Math.round(H * dpr); }
   const g = SKG; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  if (now < SK.prevUntil) previously((now - SK.prevStart) / 1000);
-  else {
-    let t = (now - SK.t0) / 1000;
-    if (t > CH[SK.ch].dur) { SK.ch++; if (SK.ch >= 11) { SK.ch = 11; SK.done = true; } skSave(); SK.t0 = now; SK.s = {}; CH[SK.ch].init?.(SK.s); t = 0; }
-    g.save();
-    if (shake > 0) { g.translate((Math.random() - 0.5) * 18 * shake, (Math.random() - 0.5) * 18 * shake); shake = Math.max(0, shake - dt * 2); }
-    CH[SK.ch].draw(t, dt, SK.s); stepFX(dt);
-    g.restore();
-    if (SK.flash > 0) { g.fillStyle = `rgba(255,255,255,${SK.flash})`; g.fillRect(0, 0, W, H); SK.flash = Math.max(0, SK.flash - dt * 2.5); }
-    hint();
+  B.layer?.(g, now);
+  for (const it of B.items) {
+    if (!it.landed) { it.vy += 1100 * B.dt; it.x += it.vx * B.dt; it.y += it.vy * B.dt; if (it.vy > 0 && it.y >= it.ty) { it.y = it.ty; it.landed = true; boom(it.x, it.y + 14, 8, 120, [K.bone, K.gray]); } }
+    drawItem(g, it);
   }
-  SK.raf = requestAnimationFrame(skFrame);
+  drawCayd(g); stepFX(B.dt);
+  if (B.say) bubble(B.x, headY(), B.say);
+  font(12, "ui", 700); const hs = B.manual ? "Cayd is using your computer  ·  click or Esc to take it back" : "Cayd is using your computer  ·  move your mouse to take it back";
+  const hw = g.measureText(hs).width + 20; g.fillStyle = "rgba(20,19,17,.82)"; g.fillRect(W - hw - 10, 8, hw, 22); txt(hs, W - 20, 19, { size: 12, fam: "ui", col: K.bone, align: "right" });
+  B.raf = requestAnimationFrame(bRender);
 }
-function skSave() { try { sessionStorage.setItem("xz_skit", SK.done ? "done" : String(SK.ch)); } catch (e) {} }
-function startSkit(manual = false, from) {
-  if (SK.on || !$("#boot").hidden || !$("#shut").hidden) return;
+function drawItem(g, it) {
+  g.save(); g.globalAlpha = it.alpha ?? 1; g.translate(it.x, it.y); g.rotate(it.landed ? it.rot : (B.last / 120) % 6);
+  g.fillStyle = "#fff"; g.fillRect(-12, -16, 24, 30); g.strokeStyle = K.ink; g.lineWidth = 2; g.strokeRect(-12, -16, 24, 30);
+  g.fillStyle = it.col; g.fillRect(-8, -10, 16, 8); g.fillStyle = K.gray; g.fillRect(-8, 2, 16, 2); g.fillRect(-8, 7, 11, 2);
+  g.restore();
+  if (it.landed) { font(12, "ui", 700); const w = SKG.measureText(it.name).width + 10; g.fillStyle = "rgba(255,255,255,.92)"; g.fillRect(it.x - w / 2, it.y + 18, w, 17); txt(it.name, it.x, it.y + 27, { size: 12, fam: "ui", col: K.ink, alpha: it.alpha ?? 1 }); }
+}
+
+/* ---------- scenes ---------- */
+const INTROS = ["Oh hey. You went quiet, so I'm gonna get some stuff done.", "Is it safe? ...It's safe. Okay, I've got errands.", "Don't mind me. Routine maintenance.", "You stopped moving. Great. My turn."];
+async function intro(tk) {
+  const r = $("#startbtn").getBoundingClientRect();
+  B.x = r.left + r.width / 2 + 10; B.dir = 1; B.clipY = r.top; B.mode = "stand";
+  await tween(650, tk, (p) => { B.y = r.top + 110 * (1 - ease(p)); });
+  B.clipY = null; boom(B.x, r.top, 14, 160, [K.bone, K.rust]);
+  await walk(B.x + 80, r.top - 60, tk);
+  await talk(pick(INTROS), tk);
+}
+
+const ITEMS = [["rubber_duck.png", "Who keeps a rubber duck in here?", "#F2C14E"], ["motivation.exe (0 KB)", "Zero kilobytes. Checks out.", "#B8432A"], ["excuses.zip (corrupted)", "Corrupted. Good.", "#6B665E"],
+  ["resolutions_2019.txt", "Day 1: 'New me.' Day 3: blank.", "#3E5670"], ["kettlebell_24kg.obj", "Oh, THAT'S where Master Kettle went.", "#26231F"], ["shaker_bottle_unwashed", "Do NOT open that.", "#5E8C3A"],
+  ["PR_video_FINAL_v3.mp4", "Final. Version three. Classic.", "#7B4FA3"], ["skip_leg_day.doc (0 pages)", "Empty. As it should be.", "#E25B8D"], ["comfort_zone.lnk", "Shortcut to nowhere. Tossing it.", "#A9D8DE"]];
+async function folderDive(tk) {
+  const el = ic("programs"), r = el.getBoundingClientRect();
+  await walk(r.right + 40, r.bottom + 6, tk);
+  await talk("Let's see what's actually in the Programs folder.", tk);
+  await dbl(el, tk);
+  const w = ensureOpen("programs").getBoundingClientRect();
+  await walk(w.left + w.width * 0.6, w.top + w.height * 0.8, tk);
+  await talk("Programs... programs... hold on. What is THIS?", tk);
+  const list = ITEMS.slice().sort(() => Math.random() - 0.5).slice(0, 4);
+  for (const [name, line, col] of list) {
+    B.mode = "up"; await nap(260, tk);
+    B.items.push({ name, col, x: B.x, y: headY() + 10, vx: (Math.random() < 0.5 ? -1 : 1) * (140 + Math.random() * 260), vy: -520 - Math.random() * 200, ty: fy(H * (0.55 + Math.random() * 0.33)), rot: (Math.random() - 0.5) * 0.5 });
+    B.mode = "stand"; await nap(500, tk); await talk(line, tk);
+  }
+  await talk("Cool. I'll clean that up later.", tk, 1600);
+  await talk("(I will not be cleaning that up.)", tk, 1600);
+  await tween(600, tk, (p) => B.items.forEach((it) => (it.alpha = 1 - p))); B.items = [];
+}
+
+const QUOTES = ["DO IT SCARED", "SHOW UP ANYWAY", "1% BETTER", "STRONG IS A SKILL", "START BEFORE READY", "THE REP COUNTS", "HARD IS THE POINT"];
+const THEMES = [["#1B2A4A", "#E8A894", "#F2C14E", "#3E5670", "#26231F"], ["#4A1A14", "#D06A4F", "#FFF1C1", "#6E2414", "#141414"], ["#0F3B3B", "#A9D8DE", "#F6D58A", "#2F5A2F", "#141414"]];
+async function paintSession(tk) {
+  if (!wins.paint.hidden) return walkAbout(tk);
+  const el = ic("paint"), r = el.getBoundingClientRect();
+  await walk(r.right + 40, r.bottom + 6, tk);
+  await talk("Art time.", tk);
+  await dbl(el, tk);
+  openWin("paint", { quiet: true }); await nap(350, tk);
+  const cr = PC.getBoundingClientRect(), sx = (px) => cr.left + (px * cr.width) / PC.width, sy = (py) => cr.top + (py * cr.height) / PC.height;
+  const [sky, glow, sun, hill, ink] = pick(THEMES), quote = pick(QUOTES), Wc = PC.width, Hc = PC.height;
+  await walk(sx(60), sy(Hc) - 4, tk);
+  await talk("Don't look. ...Okay, you can look.", tk);
+  pPush(); B.prop = "brush";
+  // sky, band by band
+  B.brushCol = sky;
+  for (let i = 0; i < 12; i++) {
+    const y0 = (i * Hc) / 12, c = `color-mix(in srgb, ${sky} ${100 - i * 7}%, ${glow})`;
+    PG.fillStyle = c; PG.fillRect(0, y0, Wc, Hc / 12 + 1);
+    B.x = fx(sx(i % 2 ? Wc * 0.8 : Wc * 0.2)); B.y = fy(sy(y0) + 104); B.mode = "walk"; await nap(120, tk);
+  }
+  B.mode = "stand";
+  // sun
+  B.brushCol = sun; await walk(sx(Wc * 0.68) - 40, sy(Hc * 0.42) + 104, tk);
+  await tween(900, tk, (p) => { PG.fillStyle = sun; PG.beginPath(); PG.arc(Wc * 0.68, Hc * 0.42, 70 * ease(p), 0, Math.PI * 2); PG.fill(); });
+  // mountain ridge, stroke by stroke
+  B.brushCol = hill;
+  const ridge = [[0, 330], [110, 250], [190, 290], [300, 170], [380, 230], [470, 150], [560, 260], [640, 210], [720, 280]];
+  for (let i = 1; i < ridge.length; i++) {
+    const [x0, y0] = ridge[i - 1], [x1, y1] = ridge[i];
+    PG.strokeStyle = hill; PG.lineWidth = 10; PG.lineCap = "round"; PG.beginPath(); PG.moveTo(x0, y0); PG.lineTo(x1, y1); PG.stroke();
+    B.x = fx(sx(x1) - 30); B.y = fy(sy(y1) + 110); B.mode = "walk"; await nap(170, tk);
+  }
+  PG.fillStyle = hill; PG.beginPath(); PG.moveTo(0, Hc); ridge.forEach(([x, y]) => PG.lineTo(x, y)); PG.lineTo(Wc, Hc); PG.closePath(); PG.fill(); B.mode = "stand";
+  // tiny climber with a flag on the summit
+  PG.fillStyle = ink; PG.fillRect(468, 118, 4, 32); PG.fillStyle = K.rust; PG.fillRect(472, 118, 18, 11);
+  PG.fillRect(458, 132, 6, 6); PG.fillRect(459, 138, 4, 10);
+  // quote, letter by letter
+  B.brushCol = "#fff"; PG.font = "700 46px Silkscreen, monospace"; PG.textBaseline = "top";
+  const qw = PG.measureText(quote).width, qx = (Wc - qw) / 2, qy = Hc * 0.72;
+  let acc = "";
+  for (const ch of quote) {
+    const x = qx + PG.measureText(acc).width; acc += ch;
+    PG.fillStyle = "#000"; PG.fillText(ch, x + 3, qy + 3); PG.fillStyle = "#fff"; PG.fillText(ch, x, qy);
+    B.x = fx(sx(x) - 20); B.y = fy(sy(qy) + 130); B.mode = "walk"; await nap(110, tk);
+  }
+  B.mode = "stand"; PG.font = "16px VT323, monospace"; PG.fillStyle = "#fff"; PG.fillText("- Cayd '26", Wc - 96, Hc - 24);
+  B.prop = null;
+  await walk(sx(Wc) - 30, sy(Hc) - 4, tk);
+  await talk(`Title: "${quote}." Oil on pixels.`, tk);
+  await talk("It's yours. Download PNG is bottom right. Frame it. Or don't. I'm not your mom.", tk);
+}
+
+const BUGS = ["procrastination.dll", "snooze_button.sys", "doomscroll.exe", "what_if_i_fail.tmp", "monday_loop.bat", "compare_to_others.js"];
+async function underTheHood(tk) {
+  const hw = Math.min(W * 0.52, 640), hh = Math.min(H * 0.46, 380), hx = cl(W * 0.5 - hw / 2 + 60, 120, W - hw - 20), hy = cl(H * 0.42, 60, H - hh - 60);
+  await walk(hx + hw + 40, hy + hh + 10, tk);
+  await talk("Something's lagging in here. Hang on.", tk);
+  const S = { open: 0, bugs: [], fixed: false, spark: true, log: [], leds: 0 };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  for (let i = 0; i < 5; i++) S.bugs.push({ x: rnd(hx + 40, hx + hw - 40), y: rnd(hy + 60, hy + hh - 40), vx: rnd(-40, 40), vy: rnd(-30, 30), alive: true, name: BUGS[i] });
+  const traces = Array.from({ length: 26 }, () => { const x = rnd(hx, hx + hw), y = rnd(hy, hy + hh); return [x, y, x + rnd(-160, 160), y, x + rnd(-160, 160), y + rnd(-90, 90)]; });
+  const chips = [["CPU", 0.12, 0.18, 110, 70], ["RAM 64K", 0.46, 0.14, 130, 40], ["MOTIVATION CHIP", 0.58, 0.48, 170, 54], ["GPU (GAINS)", 0.14, 0.58, 120, 60], ["BIOS", 0.78, 0.18, 70, 40]];
+  const wire = { x0: hx + hw * 0.34, y0: hy + hh * 0.86, x1: hx + hw * 0.5, y1: hy + hh * 0.8 };
+  B.layer = (g, now) => {
+    if (S.open <= 0) return;
+    g.save(); g.fillStyle = "#0E2A18"; g.fillRect(hx, hy, hw, hh * S.open);
+    g.beginPath(); g.rect(hx, hy, hw, hh * S.open); g.clip();
+    g.strokeStyle = "rgba(201,144,46,.7)"; g.lineWidth = 2; g.beginPath(); traces.forEach(([a, b, c, d, e, f]) => { g.moveTo(a, b); g.lineTo(c, d); g.lineTo(e, f); }); g.stroke();
+    chips.forEach(([n, rx, ry, w, h]) => { const x = hx + rx * hw, y = hy + ry * hh; g.fillStyle = "#141414"; g.fillRect(x, y, w, h); g.fillStyle = "#8C867A"; for (let i = 6; i < w - 4; i += 10) { g.fillRect(x + i, y - 4, 4, 4); g.fillRect(x + i, y + h, 4, 4); } txt(n, x + w / 2, y + h / 2, { size: 10, col: "#D8D2C6" }); });
+    for (let i = 0; i < 8; i++) { g.fillStyle = i < S.leds ? K.lcd : "#3A1410"; g.fillRect(hx + hw - 150 + i * 16, hy + hh - 26, 10, 10); }
+    g.strokeStyle = S.fixed ? K.lcd : "#D06A4F"; g.lineWidth = 5; g.lineCap = "round";
+    g.beginPath(); g.moveTo(wire.x0 - 60, wire.y0 + 10); g.lineTo(wire.x0, wire.y0); if (S.fixed) g.lineTo(wire.x1, wire.y1); g.stroke();
+    if (!S.fixed) { g.beginPath(); g.moveTo(wire.x1, wire.y1); g.lineTo(wire.x1 + 60, wire.y1 - 10); g.stroke(); if (Math.random() < 0.5) boom(wire.x0 + 4, wire.y0, 2, 120, [K.gold, "#fff"]); }
+    for (const b of S.bugs) {
+      if (!b.alive) continue;
+      if (!b.held) { b.x += b.vx * B.dt; b.y += b.vy * B.dt; if (b.x < hx + 20 || b.x > hx + hw - 20) b.vx *= -1; if (b.y < hy + 20 || b.y > hy + hh - 20) b.vy *= -1; if (Math.random() < 0.02) { b.vx = rnd(-60, 60); b.vy = rnd(-40, 40); } }
+      sprite(BUGSPR, b.x, b.y, 4, { k: "#141414", r: "#B8432A" }, g);
+      txt(b.name, b.x, b.y - 22, { size: 14, fam: "term", w: 400, col: "#F3B0A0" });
+    }
+    font(16, "term", 400); g.fillStyle = "rgba(0,0,0,.75)"; g.fillRect(hx + 10, hy + hh - 10 - 18 * Math.max(1, S.log.length) - 8, 270, 18 * Math.max(1, S.log.length) + 8);
+    S.log.forEach((l, i) => txt(l, hx + 18, hy + hh - 14 - 18 * (S.log.length - i) + 9, { size: 16, fam: "term", w: 400, col: K.lcd, align: "left" }));
+    g.restore();
+    if (S.open < 1) {
+      const py = hy + hh * S.open, ph = hh * (1 - S.open);
+      g.fillStyle = "#3A3631"; g.fillRect(hx, py, hw, ph); g.strokeStyle = "#8C867A"; g.lineWidth = 2; g.strokeRect(hx, py, hw, ph);
+      [[10, 10], [hw - 16, 10], [10, ph - 16], [hw - 16, ph - 16]].forEach(([a, b]) => { if (b > 0) { g.fillStyle = "#8C867A"; g.fillRect(hx + a, py + b, 6, 6); } });
+      if (ph > 50) txt("NO USER-SERVICEABLE PARTS INSIDE", hx + hw / 2, py + ph / 2, { size: 12, col: "#D8D2C6" });
+    }
+  };
+  B.cleanups.push(() => { B.layer = null; });
+  await walk(hx + hw / 2, hy + hh + 6, tk);
+  B.mode = "up"; await tween(900, tk, (p) => { S.open = ease(p) * 0.001 + 0; });
+  await tween(1100, tk, (p) => { S.open = ease(p); }); B.mode = "stand";
+  await talk("Whoa. Okay. That's a lot of bugs.", tk);
+  B.prop = "kettle";
+  for (const b of S.bugs) {
+    b.held = true; await walk(b.x - 34, b.y + 60, tk, 420);
+    B.swing = true; await nap(160, tk); B.swing = false;
+    b.alive = false; boom(b.x, b.y, 18, 220, [K.rust, "#141414", K.gold]); float(b.x, b.y - 20, "BONK", K.gold, 18);
+    S.log.push(`> patched ${b.name}`); if (S.log.length > 5) S.log.shift(); S.leds += 1; await nap(260, tk);
+  }
+  B.prop = null;
+  await walk(wire.x0 + 20, wire.y0 + 104 - 10, tk);
+  await talk("And this wire's just... unplugged.", tk);
+  B.mode = "up"; await nap(500, tk); S.fixed = true; S.leds = 8; boom(wire.x0 + 30, wire.y0, 30, 260, [K.lcd, "#fff"]); float(wire.x0 + 30, wire.y0 - 30, "CONNECTED", K.lcd, 18); B.mode = "stand";
+  S.log.push("> performance +12%"); if (S.log.length > 5) S.log.shift();
+  await talk("Turns out the bug was a literal bug. Several, actually.", tk);
+  await walk(hx + hw + 40, hy + hh + 10, tk);
+  await tween(900, tk, (p) => { S.open = 1 - ease(p); });
+  B.layer = null;
+  await talk("...don't tell IT.", tk, 1400);
+}
+
+async function fourthWall(tk) {
+  const [cx, cy] = lastXY[0] || lastXY[1] ? lastXY : [W * 0.6, H * 0.45];
+  await walk(cx + 44, cy + 110, tk);
+  B.dir = -1;
+  await talk("Hey. Your cursor's just been sitting here.", tk);
+  B.mode = "up"; float(cx + 6, cy - 6, "*poke*", K.bone, 14); await nap(400, tk); B.mode = "stand";
+  await talk("...Hello? Anybody behind the glass?", tk);
+  await walk(W / 2, H - 50, tk); B.dir = 1;
+  const kx = W / 2 + 26, ky = H - 50 - 70, cracks = [];
+  let crackA = 0;
+  B.layer = (g) => {
+    if (crackA <= 0) return; g.save(); g.globalAlpha = crackA; g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 1.5;
+    cracks.forEach((c) => { g.beginPath(); c.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); }); g.restore();
+  };
+  B.cleanups.push(() => { B.layer = null; });
+  for (let i = 0; i < 2; i++) { B.mode = "up"; float(kx, ky - 20, "knock", K.bone, 16); boom(kx, ky, 6, 80, ["#fff"]); await nap(380, tk); B.mode = "stand"; await nap(200, tk); }
+  B.mode = "up"; float(kx, ky - 20, "KNOCK", K.bone, 20); B.mode = "stand";
+  for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2 + Math.random() * 0.3; let x = kx, y = ky; const pts = [[x, y]]; for (let k = 0; k < 5; k++) { x += Math.cos(a + (Math.random() - 0.5) * 0.7) * (20 + Math.random() * 30); y += Math.sin(a + (Math.random() - 0.5) * 0.7) * (20 + Math.random() * 30); pts.push([x, y]); } cracks.push(pts); }
+  crackA = 1;
+  await talk("...oops.", tk, 1200);
+  B.prop = "cloth"; await tween(1800, tk, (p) => { crackA = 1 - p; }); B.prop = null;
+  await talk("Nobody saw that.", tk);
+  await talk("Since you're here: drop your shoulders. Unclench your jaw. Breathe with me.", tk);
+  let br = 0, label = "";
+  B.layer = (g) => { if (!label) return; const r = 40 + br * 90; g.save(); g.strokeStyle = K.lcd; g.lineWidth = 4; g.globalAlpha = 0.85; g.beginPath(); g.arc(W / 2, H * 0.42, r, 0, Math.PI * 2); g.stroke(); g.fillStyle = "rgba(185,224,138,.12)"; g.fill(); g.restore(); txt(label, W / 2, H * 0.42, { size: 18, col: K.lcd, shadow: 2 }); };
+  for (let c = 0; c < 2; c++) {
+    label = "BREATHE IN"; await tween(3500, tk, (p) => { br = ease(p); B.lift = ease(p) * 6; });
+    label = "BREATHE OUT"; await tween(3500, tk, (p) => { br = 1 - ease(p); B.lift = (1 - ease(p)) * 6; });
+  }
+  label = ""; B.lift = 0; B.layer = null;
+  await talk("Better? You're welcome.", tk);
+  const tr = $("#tray").getBoundingClientRect();
+  await walk(tr.left - 30, tr.top - 4, tk);
+  await talk(`It's ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}. Have you had water today? Go drink some. I'll wait.`, tk);
+}
+
+async function windowGym(tk) {
+  let w = Object.values(wins).filter((x) => !x.hidden && !x.classList.contains("max") && x.getBoundingClientRect().top > 70).sort((a, b) => b.offsetWidth - a.offsetWidth)[0];
+  if (!w) { w = ensureOpen("welcome"); await nap(300, tk); }
+  const r = w.getBoundingClientRect(), barY = r.top + 4, x = r.left + Math.min(r.width * 0.5, 320);
+  await walk(x, barY + 26 * BS + 60, tk);
+  await talk("Ooh. Pull-up bar.", tk);
+  B.mode = "up"; await tween(400, tk, (p) => { B.y = lerp(barY + 26 * BS + 60, barY + 26 * BS - 4, p); });
+  const base = B.y;
+  for (let i = 1; i <= 5; i++) {
+    await tween(380, tk, (p) => { B.y = base - Math.sin(p * Math.PI) * 26; w.style.transform = `translateY(${Math.sin(p * Math.PI) * 2}px)`; });
+    float(B.x + 50, headY(), `PULL-UP ${i}`, K.gold, 14);
+  }
+  w.style.transform = ""; B.mode = "stand"; await tween(300, tk, (p) => { B.y = lerp(base, base + 40, p); });
+  await talk("Windows make great pull-up bars. Rated for 1,000 lbs. Probably.", tk);
+  const el = ic("trash"), r0 = el.getBoundingClientRect();
+  const TRASH = ["..kkkkkk..", "kkkkkkkkkk", "kggggggggk", ".kgkgkgkk.", ".kgkgkgkk.", ".kgkgkgkk.", ".kgkgkgkk.", ".kgkgkgkk.", "..kkkkkk.."];
+  const T = { x: cl(r0.left + r0.width / 2, 60, W - 60), y: cl(r0.top + 26, 120, H - 120), rot: 0, show: true };
+  const hidden = getComputedStyle(el).visibility; el.style.visibility = "hidden";
+  B.cleanups.push(() => { el.style.visibility = hidden === "hidden" ? "" : ""; B.layer = null; });
+  B.layer = (g) => { if (!T.show) return; g.save(); g.translate(T.x, T.y); g.rotate(T.rot); sprite(TRASH, 0, 0, 4, { k: "#141414", g: "#8C867A" }, g); g.restore();
+    font(12, "ui", 700); const w = g.measureText("Comfort Zone").width + 8; g.fillStyle = K.rust; g.fillRect(T.x - w / 2, T.y + 22, w, 16); txt("Comfort Zone", T.x, T.y + 30, { size: 12, fam: "ui", col: "#fff" }); };
+  await walk(T.x + 50, T.y + 26 * BS - 10, tk);
+  await talk("Found it. The Comfort Zone. Let's see how heavy it is.", tk);
+  await walk(T.x, T.y + 26 * BS + 30, tk);
+  const by = T.y;
+  for (let i = 1; i <= 3; i++) {
+    B.mode = "up"; await tween(300, tk, (p) => { T.y = lerp(B.y - 26 * BS - 16, B.y - 26 * BS - 30, p); T.x = B.x; });
+    float(B.x + 40, T.y - 20, `PRESS x${i}`, K.gold, 14);
+    B.mode = "stand"; await tween(260, tk, (p) => { T.y = lerp(B.y - 26 * BS - 30, B.y - 16 * BS, p); });
+  }
+  B.mode = "up"; const sx = T.x, sy = T.y;
+  await tween(900, tk, (p) => { T.x = lerp(sx, W + 80, p); T.y = sy - Math.sin(p * Math.PI) * 220; T.rot = p * 12; });
+  T.show = false; B.mode = "stand";
+  await talk("And STAY out.", tk, 1600);
+  await nap(1200, tk);
+  T.show = true; T.rot = 0;
+  await tween(2200, tk, (p) => { T.x = lerp(W + 80, r0.left + r0.width / 2, ease(p)); T.y = lerp(H * 0.3, by, ease(p)) - Math.abs(Math.sin(p * 9)) * 40 * (1 - p); });
+  await talk("...it always comes back. That's why you train every week.", tk);
+  B.layer = null; el.style.visibility = "";
+}
+
+async function treadmill(tk) {
+  const tb = $("#taskbar").getBoundingClientRect();
+  await walk(W * 0.55, tb.top, tk);
+  await talk("Taskbar treadmill. No membership fee.", tk);
+  let km = 0, off = 0;
+  B.layer = (g) => {
+    off = (off + B.dt * 420) % 24;
+    g.fillStyle = "rgba(20,19,17,.55)"; g.fillRect(0, tb.top - 4, W, 6);
+    g.fillStyle = K.gold; for (let x = -off; x < W; x += 24) g.fillRect(x, tb.top - 4, 10, 6);
+    g.strokeStyle = "rgba(243,239,232,.5)"; g.lineWidth = 2; g.beginPath();
+    for (let i = 0; i < 5; i++) { const y = tb.top - 20 - i * 18, x = B.x - 60 - ((B.last / 3 + i * 47) % 140); g.moveTo(x, y); g.lineTo(x - 30, y); } g.stroke();
+    txt(`${km.toFixed(2)} km`, B.x, headY() - 14, { size: 16, col: K.lcd, shadow: 2 });
+  };
+  B.cleanups.push(() => { B.layer = null; });
+  B.mode = "run"; B.dir = 1;
+  await tween(6500, tk, (p) => { km = 1.61 * p; });
+  B.mode = "stand"; float(B.x, headY() - 30, "1 MILE!", K.gold, 20);
+  await talk("One mile. Want to join? Oh right. You're not moving.", tk);
+  await talk("That's kind of the whole reason I exist.", tk);
+  B.layer = null;
+  const sb = $("#startbtn").getBoundingClientRect();
+  await walk(sb.left + sb.width / 2, tb.top, tk);
+  B.mode = "up"; await talk("King of the Start menu.", tk, 1600); B.mode = "stand";
+}
+
+async function addressBar(tk) {
+  const w = ensureOpen("welcome"); await nap(250, tk);
+  const sp = $(".addr span", w), st = $(".status span", w), o1 = sp.textContent, o2 = st.textContent;
+  B.cleanups.push(() => { sp.textContent = o1; st.textContent = o2; });
+  const r = sp.getBoundingClientRect();
+  await walk(r.left + 90, r.bottom + 26 * BS + 8, tk);
+  await talk("Quick search. One sec.", tk);
+  const type = async (s) => { for (let i = 0; i <= s.length; i++) { sp.textContent = s.slice(0, i); await nap(55, tk); } };
+  B.mode = "up"; await type("www.how-to-get-motivated.com"); B.mode = "stand";
+  st.textContent = "Loading..."; await nap(1200, tk); st.textContent = "Error 404: motivation not found";
+  await talk("404. Motivation not found. Every single time.", tk);
+  B.mode = "up"; for (let i = sp.textContent.length; i >= 0; i--) { sp.textContent = sp.textContent.slice(0, i); await nap(18, tk); }
+  await type("www.just-do-one-rep.com"); B.mode = "stand";
+  st.textContent = "Done";
+  await talk("Loaded instantly. Funny how that works.", tk);
+}
+
+async function agentChat(tk) {
+  const w = ensureOpen("agent"); await nap(300, tk);
+  const inp = $("#agent-in"), r = inp.getBoundingClientRect();
+  await walk(r.left + 60, Math.min(r.bottom + 26 * BS + 10, H - 44), tk);
+  await talk("Let me ask XZ-1 something.", tk);
+  const q = "xz-1, how do I get my human to move?";
+  B.mode = "up"; for (let i = 0; i <= q.length; i++) { inp.value = q.slice(0, i); await nap(45, tk); } B.mode = "stand";
+  inp.value = ""; add("you", q);
+  say("Have you tried a 5-second idle animation?"); await nap(3400, tk);
+  say("...oh wait. You ARE the idle animation."); await nap(3600, tk);
+  await talk("...rude.", tk, 1400);
+}
+
+async function aboutSelfie(tk) {
+  const el = ic("about"), r = el.getBoundingClientRect();
+  await walk(r.right + 40, r.bottom + 6, tk);
+  await talk("Wait. There's an About page about ME?", tk);
+  await dbl(el, tk);
+  const w = ensureOpen("about"); await nap(400, tk);
+  const ph = $("#ph-main").getBoundingClientRect();
+  await walk(ph.left + ph.width / 2 + 70, Math.min(ph.bottom + 20, H - 44), tk);
+  B.dir = -1;
+  await talk("Oh no. Who picked THIS photo?", tk);
+  await nap(700, tk);
+  await talk("...okay, it's a good photo.", tk);
+  B.dir = 1; B.mode = "up"; SKC.style.background = "rgba(255,255,255,.7)"; await nap(90, tk); SKC.style.background = ""; float(B.x, headY() - 10, "*flash*", "#fff", 16);
+  await talk("Pixel me is the better-looking one, though.", tk);
+  B.mode = "stand";
+}
+
+async function walkAbout(tk) {
+  await walk(W * (0.2 + Math.random() * 0.6), H * (0.35 + Math.random() * 0.45), tk);
+  await talk(pick(["*checks watch*", "*does a lunge*", "Nice wallpaper.", "*stretches*", "So many icons. So little time."]), tk, 1500);
+}
+const SCENES = [folderDive, paintSession, underTheHood, fourthWall, windowGym, treadmill, addressBar, agentChat, aboutSelfie];
+function nextScene() {
+  let q = []; try { q = JSON.parse(sessionStorage.getItem("xz_buddy_q") || "[]"); } catch (e) {}
+  if (!q.length) q = SCENES.map((_, i) => i).sort(() => Math.random() - 0.5);
+  const i = q.shift(); try { sessionStorage.setItem("xz_buddy_q", JSON.stringify(q)); } catch (e) {}
+  return SCENES[i];
+}
+async function director(tk) {
+  try {
+    await intro(tk);
+    for (;;) {
+      await nextScene()(tk);
+      const c = B.cleanups.splice(0); c.forEach((f) => f());
+      await walkAbout(tk);
+    }
+  } catch (e) { if (!(e instanceof Stop)) console.error(e); }
+}
+function startSkit(manual = false) {
+  if (B.on || !$("#boot").hidden || !$("#shut").hidden) return;
   clearTimeout(idle);
-  SK.manual = manual; SK.on = true; P = []; FT = []; shake = 0; SK.flash = 0; SK.s = {};
-  SK.ch = from ?? (SK.done ? 11 : SK.ch);
-  W = innerWidth; H = innerHeight;
-  const now = performance.now();
-  SK.prevStart = now; SK.prevUntil = !manual && SK.interrupted && SK.ch >= 2 && SK.ch <= 8 ? now + 1000 + SK.ch * 220 : now;
-  SK.t0 = SK.prevUntil; SK.last = now; SK.start = [...lastXY]; SK.started = now;
-  CH[SK.ch].init?.(SK.s);
-  const ov = $("#saver"); ov.hidden = false; ov.classList.toggle("nocur", !manual); $("#startmenu").hidden = true;
-  SK.raf = requestAnimationFrame(skFrame);
+  Object.assign(B, { on: true, exiting: false, manual, say: null, mode: "stand", prop: null, layer: null, items: [], cleanups: [], lift: 0, clipY: null, start: [...lastXY], started: performance.now(), last: performance.now() });
+  P = []; FT = []; B.tk++;
+  const ov = $("#saver"); ov.hidden = false; ov.classList.add("buddy"); $("#startmenu").hidden = true;
+  B.raf = requestAnimationFrame(bRender);
+  director(B.tk);
 }
 function stopSkit() {
-  if (!SK.on) return;
-  SK.on = false; cancelAnimationFrame(SK.raf); $("#saver").hidden = true;
-  if (SK.ch === 9 || SK.ch === 10) { SK.done = true; SK.ch = 11; setTimeout(() => openWin("programs"), 60); }
-  else if (SK.ch < 11) SK.interrupted = SK.ch > 0;
-  skSave(); resetIdle();
+  if (!B.on || B.exiting) return;
+  B.exiting = true; B.tk++;
+  const c = B.cleanups.splice(0); c.forEach((f) => { try { f(); } catch (e) {} });
+  B.layer = null; B.prop = null; B.mode = "stand"; B.lift = 0;
+  B.say = pick(["Oh! You're back. Act natural.", "AH. Okay. I was never here.", "Your computer. Your computer. Going.", "Welcome back! I touched nothing."]);
+  setTimeout(() => {
+    B.on = false; B.exiting = false; cancelAnimationFrame(B.raf); B.items = [];
+    const ov = $("#saver"); ov.hidden = true; ov.classList.remove("buddy"); SKG.setTransform(1, 0, 0, 1, 0, 0); SKG.clearRect(0, 0, SKC.width, SKC.height);
+    resetIdle();
+  }, 1100);
 }
 let idle, lastXY = [0, 0];
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 function resetIdle() {
   clearTimeout(idle);
-  if (reduced || !finePointer.matches || SK.on) return;
+  if (reduced || !finePointer.matches || B.on) return;
   idle = setTimeout(() => {
     const a = document.activeElement;
-    if (document.hidden || (!wins.paint.hidden && wins.paint.classList.contains("active")) || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
+    if (document.hidden || (!wins.paint.hidden && wins.paint.classList.contains("active")) || (!wins.kart.hidden && wins.kart.classList.contains("active")) || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
     startSkit(false);
   }, 5000);
 }
 addEventListener("pointermove", (e) => {
   lastXY = [e.clientX, e.clientY];
-  if (!SK.on) return resetIdle();
-  if (!SK.manual && performance.now() - SK.started > 300 && Math.hypot(e.clientX - SK.start[0], e.clientY - SK.start[1]) > 6) stopSkit();
+  if (!B.on) return resetIdle();
+  if (!B.manual && performance.now() - B.started > 300 && Math.hypot(e.clientX - B.start[0], e.clientY - B.start[1]) > 6) stopSkit();
 }, { passive: true });
-addEventListener("keydown", (e) => { if (SK.on) { e.preventDefault(); e.stopImmediatePropagation(); stopSkit(); } else resetIdle(); }, true);
-["pointerdown", "wheel"].forEach((ev) => addEventListener(ev, (e) => { if (SK.on) { e.preventDefault?.(); e.stopPropagation(); stopSkit(); } else resetIdle(); }, { capture: true, passive: false }));
-addEventListener("scroll", () => !SK.on && resetIdle(), { capture: true, passive: true });
+["keydown", "pointerdown", "wheel"].forEach((ev) => addEventListener(ev, () => { if (B.on) stopSkit(); else resetIdle(); }, { capture: true, passive: true }));
+addEventListener("scroll", () => !B.on && resetIdle(), { capture: true, passive: true });
 document.fonts?.load?.("700 28px Silkscreen"); document.fonts?.load?.("24px VT323");
-$("#watch-skit").onclick = () => setTimeout(() => startSkit(true, 0), 120);
+$("#watch-skit").onclick = () => setTimeout(() => startSkit(true), 150);
+
+/* ============================================================ XZ Kart: Comfort Zone Grand Prix
+   Pseudo-3D kart racer. Cayd vs Master Kettle, XZ-1 and the Inner Critic. 3 laps.
+   Arrows/WASD drive, Space uses the item. On touch screens: hold left/right halves, gas is automatic. */
+const KC = $("#kc"), KG = KC.getContext("2d");
+const KW = KC.width, KH = KC.height;
+const KBOT = [".......rr.......", ".......gg.......", "...ffffffffff...", "...fkkkkkkkkf...", "..gfkllkkllkfg..", "..gfkllkkllkfg..", "..gfkkkkkkkkfg..", "...fkkrrrrkkf...", "...ffffffffff..."];
+const KCRIT = ["...kkkkkkkk...", ".kkggggggggkk.", "kggggggggggggk", "kgkkggggggkkgk", "kggkkggggkkggk", "kggwkggggwkggk", "kggggggggggggk", "kgggggkkgggggk", "kggggkggkggggk", ".kggggggggggk.", "..kkk.kk.kkk.."];
+const KPAL = { a: "#8C867A", r: "#B8432A", b: "#26231F", w: "#fff", k: "#141414", f: "#E6E1D6", g: "#8C867A", l: "#B9E08A" };
+const RACERS = [
+  { name: "Cayd", map: CAYD_TOP.slice(0, 13), pal: CPAL, col: "#B8432A", ps: 1.15 },
+  { name: "Master Kettle", map: KETTLE, pal: KPAL, col: "#3E5670", ps: 1.2, lines: ["Form first. Speed second.", "Breathe through the turn.", "Hips drive the kart."] },
+  { name: "XZ-1", map: KBOT, pal: KPAL, col: "#5E8C3A", ps: 1.2, lines: ["Calculating optimal line...", "beep. passing. beep.", "I was built for this."] },
+  { name: "Inner Critic", map: KCRIT, pal: { k: "#141414", g: "#6B665E", w: "#fff" }, col: "#6B665E", ps: 1.3, lines: ["You're not a racer.", "You'll crash. You always do.", "Who said you could drive?", "Go back to the box."] },
+];
+const SEG = 200, ROADW = 2000, CAMH = 1000, DRAW = 160, DEPTH = 1 / Math.tan((50 * Math.PI) / 180), LAPS = 3, MAXV = SEG * 45;
+const KT = { segs: [], len: 0, raf: 0, on: false };
+function kBuild() {
+  const segs = []; let y = 0;
+  const add = (n, curve, hill) => { for (let i = 0; i < n; i++) { const p = i / n, y0 = y; y += hill * Math.sin(p * Math.PI) * 0 + hill / n; segs.push({ i: segs.length, curve, y0, y1: y, props: [], boxes: null }); } };
+  const road = (e, h, l, c, hl) => { add(e, c * 0.5, hl / 3); add(h, c, hl / 3); add(l, c * 0.5, hl / 3); };
+  road(10, 40, 10, 0, 0); road(25, 50, 25, -4, 600); road(20, 30, 20, 0, -600); road(25, 40, 25, 5, 0); road(10, 60, 10, 0, 1200);
+  road(30, 30, 30, -6, -1200); road(20, 20, 20, 3, 400); road(20, 30, 20, -3, -400); road(15, 70, 15, 0, 0);
+  // close the loop vertically
+  const dy = y / 40; for (let i = segs.length - 40; i < segs.length; i++) { const k = i - (segs.length - 40); segs[i].y0 -= dy * k; segs[i].y1 -= dy * (k + 1); }
+  segs.forEach((s, i) => {
+    if (i % 20 === 0) s.props.push({ k: i % 60 ? "kb" : "sign", x: i % 40 ? -1.6 : 1.6 });
+    if (i % 13 === 5) s.props.push({ k: "cone", x: i % 26 ? 1.3 : -1.3 });
+    if (i % 31 === 7) s.props.push({ k: "palm", x: i % 62 ? -2.2 : 2.2 });
+  });
+  [80, 230, 380, 520].forEach((i) => (segs[i].boxes = [-0.55, 0, 0.55].map((x) => ({ x, t: 0 }))));
+  KT.segs = segs; KT.len = segs.length * SEG;
+}
+const kSeg = (z) => KT.segs[Math.floor(z / SEG) % KT.segs.length];
+const kKeys = {};
+const kNew = () => {
+  Object.assign(KT, { state: "count", t: 0, msg: [], drops: [], best: +(localStorage.getItem("xz_kart_best") || 0), shake: 0, done: [] });
+  KT.cars = RACERS.map((r, i) => ({ r, me: i === 0, z: SEG * (6 - (i >> 1) * 3) + (i === 0 ? -SEG * 4 : 0), x: [0.0, -0.45, 0.45, 0][i] + (i === 0 ? -0.45 : 0), v: 0, lap: 0, item: null, boost: 0, spin: 0, lane: [0, -0.45, 0.45, 0.1][i], skill: [1, 0.9, 0.93, 0.87][i], fin: 0 }));
+  [[1, 0], [6, -0.5], [6, 0.5], [9, 0]].forEach(([z, x], i) => { KT.cars[i].z = SEG * z; KT.cars[i].x = x; KT.cars[i].lane = x; });
+  KT.me = KT.cars[0];
+};
+function kSay(who, s) { KT.msg.push({ who, s, t: 3 }); if (KT.msg.length > 2) KT.msg.shift(); }
+const ITEMS_K = [["SHAKE", "Protein Shake: boost"], ["ROLLER", "Foam Roller: drop it behind you"], ["PREWORK", "Pre-Workout: mega boost"]];
+function kUse(c) {
+  if (!c.item) return;
+  const it = c.item; c.item = null;
+  if (it === "SHAKE") { c.boost = 1.4; if (c.me) kSay("", "GLUG GLUG. +SPEED"); }
+  if (it === "PREWORK") { c.boost = 2.6; if (c.me) { KT.shake = 2.6; kSay("", "PRE-WORKOUT. You can taste colors."); } }
+  if (it === "ROLLER") { KT.drops.push({ z: (c.z + (c.me ? PZ : 0) - SEG * 2 + KT.len * 9) % KT.len, x: c.x, by: c }); if (c.me) kSay("", "Foam roller deployed. Recover THIS."); else if (c.r.name === "Inner Critic") kSay("Inner Critic", "Watch your step. Heh."); }
+}
+const PZ = 4.2 * SEG; // the player kart is drawn this far ahead of the camera
+const dist = (c) => c.lap * KT.len + c.z + (c.me ? PZ : 0);
+function kStep(dt) {
+  KT.t += dt;
+  if (KT.state === "count") { if (KT.t > 3.2) { KT.state = "race"; KT.t = 0; kSay("Master Kettle", "One rep at a time. GO!"); } }
+  const racing = KT.state === "race" || KT.state === "finish";
+  const key = (c) => (c.fin ? 1e9 - c.fin : dist(c)), order = KT.cars.slice().sort((a, b) => key(b) - key(a));
+  KT.cars.forEach((c) => (c.pos = order.indexOf(c) + 1));
+  for (const c of KT.cars) {
+    const seg = kSeg(c.z), sp = c.v / MAXV;
+    let gas = false, brake = false, steer = 0;
+    if (c.me && KT.state === "race") {
+      const touch = KT.touch;
+      gas = kKeys.ArrowUp || kKeys.KeyW || !!touch; brake = kKeys.ArrowDown || kKeys.KeyS;
+      steer = (kKeys.ArrowLeft || kKeys.KeyA || touch === "L" ? -1 : 0) + (kKeys.ArrowRight || kKeys.KeyD || touch === "R" ? 1 : 0);
+    } else if (!c.me && racing) {
+      gas = true;
+      if (Math.random() < 0.004) c.lane = (Math.random() - 0.5) * 1.3;
+      steer = cl((c.lane - c.x) * 3 + seg.curve * 0.15, -1, 1);
+      if (c.item && Math.random() < 0.01) kUse(c);
+      // rubber band so the race stays close
+      const gap = (dist(KT.me) - dist(c)) / SEG;
+      c.skillNow = c.skill * (gap > 25 ? 1.12 : gap < -15 ? 0.82 : 1);
+    } else if (c.me && KT.state === "finish") { gas = true; steer = cl(-c.x * 2, -1, 1); }
+    const top = MAXV * (c.me ? 1 : c.skillNow || c.skill) * (c.boost > 0 ? 1.35 : 1);
+    if (c.spin > 0) { c.spin -= dt; c.v *= 1 - 2.5 * dt; }
+    else if (gas) c.v += (top - c.v) * 0.9 * dt + (c.boost > 0 ? MAXV * dt : 0);
+    else if (brake) c.v -= MAXV * 1.6 * dt; else c.v -= MAXV * 0.35 * dt;
+    if (c.boost > 0) c.boost -= dt;
+    c.x += steer * dt * 2.2 * (0.3 + sp * 0.7);
+    c.x -= seg.curve * sp * sp * dt * 0.22;
+    if (Math.abs(c.x) > 1.05) { c.v -= c.v * 1.1 * dt; if (c.me && c.v > MAXV * 0.3) KT.shake = Math.max(KT.shake, 0.15); }
+    c.x = cl(c.x, -2.2, 2.2); c.v = cl(c.v, 0, MAXV * 1.6);
+    const oz = c.z; c.z += c.v * dt;
+    if (c.z >= KT.len) { c.z -= KT.len; if (racing && !c.fin) { c.lap++; if (c.lap >= LAPS) { c.fin = KT.done.push(c); c.time = KT.t; if (c.me) kFinish(); else kSay(c.r.name, c.r.name === "Inner Critic" ? "Told you. ...wait, did I win?" : "Finished. Good reps, everyone."); } else if (c.me) kSay("", c.lap === LAPS - 1 ? "FINAL LAP" : `LAP ${c.lap + 1}/${LAPS}`); } }
+    // item boxes
+    const off = c.me ? PZ : 0, s2 = kSeg(c.z + off);
+    if (s2.boxes && kSeg(oz + off) !== s2) for (const b of s2.boxes) if (b.t <= 0 && Math.abs(b.x - c.x) < 0.3) { b.t = 4; if (!c.item) { c.item = pick(ITEMS_K)[0]; if (c.me) kSay("", "Got: " + ITEMS_K.find((x) => x[0] === c.item)[1]); } }
+    // dropped rollers
+    for (const d of KT.drops) if (!d.hit && d.by !== c && Math.abs(d.z - ((c.z + off) % KT.len)) < SEG * 0.6 && Math.abs(d.x - c.x) < 0.25) { d.hit = 1; c.spin = 1.1; if (c.me) { KT.shake = 0.6; kSay("", "Rolled out. Literally."); } else if (d.by.me) kSay(c.r.name, c.r.name === "Inner Critic" ? "HEY. That's not fair!" : "Oof. Tight hamstrings."); }
+  }
+  KT.drops = KT.drops.filter((d) => !d.hit);
+  KT.segs.forEach((s) => s.boxes?.forEach((b) => (b.t -= dt)));
+  // bumps
+  const me = KT.me;
+  for (const c of KT.cars) if (!c.me) {
+    let dz = c.z - me.z - PZ; if (dz > KT.len / 2) dz -= KT.len; if (dz < -KT.len / 2) dz += KT.len;
+    if (Math.abs(dz) < SEG * 0.8 && Math.abs(c.x - me.x) < 0.32) {
+      if (dz > 0 && me.v > c.v) me.v = c.v * 0.92; else if (dz < 0 && c.v > me.v) c.v = me.v * 0.92;
+      me.x += Math.sign(me.x - c.x || 1) * 0.04; KT.shake = Math.max(KT.shake, 0.2);
+    }
+    // trash talk when passing
+    const ahead = dz > 0; if (c.wasAhead !== undefined && c.wasAhead !== ahead && KT.state === "race" && Math.random() < 0.8) {
+      if (!ahead) kSay("", `Cayd passed ${c.r.name}!`); else if (c.r.lines) kSay(c.r.name, pick(c.r.lines));
+    }
+    c.wasAhead = ahead;
+  }
+  if (KT.shake > 0) KT.shake -= dt;
+  KT.msg.forEach((m) => (m.t -= dt)); KT.msg = KT.msg.filter((m) => m.t > 0);
+}
+function kFinish() {
+  KT.state = "finish"; KT.t2 = 0; const t = KT.me.time;
+  if (!KT.best || t < KT.best) { KT.best = t; KT.newBest = true; try { localStorage.setItem("xz_kart_best", t.toFixed(2)); } catch (e) {} } else KT.newBest = false;
+  kSay("", KT.me.fin === 1 ? "1ST PLACE. Comfort Zone: exited at speed." : KT.me.fin === 4 ? "4th. Every champion has a 4th place story." : `${["", "1st", "2nd", "3rd"][KT.me.fin]} place. Rep it again.`);
+}
+/* ---- render ---- */
+function kProject(p, cx, cy, cz) { const z = p.z - cz; p.s = DEPTH / z; p.X = Math.round(KW / 2 + p.s * (p.x - cx) * KW / 2); p.Y = Math.round(KH / 2 - p.s * (p.y - cy) * KH / 2); p.Wd = Math.round(p.s * ROADW * KW / 2); }
+function kPoly(x1, y1, w1, x2, y2, w2, col) { KG.fillStyle = col; KG.beginPath(); KG.moveTo(x1 - w1, y1); KG.lineTo(x2 - w2, y2); KG.lineTo(x2 + w2, y2); KG.lineTo(x1 + w1, y1); KG.closePath(); KG.fill(); }
+function kKart(x, y, w, c, clipY) {
+  const s = w / 20; if (s < 0.25 || y < 0) return;
+  const g = KG; g.save(); if (clipY !== undefined) { g.beginPath(); g.rect(0, 0, KW, clipY); g.clip(); }
+  const spin = c.spin > 0 ? Math.sin(c.spin * 30) : 0;
+  g.translate(x, y); if (spin) g.scale(spin < 0 ? -1 : 1, 1);
+  const rr = (a, b, w2, h, col) => { g.fillStyle = col; g.fillRect(Math.round(a * s), Math.round(b * s), Math.ceil(w2 * s), Math.ceil(h * s)); };
+  rr(-10, -5, 5, 5, "#141414"); rr(5, -5, 5, 5, "#141414");
+  rr(-9, -9, 18, 6, c.r.col); rr(-7, -11, 14, 3, c.r.col); rr(-9, -4, 18, 2, "#26231F"); rr(-3, -8, 6, 2, "#F2C14E");
+  const m = c.r.map, ps = (s * c.r.ps * 10) / m[0].length;
+  sprite(m, 0, -11 * s - (m.length * ps) / 2 + 2 * s, ps, c.r.pal, g);
+  if (c.boost > 0) { g.fillStyle = Math.random() < 0.5 ? "#F2C14E" : "#B8432A"; g.fillRect(-6 * s, -1 * s, 4 * s, (2 + Math.random() * 4) * s); g.fillRect(2 * s, -1 * s, 4 * s, (2 + Math.random() * 4) * s); }
+  g.restore();
+}
+function kProp(k, x, y, s, clipY) {
+  const g = KG; const w = s * KW * 60; if (w < 1 || y < 0) return;
+  g.save(); g.beginPath(); g.rect(0, 0, KW, clipY); g.clip();
+  if (k === "cone") { g.fillStyle = "#E86A2C"; g.beginPath(); g.moveTo(x, y - w * 1.3); g.lineTo(x + w * 0.4, y); g.lineTo(x - w * 0.4, y); g.fill(); g.fillStyle = "#fff"; g.fillRect(x - w * 0.22, y - w * 0.6, w * 0.44, w * 0.15); }
+  if (k === "kb") sprite(KETTLE, x, y - w * 0.9, (w * 1.8) / 14, KPAL, g);
+  if (k === "palm") { const h = w * 6; g.fillStyle = "#6E4A12"; g.fillRect(x - w * 0.15, y - h, w * 0.3, h); g.fillStyle = "#2F5A2F"; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i - 2) * 0.6; g.beginPath(); g.ellipse(x + Math.cos(a) * w, y - h + Math.sin(a) * w * 0.5, w * 1.2, w * 0.3, a, 0, Math.PI * 2); g.fill(); } }
+  if (k === "sign") { const bw = w * 7, bh = w * 2.4; g.fillStyle = "#26231F"; g.fillRect(x - w * 0.1, y - bh * 1.6, w * 0.2, bh * 1.6); g.fillRect(x - bw / 2, y - bh * 2.2, bw, bh); g.fillStyle = "#B8432A"; g.fillRect(x - bw / 2 + 2, y - bh * 2.2 + 2, bw - 4, bh - 4); if (bw > 40) { g.fillStyle = "#fff"; g.font = `700 ${Math.round(bh * 0.42)}px Silkscreen, monospace`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("EXIT THE BOX", x, y - bh * 1.7); } }
+  if (k === "box") { const bw = w * 1.4, t = performance.now() / 300; g.fillStyle = `hsl(${(t * 60) % 360},80%,60%)`; g.fillRect(x - bw / 2, y - bw * 1.6, bw, bw); g.fillStyle = "#fff"; g.font = `700 ${Math.max(6, Math.round(bw * 0.7))}px Silkscreen, monospace`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("?", x, y - bw * 1.1); }
+  if (k === "roller") { g.fillStyle = "#3E5670"; g.fillRect(x - w * 1.1, y - w * 0.7, w * 2.2, w * 0.7); g.fillStyle = "#A9D8DE"; g.fillRect(x - w * 1.1, y - w * 0.55, w * 2.2, w * 0.12); }
+  g.restore();
+}
+function kRender() {
+  const g = KG, me = KT.me, segs = KT.segs, n = segs.length;
+  const base = kSeg(me.z), bi = base.i, pp = (me.z % SEG) / SEG;
+  const camY = CAMH + lerp(base.y0, base.y1, pp);
+  g.save();
+  if (KT.shake > 0) g.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
+  // sky
+  const sky = g.createLinearGradient(0, 0, 0, KH / 2); sky.addColorStop(0, "#1B1530"); sky.addColorStop(0.6, "#7B3A5A"); sky.addColorStop(1, "#E8A894"); g.fillStyle = sky; g.fillRect(0, 0, KW, KH);
+  KT.bgx = (KT.bgx || 0) + base.curve * (me.v / MAXV) * 0.6;
+  g.fillStyle = "#F2C14E"; g.beginPath(); g.arc(KW / 2 - KT.bgx * 0.2 % KW, KH * 0.34, 34, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#3A2440"; g.beginPath(); g.moveTo(0, KH / 2 + 10);
+  for (let x = 0; x <= KW + 40; x += 40) g.lineTo(x, KH / 2 - 20 - Math.abs(Math.sin((x + KT.bgx) / 90)) * 40); g.lineTo(KW, KH / 2 + 10); g.fill();
+  g.fillStyle = "#26182C"; g.fillRect(0, KH / 2 - 2, KW, KH / 2 + 2);
+  // road
+  let maxY = KH, x = 0, dx = -(base.curve * pp);
+  const drawn = [];
+  for (let k = 0; k < DRAW; k++) {
+    const s = segs[(bi + k) % n], loop = bi + k >= n ? KT.len : 0;
+    const p1 = { x: 0, y: s.y0, z: s.i * SEG + loop }, p2 = { x: 0, y: s.y1, z: (s.i + 1) * SEG + loop };
+    const camX = me.x * ROADW;
+    kProject(p1, camX - x, camY, me.z - (me.z >= KT.len ? KT.len : 0)); kProject(p2, camX - x - dx, camY, me.z);
+    x += dx; dx += s.curve;
+    s.clip = maxY; s.p1 = p1; s.p2 = p2; drawn.push(s);
+    if (p1.z - me.z <= DEPTH * 10 || p2.Y >= maxY || p2.Y >= p1.Y) continue;
+    const dark = Math.floor(s.i / 3) % 2;
+    g.fillStyle = dark ? "#2F5A2F" : "#3B6B38"; g.fillRect(0, p2.Y, KW, p1.Y - p2.Y);
+    const r1 = p1.Wd / 6, r2 = p2.Wd / 6;
+    kPoly(p1.X, p1.Y, p1.Wd + r1, p2.X, p2.Y, p2.Wd + r2, dark ? "#F3EFE8" : "#B8432A");
+    kPoly(p1.X, p1.Y, p1.Wd, p2.X, p2.Y, p2.Wd, dark ? "#55524E" : "#5C5954");
+    if (dark) { const l1 = p1.Wd / 40, l2 = p2.Wd / 40; kPoly(p1.X, p1.Y, l1, p2.X, p2.Y, l2, "#E6E1D6"); }
+    if (s.i === 0) { kPoly(p1.X, p1.Y, p1.Wd, p2.X, p2.Y, p2.Wd, "#F3EFE8"); for (let q = 0; q < 8; q++) { const a = p1.X - p1.Wd + (q * 2 * p1.Wd) / 8; g.fillStyle = "#141414"; if (q % 2) g.fillRect(a, p2.Y, (2 * p1.Wd) / 8, (p1.Y - p2.Y) / 2); else g.fillRect(a, p2.Y + (p1.Y - p2.Y) / 2, (2 * p1.Wd) / 8, (p1.Y - p2.Y) / 2 + 1); } }
+    maxY = p2.Y;
+  }
+  // sprites back to front
+  for (let k = drawn.length - 1; k > 0; k--) {
+    const s = drawn[k], p = s.p1; if (!p.s || p.z - me.z <= DEPTH * 10) continue;
+    const at = (ox) => p.X + p.s * ox * ROADW * KW / 2;
+    for (const pr of s.props) kProp(pr.k, at(pr.x), p.Y, p.s, s.clip);
+    if (s.boxes) for (const b of s.boxes) if (b.t <= 0) kProp("box", at(b.x), p.Y, p.s, s.clip);
+    for (const d of KT.drops) if (kSeg(d.z) === s) kProp("roller", at(d.x), p.Y, p.s, s.clip);
+    for (const c of KT.cars) if (!c.me && kSeg(c.z) === s) {
+      const f = (c.z % SEG) / SEG, Y = lerp(p.Y, s.p2.Y, f), sc = lerp(p.s, s.p2.s, f), X = lerp(p.X, s.p2.X, f) + sc * c.x * ROADW * KW / 2;
+      kKart(X, Y, sc * KW * 190, c, s.clip);
+    }
+  }
+  kKart(KW / 2, KH - 18 - (me.spin > 0 ? 0 : Math.abs(Math.sin(performance.now() / 60)) * (me.v > 100 ? 1 : 0)), 120, me);
+  // speed lines
+  if (me.boost > 0) { g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 2; g.beginPath(); for (let i = 0; i < 14; i++) { const a = Math.random() * Math.PI * 2, r = 120 + Math.random() * 80; g.moveTo(KW / 2 + Math.cos(a) * r, KH / 2 + Math.sin(a) * r * 0.6); g.lineTo(KW / 2 + Math.cos(a) * (r + 80), KH / 2 + Math.sin(a) * (r + 80) * 0.6); } g.stroke(); }
+  g.restore();
+  kHud();
+}
+function kText(s, x, y, size, col = "#fff", align = "center") { const g = KG; g.font = `700 ${size}px Silkscreen, monospace`; g.textAlign = align; g.textBaseline = "middle"; g.fillStyle = "#000"; g.fillText(s, x + 2, y + 2); g.fillStyle = col; g.fillText(s, x, y); }
+const fmt = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, "0")}`;
+function kHud() {
+  const g = KG, me = KT.me;
+  kText(["", "1ST", "2ND", "3RD", "4TH"][me.pos] || "", 14, 30, 30, me.pos === 1 ? "#F2C14E" : "#fff", "left");
+  kText(`LAP ${Math.min(LAPS, me.lap + 1)}/${LAPS}`, 14, 60, 14, "#fff", "left");
+  kText(fmt(KT.state === "count" ? 0 : KT.state === "finish" ? me.time : KT.t), KW - 14, 22, 14, "#fff", "right");
+  if (KT.best) kText("BEST " + fmt(KT.best), KW - 14, 42, 10, "#B9E08A", "right");
+  // item slot
+  g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(KW / 2 - 30, 8, 60, 44); g.strokeStyle = "#fff"; g.lineWidth = 2; g.strokeRect(KW / 2 - 30, 8, 60, 44);
+  kText(me.item ? { SHAKE: "SHAKE", ROLLER: "ROLLER", PREWORK: "PRE-WO" }[me.item] : "-", KW / 2, 30, 10, me.item ? "#F2C14E" : "#8C867A");
+  if (me.item) kText("SPACE", KW / 2, 62, 8, "#E6E1D6");
+  // standings
+  KT.cars.slice().sort((a, b) => a.pos - b.pos).forEach((c, i) => { g.fillStyle = c.me ? "rgba(184,67,42,.85)" : "rgba(0,0,0,.55)"; g.fillRect(8, 82 + i * 18, 128, 16); kText(`${c.pos} ${c.r.name}`, 13, 90 + i * 18, 9, "#fff", "left"); });
+  // speed
+  g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(KW - 128, KH - 22, 116, 12); g.fillStyle = me.boost > 0 ? "#F2C14E" : "#B9E08A"; g.fillRect(KW - 126, KH - 20, 112 * cl(me.v / (MAXV * 1.35), 0, 1), 8);
+  kText(Math.round(me.v / 100) + " km/h", KW - 70, KH - 32, 10);
+  // chatter
+  KT.msg.forEach((m, i) => { const s = (m.who ? m.who + ": " : "") + m.s; g.font = "700 11px Tahoma, sans-serif"; const w = g.measureText(s).width + 16; g.globalAlpha = cl(m.t, 0, 1); g.fillStyle = m.who === "Inner Critic" ? "rgba(60,58,54,.92)" : "rgba(20,19,17,.85)"; g.fillRect(KW / 2 - w / 2, KH - 90 + i * 22 - 150, w, 20); g.fillStyle = "#fff"; g.textAlign = "center"; g.fillText(s, KW / 2, KH - 80 + i * 22 - 150); g.globalAlpha = 1; });
+  if (KT.state === "count") { const n = 3 - Math.floor(KT.t); kText(n > 0 ? String(n) : "GO!", KW / 2, KH / 2 - 30, 64, n > 0 ? "#fff" : "#B9E08A"); if (KT.t < 1.2) kText("COMFORT ZONE GRAND PRIX", KW / 2, KH / 2 + 30, 16, "#F2C14E"); }
+  if (KT.state === "race" && KT.t < 1) kText("GO!", KW / 2, KH / 2 - 30, 64, "#B9E08A");
+  if (KT.state === "finish") {
+    g.fillStyle = "rgba(12,11,10,.78)"; g.fillRect(KW / 2 - 190, 70, 380, 230); g.strokeStyle = "#F2C14E"; g.strokeRect(KW / 2 - 190, 70, 380, 230);
+    kText("RESULTS", KW / 2, 96, 22, "#F2C14E");
+    const list = KT.cars.slice().sort((a, b) => (a.fin || 9) - (b.fin || 9) || dist(b) - dist(a));
+    list.forEach((c, i) => kText(`${i + 1}. ${c.r.name}${c.fin ? "  " + fmt(c.time) : "  ..."}`, KW / 2 - 160, 132 + i * 26, 13, c.me ? "#F2C14E" : "#fff", "left"));
+    if (KT.newBest) kText("NEW PERSONAL BEST!", KW / 2, 246, 13, "#B9E08A");
+    kText("ENTER or tap to race again", KW / 2, 276, 10, "#E6E1D6");
+  }
+}
+function kLoop(now) {
+  if (!KT.on) return;
+  const dt = Math.min(0.05, (now - (KT.last || now)) / 1000); KT.last = now;
+  kStep(dt); kRender();
+  KT.raf = requestAnimationFrame(kLoop);
+}
+function kStart() { if (!KT.segs.length) kBuild(); kNew(); if (!KT.on) { KT.on = true; KT.last = 0; KT.raf = requestAnimationFrame(kLoop); } KC.focus(); }
+function kStop() { KT.on = false; cancelAnimationFrame(KT.raf); }
+onOpen.kart = kStart;
+onClose.kart = kStop;
+const kActive = () => KT.on && !wins.kart.hidden && wins.kart.classList.contains("active");
+addEventListener("keydown", (e) => {
+  if (!kActive() || B.on) return;
+  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "KeyW", "KeyA", "KeyS", "KeyD", "Enter"].includes(e.code)) {
+    e.preventDefault(); kKeys[e.code] = true;
+    if (e.code === "Space" && KT.state === "race") kUse(KT.me);
+    if (e.code === "Enter" && KT.state === "finish") kStart();
+  }
+});
+addEventListener("keyup", (e) => { kKeys[e.code] = false; });
+addEventListener("blur", () => { for (const k in kKeys) kKeys[k] = false; });
+KC.addEventListener("pointerdown", (e) => {
+  if (KT.state === "finish") return kStart();
+  const r = KC.getBoundingClientRect(), fx2 = (e.clientX - r.left) / r.width;
+  if (e.pointerType !== "mouse") { if (fx2 > 0.4 && fx2 < 0.6 && (e.clientY - r.top) / r.height < 0.3) return kUse(KT.me); KT.touch = fx2 < 0.4 ? "L" : fx2 > 0.6 ? "R" : "G"; KC.setPointerCapture(e.pointerId); }
+});
+KC.addEventListener("pointermove", (e) => { if (!KT.touch) return; const r = KC.getBoundingClientRect(), fx2 = (e.clientX - r.left) / r.width; KT.touch = fx2 < 0.4 ? "L" : fx2 > 0.6 ? "R" : "G"; });
+["pointerup", "pointercancel"].forEach((ev) => KC.addEventListener(ev, () => (KT.touch = null)));
+$("#kitem").onclick = () => KT.state === "race" && kUse(KT.me);
+$("#kreset").onclick = () => kStart();
+
+/* ============================================================ Guestbook.exe
+   Entries live in Firestore (collection "guestbook", same project as the client portal).
+   Anyone can read and sign; only the coach account can reply or delete (see tools/firestore.rules).
+   ?gbdemo keeps entries in this browser only, for testing. */
+const GB = { store: null, last: null, done: false, opened: 0, coach: false };
+const GBADGES = { first: "FIRST REP TAKEN", box: "LEFT THE BOX", yet: 'SAID "YET"', week8: "WEEK 8 FINISHER", visit: "JUST VISITING" };
+const AV = { h: ["#4A3426", "#141414", "#C9902E", "#8A3A23", "#8C867A", "#E8B85A"], n: ["#3E5670", "#B8432A", "#5E8C3A", "#F2C14E", "#141414", "#E25B8D"], t: ["#A9D8DE", "#B8432A", "#26231F", "#F3EFE8", "#7B4FA3", "#5E8C3A"], s: ["#F1C9A5", "#D9A27E", "#B9805F", "#8A5A3C", "#5C3A24", "#FFE0C2"] };
+const shade = (hex, f = 0.82) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, "0")).join("");
+function drawAvatar(cv, code) {
+  const d = String(code || "00000").padEnd(5, "0").split("").map((x) => cl(+x || 0, 0, 5));
+  const [hi, ni, ti, si, style] = d, g = cv.getContext("2d");
+  const pal = { ...CPAL, h: AV.h[hi], H: shade(AV.h[hi], 1.25), n: AV.n[ni], t: AV.t[ti], T: shade(AV.t[ti]), s: AV.s[si], S: shade(AV.s[si]), x: "#141414" };
+  let map = CAYD_TOP.slice(0, 13);
+  if (style % 2) map = map.map((row, j) => (j >= 4 ? row.replace(/[hH]/g, (m, i) => (i < 3 || i > 10 ? "." : "s")) : row));
+  g.clearRect(0, 0, cv.width, cv.height); g.fillStyle = "#26231F"; g.fillRect(0, 0, cv.width, cv.height);
+  const px = Math.floor(Math.min(cv.width / 15, cv.height / 14));
+  sprite(map, cv.width / 2, cv.height / 2 + px * 0.5, px, pal, g);
+}
+async function gbStore() {
+  if (GB.store) return GB.store;
+  if (location.search.includes("gbdemo")) {
+    const read = () => { try { return JSON.parse(localStorage.getItem("xz_gb_demo") || "[]"); } catch (e) { return []; } };
+    const write = (a) => localStorage.setItem("xz_gb_demo", JSON.stringify(a));
+    return (GB.store = {
+      demo: true, coach: () => true,
+      async page(after) { const all = read().sort((a, b) => b.created - a.created); const i = after ? all.findIndex((x) => x.id === after.id) + 1 : 0; return all.slice(i, i + 10); },
+      async count() { return read().length; },
+      async add(e) { const a = read(); a.push({ ...e, id: Math.random().toString(36).slice(2), created: Date.now() }); write(a); },
+      async reply(id, text) { const a = read(); const e = a.find((x) => x.id === id); if (e) e.reply = text; write(a); },
+      async del(id) { write(read().filter((x) => x.id !== id)); },
+    });
+  }
+  const { FIREBASE, COACH_EMAIL } = await import("./portal/config.js");
+  const V = "10.12.2";
+  const [{ initializeApp, getApps }, A, F] = await Promise.all([
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`),
+  ]);
+  const app = getApps()[0] || initializeApp(FIREBASE), db = F.getFirestore(app), auth = A.getAuth(app), col = F.collection(db, "guestbook");
+  A.onAuthStateChanged(auth, (u) => { const c = !!u && u.emailVerified && String(u.email).toLowerCase() === COACH_EMAIL.toLowerCase(); if (c !== GB.coach) { GB.coach = c; gbLoad(true); } });
+  return (GB.store = {
+    coach: () => GB.coach,
+    async page(after) {
+      const q = after ? F.query(col, F.orderBy("created", "desc"), F.startAfter(after.snap), F.limit(10)) : F.query(col, F.orderBy("created", "desc"), F.limit(10));
+      return (await F.getDocs(q)).docs.map((s) => ({ id: s.id, snap: s, ...s.data(), created: s.data().created?.toMillis?.() || Date.now() }));
+    },
+    async count() { try { return (await F.getCountFromServer(col)).data().count; } catch (e) { return null; } },
+    add: (e) => F.addDoc(col, { ...e, created: F.serverTimestamp() }),
+    reply: (id, text) => F.updateDoc(F.doc(db, "guestbook", id), { reply: text }),
+    del: (id) => F.deleteDoc(F.doc(db, "guestbook", id)),
+  });
+}
+const gbList = $("#gblist"), gbStatus = $("#gbstatus");
+function gbEntry(e) {
+  const d = document.createElement("article"); d.className = "gbe";
+  const cv = document.createElement("canvas"); cv.width = 60; cv.height = 60; cv.className = "gbav"; drawAvatar(cv, e.avatar);
+  const body = document.createElement("div"); body.className = "gbb";
+  const h = document.createElement("div"); h.className = "gbh";
+  const nm = document.createElement("b"); nm.textContent = e.name; h.append(nm);
+  if (e.where) h.append(" · " + e.where);
+  h.append(" · " + new Date(e.created).toLocaleDateString());
+  const m = document.createElement("p"); m.textContent = e.msg;
+  const bd = document.createElement("span"); bd.className = "gbbadge b-" + e.badge; bd.textContent = GBADGES[e.badge] || "";
+  body.append(h, m, bd);
+  if (typeof e.doodle === "string" && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(e.doodle)) { const im = new Image(); im.src = e.doodle; im.alt = `Doodle by ${e.name}`; im.className = "gbdood"; im.loading = "lazy"; body.append(im); }
+  if (e.reply) { const r = document.createElement("div"); r.className = "gbreply"; const b = document.createElement("b"); b.textContent = "Cayd: "; r.append(b, e.reply); body.append(r); }
+  if (GB.store?.coach()) {
+    const tools = document.createElement("div"); tools.className = "gbtools";
+    const rb = document.createElement("button"); rb.className = "btn"; rb.textContent = e.reply ? "Edit reply" : "Reply";
+    rb.onclick = async () => { const t = prompt(`Reply to ${e.name}:`, e.reply || ""); if (t === null) return; await GB.store.reply(e.id, t.slice(0, 280)); gbLoad(true); };
+    const xb = document.createElement("button"); xb.className = "btn"; xb.textContent = "Delete";
+    xb.onclick = async () => { if (!confirm(`Delete ${e.name}'s entry? This can't be undone.`)) return; await GB.store.del(e.id); gbLoad(true); };
+    tools.append(rb, xb); body.append(tools);
+  }
+  d.append(cv, body); return d;
+}
+async function gbLoad(reset) {
+  if (reset) { GB.last = null; GB.done = false; gbList.textContent = ""; }
+  if (GB.done) return;
+  gbStatus.textContent = "Loading..."; $("#gbmore").hidden = true;
+  try {
+    const s = await gbStore();
+    const page = await s.page(GB.last);
+    if (reset) { const n = await s.count(); $("#gbcount").textContent = n == null ? "" : `${n.toLocaleString()} signature${n === 1 ? "" : "s"}`; }
+    if (!page.length && !GB.last) { gbList.innerHTML = '<p class="gbempty">No signatures yet. Be the first one out of the box.</p>'; }
+    page.forEach((e) => gbList.append(gbEntry(e)));
+    GB.last = page[page.length - 1] || GB.last; GB.done = page.length < 10; $("#gbmore").hidden = GB.done;
+    gbStatus.textContent = s.coach() ? "Signed in as Cayd: you can reply and delete" : "Be nice. Cayd reads every one.";
+  } catch (err) {
+    console.warn("guestbook", err);
+    gbStatus.textContent = "The guestbook is napping. Try again in a minute.";
+    if (!gbList.children.length) gbList.innerHTML = '<p class="gbempty">Couldn\'t load the guestbook right now.</p>';
+  }
+}
+$("#gbmore").onclick = () => gbLoad(false);
+function gbTab(which) {
+  $$("[data-gbtab]").forEach((b) => b.classList.toggle("on", b.dataset.gbtab === which));
+  $("#gbread").hidden = which !== "read"; $("#gbsign").hidden = which !== "sign";
+  if (which === "sign") { GB.opened = Date.now(); gbAvatar(); $("#gbdoodle").disabled = !PT.undo.length; $("#gbdoodlenote").textContent = PT.undo.length ? "Attach what's on the XZ Paint canvas right now" : "Draw something in XZ Paint first to attach it"; }
+}
+$$("[data-gbtab]").forEach((b) => (b.onclick = () => gbTab(b.dataset.gbtab)));
+// avatar builder
+const gbAv = [0, 0, 0, 1, 0];
+function gbAvatar() { drawAvatar($("#gbavc"), gbAv.join("")); }
+$$("[data-av]").forEach((b) => (b.onclick = () => { const k = +b.dataset.av; gbAv[k] = (gbAv[k] + 1) % (k === 4 ? 2 : 6); gbAvatar(); }));
+$("#gbrand").onclick = () => { for (let i = 0; i < 4; i++) gbAv[i] = Math.floor(Math.random() * 6); gbAv[4] = Math.random() < 0.5 ? 0 : 1; gbAvatar(); };
+$("#gbmsg").oninput = () => ($("#gbleft").textContent = 280 - $("#gbmsg").value.length);
+$("#gbsign").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const f = ev.target, out = $("#gbout");
+  const name = f.name.value.trim().slice(0, 40), where = f.where.value.trim().slice(0, 40), msg = f.msg.value.trim().slice(0, 280), badge = f.badge.value || "visit";
+  if (f.website.value) return; // bots fill hidden fields
+  if (!name || !msg) { out.textContent = "Name and a message, please."; return; }
+  if (/https?:|www\.|\.com\b|\.ru\b|<[a-z]/i.test(name + " " + where + " " + msg)) { out.textContent = "No links, please. Just words."; return; }
+  if (Date.now() - GB.opened < 4000) { out.textContent = "Whoa, speedy. Read it over once, then sign."; return; }
+  const lastSign = +(localStorage.getItem("xz_gb_last") || 0);
+  if (Date.now() - lastSign < 10 * 60 * 1000 && !location.search.includes("gbdemo")) { out.textContent = "You already signed a few minutes ago. One rep at a time."; return; }
+  const entry = { name, msg, badge, avatar: gbAv.join("") };
+  if (where) entry.where = where;
+  if (f.doodle.checked && PT.undo.length) {
+    const c = document.createElement("canvas"); c.width = 240; c.height = 153; c.getContext("2d").drawImage(PC, 0, 0, 240, 153);
+    const url = c.toDataURL("image/jpeg", 0.72); if (url.length < 60000) entry.doodle = url;
+  }
+  const btn = $("#gbgo"); btn.disabled = true; out.textContent = "Signing...";
+  try {
+    const s = await gbStore(); await s.add(entry);
+    localStorage.setItem("xz_gb_last", String(Date.now()));
+    f.reset(); $("#gbleft").textContent = 280;
+    out.textContent = "Signed! XZ-1: \"Logged. That's a vote for the new you.\"";
+    setTimeout(() => { out.textContent = ""; gbTab("read"); gbLoad(true); }, 1600);
+  } catch (err) { console.warn("guestbook sign", err); out.textContent = "That didn't go through. Try again in a minute."; }
+  btn.disabled = false;
+};
+onOpen.guestbook = (o) => { gbTab(o?.sign ? "sign" : "read"); gbLoad(true); };
+onOpen["guestbook:again"] = (o) => { if (o?.sign) gbTab("sign"); };
+$$("[data-gbsign]").forEach((b) => (b.onclick = () => openWin("guestbook", { sign: true })));
 
 /* ============================================================ start */
 function startDesktop() {
