@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Xitzone website — V.15 "XZ/OS" + desktop buddy + guestbook -->
+<!-- Xitzone website — V.16 "XZ/OS" + Coach Clip -->
 <title>Xitzone | Caydrick Bloomquist, Performance Coach</title>
 <meta name="description" content="Performance coach Caydrick Bloomquist. Free 8-week training programs matched to the gym you train in: hybrid, strength, EMOM and Tabata, threshold running, triphasic and tactical. Plus WARP neuro performance coaching and a gym design journal.">
 <meta property="og:title" content="Xitzone | Caydrick Bloomquist, Performance Coach">
-<meta property="og:description" content="Free 8-week programs matched to your gym, plus WARP neuro performance coaching.">
-<meta property="og:image" content="https://www.xitzone.com/images/og-card.jpg">
+<meta property="og:description" content="Boot up XZ/OS: free 8-week programs for the gym you train in, a pixel kart race, XZ Paint, and Clip, your retro AI paperclip.">
+<meta property="og:image" content="https://www.xitzone.com/images/og-xzos.png">
+<meta property="og:image:alt" content="A 90s-style XZ/OS desktop: an XZ Navigator window reading EXIT THE COMFORT ZONE, pixel-art Cayd in a headband, and Clip the retro AI paperclip.">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://www.xitzone.com/"><meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.xitzone.com/images/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.xitzone.com/images/og-xzos.png">
 <meta name="theme-color" content="#161513">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
@@ -256,6 +257,28 @@ details.warm li{margin:3px 0 3px 18px}
 .mail textarea{flex:1;min-height:150px}
 .mail .bar{padding:2px}
 
+/* ---------- XZ Notepad ---------- */
+.win[data-id=notepad]{display:flex;flex-direction:column}
+.npbar{display:flex;gap:4px;align-items:center;padding:4px 6px;font-size:12px}.npbar label{margin-left:6px;display:flex;gap:4px;align-items:center}#npinfo{margin-left:auto;color:#6B665E}
+.np{flex:1;min-height:0;display:flex}
+#nptext{flex:1;border:0;resize:none;outline:none;background:#fff;padding:6px 8px;font:400 19px/1.2 var(--term);color:#141414;user-select:text;-webkit-user-select:text}
+#nptext.nowrap{white-space:pre;overflow-x:auto}
+/* ---------- Coach Clip ---------- */
+#clip{position:fixed;right:14px;transition:right .35s;bottom:calc(var(--tb) + 6px);z-index:9000;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;transition:transform .4s,opacity .4s}
+#clip>*{pointer-events:auto}
+#clipc{width:96px;height:120px;image-rendering:pixelated;cursor:pointer;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.5))}
+#clip.drop{animation:clipdrop .55s cubic-bezier(.3,1.5,.6,1)}@keyframes clipdrop{from{transform:translateY(160px)}}
+#clip.leave{transform:translateY(170px);opacity:0}#clip.away{transform:translateX(140px);opacity:0;pointer-events:none}
+#clipbub{position:relative;width:270px;margin-bottom:6px;margin-right:24px;background:#FFFFE1;border:2px solid #141414;box-shadow:3px 3px 0 rgba(0,0,0,.45);padding:0 0 8px}
+#clipbub:after{content:"";position:absolute;right:30px;bottom:-12px;border:6px solid transparent;border-top:8px solid #141414}
+.cliphead{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#132013,#2F5A2F);color:#B9E08A;font:400 15px/1 var(--term);padding:3px 4px 3px 8px;letter-spacing:.04em}
+#clipx{background:none;border:0;color:#B9E08A;font-size:16px;line-height:1;cursor:pointer;padding:0 4px}
+#cliptxt{margin:8px 10px 0;font-size:12.5px;line-height:1.45;min-height:18px;user-select:text}
+.clipthink{font:400 17px var(--term);color:#2F5A2F}.clipthink:after{content:"";animation:clipdots 1s steps(4) infinite}
+@keyframes clipdots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+#clipbtns{display:flex;flex-wrap:wrap;gap:4px;margin:8px 10px 0}#clipbtns .btn{font-size:11px;padding:3px 8px;min-height:24px}
+@media (max-width:720px){#clipc{width:72px;height:90px}#clipbub{width:min(250px,calc(100vw - 40px));margin-right:10px}#clip{right:6px}}
+@media (prefers-reduced-motion:reduce){#clip.drop{animation:none}#clip{transition:none}}
 /* ---------- Guestbook ---------- */
 .gbspark{animation:spark 1.6s steps(2) infinite}@keyframes spark{50%{color:#B8432A;box-shadow:0 0 0 2px #F2C14E}}
 @media (prefers-reduced-motion:reduce){.gbspark{animation:none}}
@@ -417,6 +440,8 @@ details.warm li{margin:3px 0 3px 18px}
     <symbol id="i-paint" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="12" height="11" fill="#26231F"/><rect x="2" y="4" width="10" height="9" fill="#F3EFE8"/><rect x="3" y="5" width="2" height="2" fill="#B8432A"/><rect x="6" y="5" width="2" height="2" fill="#3E5670"/><rect x="9" y="5" width="2" height="2" fill="#F2C14E"/><rect x="3" y="8" width="2" height="2" fill="#5E8C3A"/><rect x="6" y="8" width="2" height="2" fill="#A9D8DE"/><rect x="11" y="0" width="2" height="2" fill="#8C867A"/><rect x="10" y="2" width="2" height="2" fill="#8C867A"/><rect x="9" y="4" width="2" height="2" fill="#B8432A"/><rect x="13" y="1" width="2" height="2" fill="#8A3A23"/><rect x="12" y="3" width="2" height="2" fill="#8A3A23"/></symbol>
     <symbol id="i-kart" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="3" fill="#4A3426"/><rect x="6" y="2" width="4" height="1" fill="#3E5670"/><rect x="7" y="4" width="2" height="2" fill="#D9A27E"/><rect x="3" y="7" width="10" height="4" fill="#B8432A"/><rect x="4" y="6" width="8" height="1" fill="#B8432A"/><rect x="6" y="8" width="4" height="1" fill="#F2C14E"/><rect x="1" y="10" width="4" height="4" fill="#141414"/><rect x="11" y="10" width="4" height="4" fill="#141414"/><rect x="2" y="11" width="2" height="2" fill="#8C867A"/><rect x="12" y="11" width="2" height="2" fill="#8C867A"/><rect x="0" y="14" width="16" height="1" fill="#F3EFE8"/></symbol>
     <symbol id="i-book" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="14" fill="#6E2414"/><rect x="3" y="1" width="11" height="13" fill="#B8432A"/><rect x="3" y="14" width="11" height="1" fill="#F3EFE8"/><rect x="5" y="4" width="7" height="3" fill="#F3EFE8"/><rect x="6" y="5" width="5" height="1" fill="#26231F"/><rect x="2" y="1" width="1" height="14" fill="#26231F"/><rect x="8" y="9" width="1" height="1" fill="#F2C14E"/><rect x="7" y="10" width="3" height="1" fill="#F2C14E"/><rect x="8" y="11" width="1" height="1" fill="#F2C14E"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 16 16"><path d="M5 5v7.5a2.5 2.5 0 0 0 5 0V3.5a1.8 1.8 0 0 0-3.6 0V11a.9.9 0 0 0 1.8 0V5.5" fill="none" stroke="#26231F" stroke-width="2" stroke-linecap="round"/><path d="M5 5v7.5a2.5 2.5 0 0 0 5 0V3.5a1.8 1.8 0 0 0-3.6 0V11a.9.9 0 0 0 1.8 0V5.5" fill="none" stroke="#C9CED6" stroke-width="1" stroke-linecap="round"/><rect x="4.4" y="7" width="6.2" height="2.6" fill="#0F1A0F"/><rect x="5.4" y="7.7" width="1.2" height="1.2" fill="#B9E08A"/><rect x="8.4" y="7.7" width="1.2" height="1.2" fill="#B9E08A"/></symbol>
+    <symbol id="i-note" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="14" fill="#141414"/><rect x="3" y="2" width="10" height="12" fill="#FFFFE1"/><rect x="3" y="2" width="10" height="2" fill="#3E5670"/><rect x="4" y="6" width="8" height="1" fill="#8C867A"/><rect x="4" y="8" width="7" height="1" fill="#8C867A"/><rect x="4" y="10" width="8" height="1" fill="#8C867A"/><rect x="4" y="12" width="5" height="1" fill="#8C867A"/><rect x="4" y="0" width="1" height="3" fill="#8C867A"/><rect x="7" y="0" width="1" height="3" fill="#8C867A"/><rect x="10" y="0" width="1" height="3" fill="#8C867A"/></symbol>
     <symbol id="i-power" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="7" fill="#B8432A"/><rect x="4" y="3" width="2" height="2" fill="#26231F"/><rect x="10" y="3" width="2" height="2" fill="#26231F"/><rect x="2" y="5" width="2" height="6" fill="#26231F"/><rect x="12" y="5" width="2" height="6" fill="#26231F"/><rect x="4" y="11" width="2" height="2" fill="#26231F"/><rect x="10" y="11" width="2" height="2" fill="#26231F"/><rect x="6" y="13" width="4" height="2" fill="#26231F"/></symbol>
     <symbol id="i-net" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="5" width="6" height="5" fill="#26231F"/><rect x="2" y="6" width="4" height="3" fill="#B9E08A"/><rect x="9" y="3" width="6" height="5" fill="#26231F"/><rect x="10" y="4" width="4" height="3" fill="#B9E08A"/><rect x="3" y="10" width="2" height="3" fill="#26231F"/><rect x="11" y="8" width="2" height="5" fill="#26231F"/><rect x="3" y="12" width="10" height="1" fill="#26231F"/></symbol>
   </defs>
@@ -441,6 +466,7 @@ details.warm li{margin:3px 0 3px 18px}
     <button class="ic" data-open="paint"><svg><use href="#i-paint"/></svg><span>XZ Paint</span></button>
     <button class="ic" data-open="kart"><svg><use href="#i-kart"/></svg><span>XZ Kart</span></button>
     <button class="ic" data-open="guestbook"><svg><use href="#i-book"/></svg><span>Guestbook</span></button>
+    <button class="ic" data-open="notepad"><svg><use href="#i-note"/></svg><span>Notepad</span></button>
     <button class="ic" data-open="trash"><svg><use href="#i-trash"/></svg><span>Comfort Zone</span></button>
   </nav>
 
@@ -474,7 +500,7 @@ details.warm li{margin:3px 0 3px 18px}
             <div class="ring">&#9668; <button data-ring="-1">prev</button> | Performance Webring | <button data-ring="1">next</button> &#9658;</div>
             <span class="badge88"><b>8</b>WEEKS<br>FREE</span>
           </div>
-          <p>Xitzone LLC provides general fitness education and coaching, not medical advice. Free programs are for healthy adults of all fitness levels; check with a healthcare provider before starting a new program. Individual results vary. Opinions are my own and do not represent Johnson Commercial Fitness, lululemon or any other brand. &copy; 2026 Xitzone LLC &middot; V.15</p>
+          <p>Xitzone LLC provides general fitness education and coaching, not medical advice. Free programs are for healthy adults of all fitness levels; check with a healthcare provider before starting a new program. Individual results vary. Opinions are my own and do not represent Johnson Commercial Fitness, lululemon or any other brand. &copy; 2026 Xitzone LLC &middot; V.16</p>
         </div>
       </div>
     </div>
@@ -688,6 +714,11 @@ details.warm li{margin:3px 0 3px 18px}
     </div>
     <div class="status"><span id="gbstatus">Be nice. Cayd reads every one.</span><span>No links. Public.</span></div>
   </section>
+  <section class="win" data-id="notepad" data-icon="i-note" data-title="notes.txt - XZ Notepad" data-w="520" data-h="420" data-x="r" data-y="60" aria-label="XZ Notepad">
+    <div class="npbar"><button class="btn" id="npnew">New</button><button class="btn" id="npsave">Save .txt</button><label><input type="checkbox" id="npwrap" checked> Word wrap</label><span id="npinfo"></span></div>
+    <div class="wb in np"><textarea id="nptext" spellcheck="false" aria-label="Notepad text"></textarea></div>
+    <div class="status"><span>Saved in this browser automatically</span><span id="nppos">Ln 1</span></div>
+  </section>
 
   <!-- ===== Comfort zone (trash) ===== -->
   <section class="win" data-id="trash" data-icon="i-trash" data-title="Comfort Zone" data-w="420" data-x="c" data-y="c" aria-label="Comfort zone">
@@ -712,13 +743,19 @@ details.warm li{margin:3px 0 3px 18px}
     <button data-open="paint" role="menuitem"><svg><use href="#i-paint"/></svg>XZ Paint</button>
     <button data-open="kart" role="menuitem"><svg><use href="#i-kart"/></svg>XZ Kart</button>
     <button data-open="guestbook" role="menuitem"><svg><use href="#i-book"/></svg>Guestbook</button>
+    <button data-open="notepad" role="menuitem"><svg><use href="#i-note"/></svg>XZ Notepad</button>
     <button data-open="contact" role="menuitem"><svg><use href="#i-mail"/></svg>Contact</button>
     <hr>
     <button data-open="agent" role="menuitem"><svg><use href="#i-bot"/></svg>Ask XZ-1</button>
     <button id="watch-skit" role="menuitem"><svg><use href="#i-tv"/></svg>Let Cayd use your computer</button>
+    <button id="clip-menu" role="menuitem"><svg><use href="#i-clip"/></svg>Coach Clip</button>
     <hr>
     <button id="shutdown" role="menuitem"><svg><use href="#i-power"/></svg>Shut Down...</button>
   </div>
+</div>
+<div id="clip" hidden aria-live="polite">
+  <div id="clipbub" class="out" hidden><div class="cliphead"><span id="cliphd">CLIP.AI v0.98</span><button id="clipx" aria-label="Close tip">&times;</button></div><p id="cliptxt"></p><div id="clipbtns"></div></div>
+  <canvas id="clipc" width="96" height="120" role="button" aria-label="Clip, your retro AI paperclip assistant. Click for help." tabindex="0"></canvas>
 </div>
 <footer id="taskbar">
   <button class="btn" id="startbtn" aria-haspopup="menu" aria-expanded="false"><svg><use href="#i-xz"/></svg><span>Start</span></button>
@@ -805,6 +842,7 @@ function openWin(id, opts = {}) {
   taskBtn(w);
   focusWin(w);
   if (!was) onOpen[id]?.(opts); else opts && onOpen[id + ":again"]?.(opts);
+  if (!was && !opts.quiet) clipHook(id);
   if (!opts.quiet && location.hash !== "#" + id && ["programs", "warp", "journal", "watch", "about", "contact"].includes(id)) history.replaceState(null, "", "#" + id);
 }
 function closeWin(id) {
@@ -1303,6 +1341,7 @@ const INTENTS = [
   [/youtube|video|watch|weekly rep|channel/, () => { openWin("watch"); say("Now playing The Weekly Rep."); }],
   [/about|who|cayd|caydrick|bio|coach\b|photo|picture/, () => { openWin("about"); say("Here's Cayd. Photos are in the viewer on the left."); }],
   [/contact|email|hire|talk|message|reach|price|cost|coaching/, () => { openWin("contact"); say("Message window's open. Pricing and coaching questions go straight to Cayd."); }],
+  [/\b(clip|clippy|paperclip|assistant)\b/, () => { clipOn(); say("Clip is on duty. He's the paperclip in the corner with the LED visor."); }],
   [/guest ?book|\bsign (it|the|your)\b/, () => { openWin("guestbook", { sign: true }); say("The guestbook is open. Pick your pixel look and leave your mark."); }],
   [/\b(race|racing|kart|go-?kart|video ?game|play a game)\b/, () => { openWin("kart"); say("XZ Kart is open. Beat the Inner Critic. Arrows to drive, Space for items."); }],
   [/\b(paint|draw|drawing|sketch|doodle)\b/, () => { openWin("paint"); say("XZ Paint is open. Make something, then download it or send it to Cayd."); }],
@@ -1465,8 +1504,12 @@ function bRender(now) {
     if (!it.landed) { it.vy += 1100 * B.dt; it.x += it.vx * B.dt; it.y += it.vy * B.dt; if (it.vy > 0 && it.y >= it.ty) { it.y = it.ty; it.landed = true; boom(it.x, it.y + 14, 8, 120, [K.bone, K.gray]); } }
     drawItem(g, it);
   }
-  drawCayd(g); stepFX(B.dt);
+  drawCayd(g);
+  const C = B.clip;
+  if (C) { drawClip(g, C.x, C.y - 15.5 * 3.4 + Math.sin(now / 220) * 2 - (C.hop || 0), 3.4, { look: [Math.sign(B.x - C.x), 0], blink: Math.sin(now / 900) > 0.97, talk: !!C.say, t: now / 1000, wave: C.wave }); }
+  stepFX(B.dt);
   if (B.say) bubble(B.x, headY(), B.say);
+  if (C?.say) bubble(C.x, C.y - 31 * 3.4, C.say);
   font(12, "ui", 700); const hs = B.manual ? "Cayd is using your computer  ·  click or Esc to take it back" : "Cayd is using your computer  ·  move your mouse to take it back";
   const hw = g.measureText(hs).width + 20; g.fillStyle = "rgba(20,19,17,.82)"; g.fillRect(W - hw - 10, 8, hw, 22); txt(hs, W - 20, 19, { size: 12, fam: "ui", col: K.bone, align: "right" });
   B.raf = requestAnimationFrame(bRender);
@@ -1779,7 +1822,49 @@ async function walkAbout(tk) {
   await walk(W * (0.2 + Math.random() * 0.6), H * (0.35 + Math.random() * 0.45), tk);
   await talk(pick(["*checks watch*", "*does a lunge*", "Nice wallpaper.", "*stretches*", "So many icons. So little time."]), tk, 1500);
 }
-const SCENES = [folderDive, paintSession, underTheHood, fourthWall, windowGym, treadmill, addressBar, agentChat, aboutSelfie];
+async function notepadDuet(tk) {
+  const el = ic("notepad"), r = el.getBoundingClientRect();
+  await walk(r.right + 40, r.bottom + 6, tk);
+  await talk("Time to write down my goals. Old school.", tk);
+  await dbl(el, tk);
+  const w = ensureOpen("notepad"); await nap(350, tk);
+  const keep = NP.value; B.cleanups.push(() => { NP.value = keep; npPos(); B.clip = null; });
+  const tr = NP.getBoundingClientRect();
+  await walk(tr.left + tr.width * 0.3, Math.min(tr.bottom + 26 * BS - 20, H - 44), tk);
+  NP.value = "";
+  const type = async (s, ms = 55) => { for (const ch of s) { NP.value += ch; NP.scrollTop = NP.scrollHeight; await nap(ch === "\n" ? 200 : ms, tk); } };
+  const C = { x: W + 60, y: B.y, say: null, hop: 0, wave: false }; B.clip = C;
+  const cSay = async (s, ms) => { C.say = s; await nap(ms ?? 1100 + s.length * 42, tk); C.say = null; await nap(160, tk); };
+  B.mode = "up"; await type("CAYD'S GOALS\n\n1. "); B.mode = "stand";
+  // Clip arrives
+  const cx = cl(B.x + 210, 80, W - 60);
+  await tween(700, tk, (p) => { C.x = lerp(W + 60, cx, ease(p)); C.hop = Math.abs(Math.sin(p * Math.PI * 3)) * 30 * (1 - p); });
+  C.wave = true; await cSay("Hi! It looks like you're writing a list! Would you like help?"); C.wave = false;
+  B.dir = 1; await talk("...no thanks, Clip.", tk, 1500);
+  await cSay("Great! I'll help!", 1200);
+  C.hop = 14; await nap(120, tk); C.hop = 0;
+  await type("Run a marathon tomorrow. Learn Mandarin. Become a CEO. Deadlift a car. Wake up at 3:45am. Cold plunge in a lake.", 16);
+  await cSay("There. Motivated. You're welcome.", 1500);
+  B.dir = 1; await talk("Clip. That's how people quit by Wednesday.", tk);
+  B.mode = "up"; while (NP.value.length && !NP.value.endsWith("1. ")) { NP.value = NP.value.slice(0, -1); await nap(8, tk); } B.mode = "stand";
+  await type("Do 1 rep today.");
+  await cSay("...one? Should I format that as a 47-page plan?");
+  await talk("One rep. Then tomorrow, one more.", tk);
+  await cSay("Processing...", 1200);
+  await cSay("...oh. OH. Small wins compound. That's in my 1998 encyclopedia!", 2600);
+  C.hop = 10; await type("\n2. Never miss twice.", 40); C.hop = 0;
+  await talk("...okay, that one's actually good.", tk);
+  await cSay("I've waited since 1997 for someone to say that.", 2000);
+  B.mode = "up"; C.wave = true; await walk(C.x - 50, B.y, tk, 220); B.mode = "up";
+  boom((B.x + C.x) / 2, B.y - 80, 26, 240, [K.gold, K.lcd, "#fff"]); float((B.x + C.x) / 2, B.y - 110, "HIGH FIVE", K.gold, 18);
+  await nap(500, tk); B.mode = "stand"; C.wave = false;
+  await type("\n\n- signed, Cayd & Clip", 45);
+  await cSay("Same time tomorrow? I'll bring a font.", 1800);
+  await tween(700, tk, (p) => { C.x = lerp(cx, W + 80, ease(p)); C.hop = Math.abs(Math.sin(p * Math.PI * 3)) * 26; });
+  B.clip = null;
+  await talk("(He's going to bring Comic Sans. I just know it.)", tk);
+}
+const SCENES = [folderDive, paintSession, underTheHood, fourthWall, windowGym, treadmill, addressBar, agentChat, aboutSelfie, notepadDuet];
 function nextScene() {
   let q = []; try { q = JSON.parse(sessionStorage.getItem("xz_buddy_q") || "[]"); } catch (e) {}
   if (!q.length) q = SCENES.map((_, i) => i).sort(() => Math.random() - 0.5);
@@ -1799,8 +1884,9 @@ async function director(tk) {
 function startSkit(manual = false) {
   if (B.on || !$("#boot").hidden || !$("#shut").hidden) return;
   clearTimeout(idle);
-  Object.assign(B, { on: true, exiting: false, manual, say: null, mode: "stand", prop: null, layer: null, items: [], cleanups: [], lift: 0, clipY: null, start: [...lastXY], started: performance.now(), last: performance.now() });
+  Object.assign(B, { on: true, exiting: false, manual, clip: null, say: null, mode: "stand", prop: null, layer: null, items: [], cleanups: [], lift: 0, clipY: null, start: [...lastXY], started: performance.now(), last: performance.now() });
   P = []; FT = []; B.tk++;
+  clipAway();
   const ov = $("#saver"); ov.hidden = false; ov.classList.add("buddy"); $("#startmenu").hidden = true;
   B.raf = requestAnimationFrame(bRender);
   director(B.tk);
@@ -1809,12 +1895,12 @@ function stopSkit() {
   if (!B.on || B.exiting) return;
   B.exiting = true; B.tk++;
   const c = B.cleanups.splice(0); c.forEach((f) => { try { f(); } catch (e) {} });
-  B.layer = null; B.prop = null; B.mode = "stand"; B.lift = 0;
+  B.layer = null; B.prop = null; B.mode = "stand"; B.lift = 0; B.clip = null;
   B.say = pick(["Oh! You're back. Act natural.", "AH. Okay. I was never here.", "Your computer. Your computer. Going.", "Welcome back! I touched nothing."]);
   setTimeout(() => {
     B.on = false; B.exiting = false; cancelAnimationFrame(B.raf); B.items = [];
     const ov = $("#saver"); ov.hidden = true; ov.classList.remove("buddy"); SKG.setTransform(1, 0, 0, 1, 0, 0); SKG.clearRect(0, 0, SKC.width, SKC.height);
-    resetIdle();
+    resetIdle(); clipBack();
   }, 1100);
 }
 let idle, lastXY = [0, 0];
@@ -2229,6 +2315,181 @@ onOpen.guestbook = (o) => { gbTab(o?.sign ? "sign" : "read"); gbLoad(true); };
 onOpen["guestbook:again"] = (o) => { if (o?.sign) gbTab("sign"); };
 $$("[data-gbsign]").forEach((b) => (b.onclick = () => openWin("guestbook", { sign: true })));
 
+/* ============================================================ XZ Notepad */
+const NP = $("#nptext");
+const NPDEF = "TO DO (Cayd)\n\n[ ] exit comfort zone\n[ ] drink water\n[x] beat the Inner Critic at XZ Kart\n[ ] stop letting Clip format my to-do lists\n\nNOTE TO SELF: one rep counts.\n";
+try { NP.value = localStorage.getItem("xz_notepad") ?? NPDEF; } catch (e) { NP.value = NPDEF; }
+const npSave = () => { try { localStorage.setItem("xz_notepad", NP.value); } catch (e) {} };
+const npPos = () => { const v = NP.value.slice(0, NP.selectionStart); $("#nppos").textContent = `Ln ${v.split("\n").length}, Col ${v.length - v.lastIndexOf("\n")}`; $("#npinfo").textContent = `${NP.value.length} chars`; };
+NP.addEventListener("input", () => { if (!B.on) npSave(); npPos(); });
+["keyup", "click"].forEach((ev) => NP.addEventListener(ev, npPos));
+$("#npnew").onclick = () => { if (NP.value && !confirm("Start a new note? The current one will be cleared.")) return; NP.value = ""; npSave(); npPos(); NP.focus(); };
+$("#npsave").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([NP.value], { type: "text/plain" })); a.download = "xz-notes.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+$("#npwrap").onchange = (e) => NP.classList.toggle("nowrap", !e.target.checked);
+onOpen.notepad = npPos;
+
+/* ============================================================ Coach Clip: retro AI assistant
+   An original paperclip character with an LED visor face. Pops up with "It looks like you're..." tips when windows open.
+   Click him for a menu. "Hide Clip" remembers the choice; Start > Coach Clip brings him back. */
+// The wire is drawn once at low resolution and scaled up with nearest-neighbour so it reads as pixel art.
+const CLIPWIRE = (() => {
+  const R = 3, c = document.createElement("canvas"); c.width = 14 * R; c.height = 31 * R;
+  const g = c.getContext("2d"), P = (x) => x * R;
+  const path = () => {
+    g.beginPath();
+    g.moveTo(P(2), P(9)); g.lineTo(P(2), P(25));          // outer left (free end at the top)
+    g.arc(P(6), P(25), P(4), Math.PI, 0, true);            // bottom U
+    g.lineTo(P(10), P(5));                                 // outer right
+    g.arc(P(7), P(5), P(3), 0, Math.PI, true);             // top U
+    g.lineTo(P(4), P(22));                                 // inner left
+    g.arc(P(6), P(22), P(2), Math.PI, 0, true);            // small bottom U
+    g.lineTo(P(8), P(11));                                 // inner right (free end)
+  };
+  g.translate(P(1), P(1)); g.lineCap = "round"; g.lineJoin = "round";
+  path(); g.strokeStyle = "#26231F"; g.lineWidth = P(1.7); g.stroke();
+  path(); g.strokeStyle = "#AEB6C2"; g.lineWidth = P(1.05); g.stroke();
+  g.translate(-0.35 * R, -0.35 * R); path(); g.strokeStyle = "#EEF2F6"; g.lineWidth = P(0.35); g.stroke();
+  return c;
+})();
+function drawClip(g, x0, y0, S, st = {}) {
+  const { look = [0, 0], blink = false, talk = 0, t = 0, wave = 0 } = st;
+  const ox = x0 - 7 * S, oy = y0 - 15.5 * S;
+  const px = (c, r, w = 1, h = 1, col) => { g.fillStyle = col; g.fillRect(Math.round(ox + c * S), Math.round(oy + r * S), Math.ceil(w * S), Math.ceil(h * S)); };
+  g.save(); g.imageSmoothingEnabled = false;
+  // feet
+  px(3.4, 30.2, 3, 1.4, "#26231F"); px(7.6, 30.2, 3, 1.4, "#26231F"); px(3.8, 30.4, 2.4, 0.8, "#B8432A"); px(8, 30.4, 2.4, 0.8, "#B8432A");
+  // wire arms
+  const a = wave ? Math.sin(t * 12) * 0.7 : 0;
+  g.lineCap = "round"; g.lineJoin = "round";
+  for (const [col, w] of [["#26231F", 0.75], ["#AEB6C2", 0.4]]) {
+    g.strokeStyle = col; g.lineWidth = Math.max(1.5, S * w); g.beginPath();
+    g.moveTo(ox + 3 * S, oy + 19 * S); g.lineTo(ox + 0.2 * S, oy + 21.5 * S); g.lineTo(ox + 0.6 * S, oy + 24.5 * S);
+    g.moveTo(ox + 11 * S, oy + 19 * S); g.lineTo(ox + 11 * S + Math.cos(-0.8 + a) * 3.6 * S, oy + 19 * S + Math.sin(-0.8 + a) * 3.6 * S); g.stroke();
+  }
+  g.drawImage(CLIPWIRE, ox, oy, 14 * S, 31 * S);
+  // rust headband around the top loop
+  px(3.6, 6.2, 8.2, 1.3, "#B8432A"); px(3.6, 6.2, 8.2, 0.35, "#E8A894");
+  // LED visor
+  px(1.5, 11.3, 11, 5.6, "#26231F"); px(2, 11.8, 10, 4.6, "#0F1A0F");
+  g.globalAlpha = 0.25; px(2, 11.8 + ((t * 5) % 4.6), 10, 0.4, "#B9E08A"); g.globalAlpha = 1;
+  const lx = cl(Math.round(look[0]), -1, 1) * 0.6, ly = cl(look[1], 0, 1) * 0.5, E = "#B9E08A";
+  if (blink) { px(4 + lx, 13.6, 2, 0.5, E); px(8 + lx, 13.6, 2, 0.5, E); }
+  else { px(4 + lx, 12.6 + ly, 2, 2, E); px(8 + lx, 12.6 + ly, 2, 2, E); px(4.3 + lx, 12.9 + ly, 0.7, 0.7, "#F3FFE0"); px(8.3 + lx, 12.9 + ly, 0.7, 0.7, "#F3FFE0"); }
+  if (talk) px(6, 15.2, 2, 0.5 + (Math.floor(t * 10) % 2) * 0.5, E); else { px(5.4, 15.2, 0.6, 0.5, E); px(6, 15.6, 2, 0.5, E); px(8, 15.2, 0.6, 0.5, E); }
+  // antenna LED on the outer free end + whistle on a lanyard
+  if (Math.floor(t * 2) % 2) px(2.3, 9.1, 1.4, 1.4, "#E25B8D");
+  g.strokeStyle = "#B8432A"; g.lineWidth = Math.max(1, S * 0.3); g.beginPath(); g.moveTo(ox + 4.5 * S, oy + 17 * S); g.lineTo(ox + 7 * S, oy + 20 * S); g.lineTo(ox + 9.5 * S, oy + 17 * S); g.stroke();
+  px(6.3, 19.8, 1.6, 1.1, "#F2C14E"); px(7.9, 20.1, 0.6, 0.5, "#C9902E");
+  g.restore();
+}
+const CLIP = { off: false, seen: new Set(), last: 0, t: 0, timer: 0, blinkAt: 0, talkUntil: 0, wave: 0, typing: 0, away: false };
+try { CLIP.off = localStorage.getItem("xz_clip_off") === "1"; CLIP.seen = new Set(JSON.parse(sessionStorage.getItem("xz_clip_seen") || "[]")); } catch (e) {}
+const clipEl = $("#clip"), clipC = $("#clipc"), clipG = clipC.getContext("2d"), clipBub = $("#clipbub"), clipTxt = $("#cliptxt"), clipBtns = $("#clipbtns");
+function clipDodge() {
+  const ag = wins.agent; let right = 14;
+  if (!phone() && ag && !ag.hidden) { const r = ag.getBoundingClientRect(); if (r.right > innerWidth - 130 && r.bottom > innerHeight - 260) right = Math.max(14, innerWidth - r.left + 4); }
+  if (right + 300 > innerWidth) right = 14;
+  clipEl.style.right = right + "px";
+}
+function clipFrame() {
+  CLIP.t += 0.09; const now = performance.now();
+  if (Math.floor(CLIP.t * 11) % 8 === 0) clipDodge();
+  if (now > CLIP.blinkAt + 150) { if (Math.random() < 0.03) CLIP.blinkAt = now; }
+  const r = clipC.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.3;
+  const look = [(lastXY[0] - cx) / 150, (lastXY[1] - cy) / 200];
+  clipG.clearRect(0, 0, clipC.width, clipC.height);
+  const bob = Math.sin(CLIP.t * 1.3) * 1.5;
+  drawClip(clipG, clipC.width / 2, clipC.height / 2 + bob, 3.6, { look, blink: now - CLIP.blinkAt < 150, talk: now < CLIP.talkUntil, t: CLIP.t, wave: now < CLIP.wave });
+}
+function clipShow() {
+  if (clipEl.hidden) { clipEl.hidden = false; clipEl.classList.remove("drop"); void clipEl.offsetWidth; clipEl.classList.add("drop"); }
+  if (!CLIP.timer) CLIP.timer = setInterval(clipFrame, 90);
+  clipFrame();
+}
+function clipHide() { clipEl.hidden = true; clearInterval(CLIP.timer); CLIP.timer = 0; clipBub.hidden = true; }
+function clipSay(text, btns = [], { title = "CLIP.AI v0.98" } = {}) {
+  if (CLIP.off || CLIP.away) return false;
+  clipShow(); clipBub.hidden = false; $("#cliphd").textContent = title;
+  clipBtns.textContent = ""; clipTxt.textContent = "";
+  const dots = document.createElement("span"); dots.className = "clipthink"; dots.textContent = "thinking"; clipTxt.append(dots);
+  const my = ++CLIP.typing; CLIP.wave = performance.now() + 900;
+  setTimeout(() => {
+    if (my !== CLIP.typing) return;
+    clipTxt.textContent = ""; let i = 0; CLIP.talkUntil = performance.now() + text.length * 22 + 200;
+    const step = () => { if (my !== CLIP.typing) return; clipTxt.textContent = text.slice(0, (i += 2)); if (i < text.length) setTimeout(step, 22); else btns.forEach(([label, fn], k) => { const b = document.createElement("button"); b.className = "btn" + (k === 0 ? " primary" : ""); b.textContent = label; b.onclick = (e) => { e.stopPropagation(); fn(); }; clipBtns.append(b); }); };
+    step();
+  }, 650);
+  return true;
+}
+const clipDone = () => { clipBub.hidden = true; };
+const CLIPTIPS = {
+  programs: "It looks like you're picking a program. Tip: choose the gym you actually train in, not the one you wish you trained in.",
+  paint: "It looks like you're making art. Would you like help? ...Kidding. You've got this. Hit 'Send to Cayd' when it's a masterpiece.",
+  kart: "It looks like you're trying to race. Pro tip: Foam Rollers go BEHIND you. The Inner Critic hates that.",
+  guestbook: "It looks like you're signing a guestbook. Bold move. Pick the 'Said yet' badge. It's my favorite.",
+  warp: "It looks like you're exploring your brain. Mine runs on a 486. Yours is way faster.",
+  journal: "It looks like you're reading. Respect. I just skim the headlines and pretend.",
+  about: "It looks like you're researching Cayd. Fun fact: the pixel version never misses leg day.",
+  contact: "It looks like you're writing to Cayd. Tip: say what you're training for. Better answers, faster.",
+  agent: "Oh, XZ-1! We go way back. It does the answers. I do the vibes.",
+  watch: "It looks like you're watching videos. Popcorn.exe not found. Protein shake.exe found.",
+  notepad: "It looks like you're writing a note! Would you like help? (I'm going to help either way.)",
+  trash: "It looks like you're opening the Comfort Zone. It's mostly excuses in there. I'd empty it.",
+};
+const CLIPQUIPS = [
+  "Processing... done. Conclusion: the best program is the one you'll actually do.",
+  "Did you know? Sleep is a performance enhancer. Legal in all 50 states.",
+  "I have 640K of memory and I still never skip my warm-up.",
+  "Missing one day is life. Missing two is a pattern. Never miss twice.",
+  "Error 418: I'm a paperclip, not a teapot. Anyway, drink some water.",
+  "I was trained on 3.5-inch floppies and pure belief. You're doing great.",
+  "Rumor has it Cayd's pixel twin lives on this desktop. Stop moving your mouse and see.",
+  "Every rep is a vote for who you're becoming. I'm holding the ballots together. I'm a paperclip.",
+];
+function clipHook(id) {
+  if (CLIP.off || CLIP.away || phone() || CLIP.seen.has(id) || !CLIPTIPS[id]) return;
+  if (Date.now() - CLIP.last < 35000) return;
+  CLIP.seen.add(id); CLIP.last = Date.now();
+  try { sessionStorage.setItem("xz_clip_seen", JSON.stringify([...CLIP.seen])); } catch (e) {}
+  setTimeout(() => clipSay(CLIPTIPS[id], [["Thanks, Clip", clipDone], ["Hide Clip", clipOff]]), 900);
+}
+function clipMenu() {
+  clipSay("What can I help you with? I know everything up to 1998.", [
+    ["Find a program", () => { clipDone(); openWin("programs"); }],
+    ["Race", () => { clipDone(); openWin("kart"); }],
+    ["Tell me something", () => clipSay(pick(CLIPQUIPS), [["Another", () => clipSay(pick(CLIPQUIPS), [["Thanks", clipDone]])], ["Thanks", clipDone]])],
+    ["Hide Clip", clipOff],
+  ]);
+}
+function clipOff() {
+  clipSay("Fine. I'll be in the Start menu if you need me. *dramatically unbends*", []);
+  setTimeout(() => { CLIP.off = true; try { localStorage.setItem("xz_clip_off", "1"); } catch (e) {} clipEl.classList.add("leave"); setTimeout(() => { clipEl.classList.remove("leave"); clipHide(); }, 600); }, 2600);
+}
+function clipOn() { CLIP.off = false; try { localStorage.removeItem("xz_clip_off"); } catch (e) {} clipSay("I'm back! Did you miss me? Don't answer that.", [["Hi Clip", clipDone]]); }
+clipC.onclick = () => (clipBub.hidden ? clipMenu() : clipDone());
+$("#clipx").onclick = (e) => { e.stopPropagation(); clipDone(); };
+$("#clip-menu").onclick = () => setTimeout(() => (CLIP.off ? clipOn() : clipMenu()), 120);
+// buddy interplay
+function clipAway() { CLIP.away = true; clipEl.classList.add("away"); }
+function clipBack() {
+  CLIP.away = false; clipEl.classList.remove("away");
+  if (!CLIP.seen.has("buddy") && !CLIP.off && !clipEl.hidden) { CLIP.seen.add("buddy"); setTimeout(() => clipSay("It looks like Cayd was using your computer. I saw nothing. I'm a paperclip.", [["Ha", clipDone]]), 1400); }
+}
+function clipIntro() {
+  if (CLIP.off) return;
+  clipShow();
+  if (CLIP.seen.has("intro")) return;
+  setTimeout(() => {
+    if (CLIP.seen.has("intro")) return;
+    CLIP.seen.add("intro"); CLIP.last = Date.now();
+    try { sessionStorage.setItem("xz_clip_seen", JSON.stringify([...CLIP.seen])); } catch (e) {}
+    clipSay("Hi! I'm Clip, your retro AI paperclip. It looks like you're trying to exit your comfort zone. Want help with that?", [
+      ["Yes, find me a program", () => { clipDone(); openWin("programs"); }],
+      ["Just browsing", () => clipSay("Cool cool. I'll be right here. Click me anytime.", [["OK", clipDone]])],
+    ]);
+  }, phone() ? 6000 : 4000);
+}
+
 /* ============================================================ start */
 function startDesktop() {
   const want = location.hash.slice(1);
@@ -2236,6 +2497,7 @@ function startDesktop() {
   if (!phone()) setTimeout(() => openWin("agent", { quiet: true }), reduced ? 0 : 450);
   if (wins[want] && want !== "welcome") setTimeout(() => openWin(want), reduced ? 0 : 650);
   resetIdle();
+  clipIntro();
 }
 (async () => {
   let booted = false;
