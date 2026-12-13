@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Xitzone website — V.16 "XZ/OS" + Coach Clip -->
+<!-- Xitzone website — V.17 "XZ/OS" + Train with Cayd -->
 <title>Xitzone | Caydrick Bloomquist, Performance Coach</title>
 <meta name="description" content="Performance coach Caydrick Bloomquist. Free 8-week training programs matched to the gym you train in: hybrid, strength, EMOM and Tabata, threshold running, triphasic and tactical. Plus WARP neuro performance coaching and a gym design journal.">
 <meta property="og:title" content="Xitzone | Caydrick Bloomquist, Performance Coach">
@@ -257,6 +257,34 @@ details.warm li{margin:3px 0 3px 18px}
 .mail textarea{flex:1;min-height:150px}
 .mail .bar{padding:2px}
 
+/* ---------- Train with Cayd setup wizard ---------- */
+.wz{display:grid;grid-template-columns:150px 1fr;height:100%;min-height:0;background:var(--face)}
+.wzside{background:linear-gradient(180deg,#6E2414,#B8432A 55%,#26231F);color:#fff;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;overflow:hidden}
+#wzcayd{width:96px;height:160px;image-rendering:pixelated}
+.wzbrand{font:700 16px var(--px);text-align:center;letter-spacing:.06em}.wzbrand small{display:block;font:400 15px var(--term);opacity:.85;letter-spacing:0}
+.wzsteps{list-style:none;font-size:11px;width:100%;display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.wzsteps li{padding:2px 6px;opacity:.6}.wzsteps li.on{opacity:1;background:rgba(0,0,0,.35);font-weight:700}.wzsteps li.ok{opacity:.9}.wzsteps li.ok:before{content:"\2713  "}
+.wzmain{display:flex;flex-direction:column;min-height:0}
+.wzbody{flex:1;overflow:auto;padding:16px 18px;background:var(--paper)}
+.wzstep h2{font:700 18px/1.2 var(--px);margin-bottom:4px}.wzsub{color:var(--muted);margin-bottom:12px}
+.wzbig{font-size:16px;font-weight:700;margin:10px 0}.wzstep p{margin-bottom:8px}.wzsmall{font-size:11.5px;color:var(--muted)}
+.wzlist{margin:6px 0 12px 20px;display:flex;flex-direction:column;gap:3px}
+.wzgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wzf{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:12px;margin-bottom:10px}
+.wzf input:not([type=range]),.wzf select,.wzf textarea{font:13px var(--ui);font-weight:400;padding:5px;border:2px inset #DDD;background:#fff;user-select:text;-webkit-user-select:text}
+.wzf textarea{resize:vertical}.wzf output{font-weight:700;color:var(--rust)}
+.wzchips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 12px}
+.wzc input{position:absolute;opacity:0;pointer-events:none}.wzc span{display:inline-block;padding:5px 9px;border:2px solid;border-color:#fff var(--dk) var(--dk) #fff;background:var(--face);font-size:12px;cursor:pointer}
+.wzc input:checked+span{background:var(--rust);color:#fff;border-color:var(--rust-d) #F3B0A0 #F3B0A0 var(--rust-d)}.wzc input:focus-visible+span{outline:1px dotted var(--ink);outline-offset:2px}
+.wzrow{margin-bottom:12px;font-size:12.5px}.wzrow b{display:block;margin-bottom:4px;font-size:12px}.wzr{display:inline-flex;gap:4px;align-items:center;margin:0 12px 4px 0}
+.wzq{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;padding:6px 0;border-bottom:1px dotted #C9C4B8;font-size:12.5px}
+.wzagree{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;font-weight:700;margin-top:8px}
+.wzreview{font-size:12.5px;display:grid;grid-template-columns:150px 1fr;gap:4px 12px}.wzreview dt{font-weight:700;color:var(--muted)}.wzreview dd{white-space:pre-wrap;word-break:break-word}
+.wzbar{height:22px;background:#fff;padding:2px;margin:12px 0}.wzbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#3E5670 0 14px,transparent 14px 17px);transition:width .3s}
+#wzlog{font:400 16px/1.2 var(--term);background:#141414;color:#B9E08A;padding:8px;height:150px;overflow:auto;white-space:pre-wrap}
+.wzbtns{display:flex;gap:6px;justify-content:flex-end;align-items:center;padding:10px 12px;border-top:2px groove #fff}
+#wzerr{margin-right:auto;color:var(--rust-d);font-weight:700;font-size:12px}
+@media (max-width:720px){.wz{grid-template-columns:1fr}.wzside{display:none}.wzgrid{grid-template-columns:1fr}.wzq{grid-template-columns:1fr auto auto}.wzreview{grid-template-columns:1fr}}
 /* ---------- XZ Notepad ---------- */
 .win[data-id=notepad]{display:flex;flex-direction:column}
 .npbar{display:flex;gap:4px;align-items:center;padding:4px 6px;font-size:12px}.npbar label{margin-left:6px;display:flex;gap:4px;align-items:center}#npinfo{margin-left:auto;color:#6B665E}
@@ -268,6 +296,7 @@ details.warm li{margin:3px 0 3px 18px}
 #clip>*{pointer-events:auto}
 #clipc{width:96px;height:120px;image-rendering:pixelated;cursor:pointer;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.5))}
 #clip.drop{animation:clipdrop .55s cubic-bezier(.3,1.5,.6,1)}@keyframes clipdrop{from{transform:translateY(160px)}}
+#clip.peek{transform:translateX(52px) rotate(-12deg);opacity:.92}
 #clip.leave{transform:translateY(170px);opacity:0}#clip.away{transform:translateX(140px);opacity:0;pointer-events:none}
 #clipbub{position:relative;width:270px;margin-bottom:6px;margin-right:24px;background:#FFFFE1;border:2px solid #141414;box-shadow:3px 3px 0 rgba(0,0,0,.45);padding:0 0 8px}
 #clipbub:after{content:"";position:absolute;right:30px;bottom:-12px;border:6px solid transparent;border-top:8px solid #141414}
@@ -442,6 +471,7 @@ details.warm li{margin:3px 0 3px 18px}
     <symbol id="i-book" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="14" fill="#6E2414"/><rect x="3" y="1" width="11" height="13" fill="#B8432A"/><rect x="3" y="14" width="11" height="1" fill="#F3EFE8"/><rect x="5" y="4" width="7" height="3" fill="#F3EFE8"/><rect x="6" y="5" width="5" height="1" fill="#26231F"/><rect x="2" y="1" width="1" height="14" fill="#26231F"/><rect x="8" y="9" width="1" height="1" fill="#F2C14E"/><rect x="7" y="10" width="3" height="1" fill="#F2C14E"/><rect x="8" y="11" width="1" height="1" fill="#F2C14E"/></symbol>
     <symbol id="i-clip" viewBox="0 0 16 16"><path d="M5 5v7.5a2.5 2.5 0 0 0 5 0V3.5a1.8 1.8 0 0 0-3.6 0V11a.9.9 0 0 0 1.8 0V5.5" fill="none" stroke="#26231F" stroke-width="2" stroke-linecap="round"/><path d="M5 5v7.5a2.5 2.5 0 0 0 5 0V3.5a1.8 1.8 0 0 0-3.6 0V11a.9.9 0 0 0 1.8 0V5.5" fill="none" stroke="#C9CED6" stroke-width="1" stroke-linecap="round"/><rect x="4.4" y="7" width="6.2" height="2.6" fill="#0F1A0F"/><rect x="5.4" y="7.7" width="1.2" height="1.2" fill="#B9E08A"/><rect x="8.4" y="7.7" width="1.2" height="1.2" fill="#B9E08A"/></symbol>
     <symbol id="i-note" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="14" fill="#141414"/><rect x="3" y="2" width="10" height="12" fill="#FFFFE1"/><rect x="3" y="2" width="10" height="2" fill="#3E5670"/><rect x="4" y="6" width="8" height="1" fill="#8C867A"/><rect x="4" y="8" width="7" height="1" fill="#8C867A"/><rect x="4" y="10" width="8" height="1" fill="#8C867A"/><rect x="4" y="12" width="5" height="1" fill="#8C867A"/><rect x="4" y="0" width="1" height="3" fill="#8C867A"/><rect x="7" y="0" width="1" height="3" fill="#8C867A"/><rect x="10" y="0" width="1" height="3" fill="#8C867A"/></symbol>
+    <symbol id="i-setup" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="4" width="14" height="11" fill="#141414"/><rect x="2" y="5" width="12" height="9" fill="#B8432A"/><rect x="2" y="5" width="12" height="2" fill="#6E2414"/><rect x="5" y="8" width="6" height="4" fill="#F3EFE8"/><rect x="6" y="9" width="4" height="1" fill="#141414"/><rect x="6" y="11" width="3" height="1" fill="#141414"/><rect x="7" y="0" width="2" height="5" fill="#F2C14E"/><rect x="5" y="2" width="6" height="1" fill="#F2C14E"/><rect x="6" y="3" width="4" height="1" fill="#F2C14E"/></symbol>
     <symbol id="i-power" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="7" fill="#B8432A"/><rect x="4" y="3" width="2" height="2" fill="#26231F"/><rect x="10" y="3" width="2" height="2" fill="#26231F"/><rect x="2" y="5" width="2" height="6" fill="#26231F"/><rect x="12" y="5" width="2" height="6" fill="#26231F"/><rect x="4" y="11" width="2" height="2" fill="#26231F"/><rect x="10" y="11" width="2" height="2" fill="#26231F"/><rect x="6" y="13" width="4" height="2" fill="#26231F"/></symbol>
     <symbol id="i-net" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="5" width="6" height="5" fill="#26231F"/><rect x="2" y="6" width="4" height="3" fill="#B9E08A"/><rect x="9" y="3" width="6" height="5" fill="#26231F"/><rect x="10" y="4" width="4" height="3" fill="#B9E08A"/><rect x="3" y="10" width="2" height="3" fill="#26231F"/><rect x="11" y="8" width="2" height="5" fill="#26231F"/><rect x="3" y="12" width="10" height="1" fill="#26231F"/></symbol>
   </defs>
@@ -455,6 +485,7 @@ details.warm li{margin:3px 0 3px 18px}
   <div class="wall" aria-hidden="true"><b>XITZONE</b><span>EXIT THE COMFORT ZONE</span></div>
   <nav id="icons" aria-label="Desktop">
     <button class="ic" data-open="welcome"><svg><use href="#i-web"/></svg><span>Welcome.htm</span></button>
+    <button class="ic" data-open="train"><svg><use href="#i-setup"/></svg><span>Train with Cayd</span></button>
     <button class="ic" data-open="programs"><svg><use href="#i-folder"/></svg><span>Free Programs</span></button>
     <button class="ic" data-open="warp"><svg><use href="#i-warp"/></svg><span>WARP_Setup.exe</span></button>
     <button class="ic" data-open="journal"><svg><use href="#i-news"/></svg><span>Journal</span></button>
@@ -485,7 +516,7 @@ details.warm li{margin:3px 0 3px 18px}
           <div class="kicker">Caydrick Bloomquist &middot; Performance Coach</div>
           <h1>Exit the<br><em>comfort zone.</em></h1>
           <p>Free 8-week training programs matched to the gym you actually train in, plus a journal on gym design, trends and what's next in the industry.</p>
-          <div class="cta"><button class="btn primary" data-open="programs">Find your free program</button><button class="btn" data-open="agent">Ask XZ-1</button><button class="btn" data-open="warp">Explore WARP</button><button class="btn gbspark" data-gbsign>&#10022; Sign my guestbook!</button></div>
+          <div class="cta"><button class="btn primary" data-open="programs">Find your free program</button><button class="btn" data-open="agent">Ask XZ-1</button><button class="btn" data-open="warp">Explore WARP</button><button class="btn primary" data-open="train">Train with me</button><button class="btn gbspark" data-gbsign>&#10022; Sign my guestbook!</button></div>
         </div>
         <div class="grid4">
           <button class="tile" data-open="programs"><h3><svg><use href="#i-folder"/></svg>Free programs</h3><p>Seven 8-week programs. Pick where you train, get 8 weeks built for that room.</p><u>Open folder &rsaquo;</u></button>
@@ -500,7 +531,7 @@ details.warm li{margin:3px 0 3px 18px}
             <div class="ring">&#9668; <button data-ring="-1">prev</button> | Performance Webring | <button data-ring="1">next</button> &#9658;</div>
             <span class="badge88"><b>8</b>WEEKS<br>FREE</span>
           </div>
-          <p>Xitzone LLC provides general fitness education and coaching, not medical advice. Free programs are for healthy adults of all fitness levels; check with a healthcare provider before starting a new program. Individual results vary. Opinions are my own and do not represent Johnson Commercial Fitness, lululemon or any other brand. &copy; 2026 Xitzone LLC &middot; V.16</p>
+          <p>Xitzone LLC provides general fitness education and coaching, not medical advice. Free programs are for healthy adults of all fitness levels; check with a healthcare provider before starting a new program. Individual results vary. Opinions are my own and do not represent Johnson Commercial Fitness, lululemon or any other brand. &copy; 2026 Xitzone LLC &middot; V.17</p>
         </div>
       </div>
     </div>
@@ -690,7 +721,7 @@ details.warm li{margin:3px 0 3px 18px}
       <canvas id="kc" width="640" height="400" tabindex="0" aria-label="Race: arrow keys or WASD to drive, Space to use your item"></canvas>
       <div class="kbar"><span><b>&#8593;</b> gas &nbsp;<b>&#8592; &#8594;</b> steer &nbsp;<b>Space</b> item &nbsp;<span class="kmob">Phone: hold left or right side to steer, gas is automatic.</span></span><span><button class="btn" id="kitem">Use item</button> <button class="btn" id="kreset">Restart</button></span></div>
     </div>
-    <div class="status"><span>3 laps &middot; Cayd vs Master Kettle, XZ-1 and the Inner Critic</span><span>Item boxes: ? on the track</span></div>
+    <div class="status"><span>3 laps &middot; Cayd vs Rob, Cale, Longhorndown, Master Kettle, XZ-1 and the Inner Critic</span><span>Item boxes: ? on the track</span></div>
   </section>
   <section class="win" data-id="guestbook" data-icon="i-book" data-title="Guestbook.exe" data-w="640" data-h="580" data-x="c" data-y="40" aria-label="Guestbook">
     <div class="gbtabs"><button class="btn on" data-gbtab="read">Read the book</button><button class="btn" data-gbtab="sign">Sign it</button><span id="gbcount"></span></div>
@@ -719,6 +750,45 @@ details.warm li{margin:3px 0 3px 18px}
     <div class="wb in np"><textarea id="nptext" spellcheck="false" aria-label="Notepad text"></textarea></div>
     <div class="status"><span>Saved in this browser automatically</span><span id="nppos">Ln 1</span></div>
   </section>
+  <section class="win" data-id="train" data-icon="i-setup" data-title="TrainWithCayd_Setup.exe" data-w="700" data-h="560" data-x="c" data-y="24" aria-label="Train with Cayd setup wizard">
+    <form class="wb wz" id="wzform" novalidate autocomplete="on">
+      <aside class="wzside"><canvas id="wzcayd" width="120" height="200"></canvas><div class="wzbrand">XZ SETUP<small>Train with Cayd v1.0</small></div><ol class="wzsteps" id="wzsteps"><li>Welcome</li><li>About</li><li>Your</li><li>Training</li><li>Schedule</li><li>Health</li><li>Coaching</li><li>Ready</li></ol></aside>
+      <div class="wzmain">
+        <div class="wzbody" id="wzbody"><div class="wzstep" data-step="0"><h2>Welcome to Train with Cayd Setup</h2><p class="wzbig">This wizard will install a stronger, more capable you.</p>
+  <p>It takes about 4 minutes. Answer honestly: Cayd reads every one personally and uses your answers to build your private online program in the Xitzone client portal.</p>
+  <ul class="wzlist"><li>A training plan written for you, not a template</li><li>Your workouts, logs and check-ins in one place</li><li>Direct coaching from Cayd</li></ul>
+  <p class="wzsmall">Click Next to continue, or Cancel to stay in your comfort zone.</p></div><div class="wzstep" data-step="1" hidden><h2>About you</h2><p class=wzsub>Who's getting stronger?</p><div class="wzgrid">
+  <label class="wzf">Name *<input name="name" data-label="Name" maxlength="80" required autocomplete="name"></label>
+  <label class="wzf">Email *<input name="email" data-label="Email" type="email" maxlength="120" required autocomplete="email"></label>
+  <label class="wzf">Phone (optional)<input name="phone" data-label="Phone" type="tel" maxlength="30" autocomplete="tel"></label>
+  <label class="wzf">Age<select name="age" data-label="Age"><option value="">Choose one</option><option>Under 18</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option><option>65+</option></select></label>
+  <label class="wzf">City / where you train<input name="city" data-label="Location" maxlength="80"></label>
+  <label class="wzf">How do you know Cayd?<select name="source" data-label="How do you know Cayd?"><option value="">Choose one</option><option>I'm Cayd's buddy</option><option>Instagram</option><option>YouTube</option><option>At the gym</option><option>Fire / military / police</option><option>A friend sent me</option><option>Other</option></select></label>
+  </div></div><div class="wzstep" data-step="2" hidden><h2>Your goals</h2><p class=wzsub>Pick up to 3. Then tell Cayd what a win looks like.</p><div class="wzchips" data-max="3" data-group="goals"><label class="wzc"><input type="checkbox" name="goals" value="Build strength"><span>Build strength</span></label><label class="wzc"><input type="checkbox" name="goals" value="Lose fat"><span>Lose fat</span></label><label class="wzc"><input type="checkbox" name="goals" value="Build muscle"><span>Build muscle</span></label><label class="wzc"><input type="checkbox" name="goals" value="Run faster or farther"><span>Run faster or farther</span></label><label class="wzc"><input type="checkbox" name="goals" value="Train for the job (fire, military, police)"><span>Train for the job (fire, military, police)</span></label><label class="wzc"><input type="checkbox" name="goals" value="Sport performance"><span>Sport performance</span></label><label class="wzc"><input type="checkbox" name="goals" value="Move without pain"><span>Move without pain</span></label><label class="wzc"><input type="checkbox" name="goals" value="Get back into it"><span>Get back into it</span></label><label class="wzc"><input type="checkbox" name="goals" value="Mental toughness"><span>Mental toughness</span></label><label class="wzc"><input type="checkbox" name="goals" value="Feel better, period"><span>Feel better, period</span></label></div>
+  <label class="wzf">In one sentence, what would make the next 12 weeks a win?<textarea name="win" data-label="12-week win" maxlength="400" rows="3" placeholder="Pass my PT test. Deadlift 315. Run a 5K without walking. Stop my back from hurting."></textarea></label></div><div class="wzstep" data-step="3" hidden><h2>Training experience</h2><p class=wzsub>No wrong answers. Everyone starts somewhere.</p><div class="wzrow"><b>How long have you trained consistently?</b><label class="wzr"><input type="radio" name="exp" value="Brand new"> Brand new</label><label class="wzr"><input type="radio" name="exp" value="Under 1 year" checked> Under 1 year</label><label class="wzr"><input type="radio" name="exp" value="1-3 years"> 1-3 years</label><label class="wzr"><input type="radio" name="exp" value="3+ years"> 3+ years</label></div>
+  <label class="wzf">Days per week you're active right now: <output id="wzactv">2</output><input type="range" name="active" data-label="Active days now" min="0" max="7" value="2" oninput="wzactv.value=this.value"></label>
+  <div class="wzrow"><b>Comfortable with</b><div class="wzchips"><label class="wzc"><input type="checkbox" name="comfy" value="Barbell"><span>Barbell</span></label><label class="wzc"><input type="checkbox" name="comfy" value="Dumbbells"><span>Dumbbells</span></label><label class="wzc"><input type="checkbox" name="comfy" value="Kettlebells"><span>Kettlebells</span></label><label class="wzc"><input type="checkbox" name="comfy" value="Machines"><span>Machines</span></label><label class="wzc"><input type="checkbox" name="comfy" value="Running"><span>Running</span></label><label class="wzc"><input type="checkbox" name="comfy" value="Rowing / bike"><span>Rowing / bike</span></label><label class="wzc"><input type="checkbox" name="comfy" value="Bodyweight"><span>Bodyweight</span></label><label class="wzc"><input type="checkbox" name="comfy" value="None yet"><span>None yet</span></label></div></div>
+  <label class="wzf">What does your training look like now?<textarea name="now" data-label="Current training" maxlength="400" rows="2" placeholder="Lift 3x a week, run on weekends, no real plan..."></textarea></label></div><div class="wzstep" data-step="4" hidden><h2>Schedule and equipment</h2><p class=wzsub>Your plan will fit your real life.</p><label class="wzf">Days per week you can train: <output id="wzdays">4</output><input type="range" name="days" data-label="Days per week" min="2" max="6" value="4" oninput="wzdays.value=this.value"></label>
+  <div class="wzrow"><b>Session length</b><label class="wzr"><input type="radio" name="len" value="30 min"> 30 min</label><label class="wzr"><input type="radio" name="len" value="45 min"> 45 min</label><label class="wzr"><input type="radio" name="len" value="60 min" checked> 60 min</label><label class="wzr"><input type="radio" name="len" value="75+ min"> 75+ min</label></div>
+  <div class="wzrow"><b>Where you train</b><label class="wzr"><input type="radio" name="where" value="Commercial gym" checked> Commercial gym</label><label class="wzr"><input type="radio" name="where" value="Home / garage gym"> Home / garage gym</label><label class="wzr"><input type="radio" name="where" value="CrossFit box"> CrossFit box</label><label class="wzr"><input type="radio" name="where" value="Fire station / base"> Fire station / base</label><label class="wzr"><input type="radio" name="where" value="Outdoors"> Outdoors</label><label class="wzr"><input type="radio" name="where" value="Hotel / always traveling"> Hotel / always traveling</label></div>
+  <label class="wzf">Equipment you have (optional)<input name="equip" data-label="Equipment" maxlength="200" placeholder="Barbell + rack, two kettlebells, a rower..."></label></div><div class="wzstep" data-step="5" hidden><h2>Health check</h2><p class=wzsub>Quick safety screen. Answering yes doesn't disqualify you.</p><div class="wzparq"><div class="wzq"><span>Has a doctor ever said you have a heart condition or high blood pressure?</span><label><input type="radio" name="pq0" value="No" checked> No</label><label><input type="radio" name="pq0" value="Yes"> Yes</label></div><div class="wzq"><span>Do you feel pain in your chest at rest, during daily activities, or when you exercise?</span><label><input type="radio" name="pq1" value="No" checked> No</label><label><input type="radio" name="pq1" value="Yes"> Yes</label></div><div class="wzq"><span>Have you lost balance from dizziness or lost consciousness in the last 12 months?</span><label><input type="radio" name="pq2" value="No" checked> No</label><label><input type="radio" name="pq2" value="Yes"> Yes</label></div><div class="wzq"><span>Have you been diagnosed with another chronic medical condition (other than heart disease or high blood pressure)?</span><label><input type="radio" name="pq3" value="No" checked> No</label><label><input type="radio" name="pq3" value="Yes"> Yes</label></div><div class="wzq"><span>Are you currently taking prescribed medication for a chronic medical condition?</span><label><input type="radio" name="pq4" value="No" checked> No</label><label><input type="radio" name="pq4" value="Yes"> Yes</label></div><div class="wzq"><span>Do you have a bone, joint or soft-tissue problem that could get worse if you become more active?</span><label><input type="radio" name="pq5" value="No" checked> No</label><label><input type="radio" name="pq5" value="Yes"> Yes</label></div><div class="wzq"><span>Has a doctor ever said you should only do medically supervised physical activity?</span><label><input type="radio" name="pq6" value="No" checked> No</label><label><input type="radio" name="pq6" value="Yes"> Yes</label></div></div>
+  <label class="wzf">Injuries, surgeries or anything that hurts?<textarea name="injuries" data-label="Injuries / pain" maxlength="400" rows="2" placeholder="Old ACL repair (2019), tight low back after long drives..."></textarea></label>
+  <p class="wzsmall" id="wzparqnote" hidden>Thanks for being honest. Since you answered yes, please check with your doctor before starting. Cayd will build around it with you.</p></div><div class="wzstep" data-step="6" hidden><h2>Coaching style</h2><p class=wzsub>How should Cayd coach you?</p><label class="wzf">How hard should Cayd push? <output id="wzpush">Balanced</output><input type="range" name="push" min="1" max="3" value="2" oninput="wzpush.value=['','Gentle encouragement','Balanced','Drill sergeant'][this.value]"></label>
+  <div class="wzrow"><b>Best way to reach you</b><label class="wzr"><input type="radio" name="contact" value="Text"> Text</label><label class="wzr"><input type="radio" name="contact" value="Email"> Email</label><label class="wzr"><input type="radio" name="contact" value="Either" checked> Either</label></div>
+  <label class="wzf">Anything else Cayd should know?<textarea name="notes" data-label="Notes" maxlength="600" rows="3" placeholder="My schedule changes every week. I hate burpees. I'm training for a wedding in May."></textarea></label>
+  <label class="wzagree"><input type="checkbox" name="consent" required> I agree to share these answers with Cayd for coaching. They're private and never shared or sold.</label></div><div class="wzstep" data-step="7" hidden><h2>Ready to install</h2><p class=wzsub>Review your answers, then click Install.</p><div class="wzreview" id="wzreview"></div></div>
+          <div class="wzstep" data-step="install" hidden><h2>Installing...</h2><p class="wzsub" id="wzinst">Preparing setup</p><div class="wzbar in"><i id="wzfill"></i></div><pre id="wzlog"></pre></div>
+          <div class="wzstep" data-step="done" hidden><h2>Setup complete</h2><p class="wzbig" id="wzdonename">You're in.</p>
+            <p>Cayd will reach out within 48 hours to talk through your goals and get your private program set up in the Xitzone client portal.</p>
+            <p><b>What happens next:</b></p><ol class="wzlist"><li>Cayd reviews your answers and reaches out.</li><li>You get an invite to the client portal.</li><li>Your program shows up there: workouts, logs, check-ins.</li></ol>
+            <p class="wzsmall">Already invited? <a href="portal/">Open the client portal</a>.</p></div>
+          <div class="wzstep" data-step="fail" hidden><h2>Setup could not finish</h2><p>Your answers didn't send. Check your connection and click Retry, or email Cayd at <a href="mailto:caydrick@xitzone.com">caydrick@xitzone.com</a>.</p></div>
+        </div>
+        <input name="website" tabindex="-1" autocomplete="off" class="gbhp" aria-hidden="true">
+        <div class="wzbtns"><span id="wzerr" role="alert"></span><button type="button" class="btn" id="wzback">&lt; Back</button><button type="button" class="btn primary" id="wznext">Next &gt;</button><button type="button" class="btn" id="wzcancel">Cancel</button></div>
+      </div>
+    </form>
+  </section>
 
   <!-- ===== Comfort zone (trash) ===== -->
   <section class="win" data-id="trash" data-icon="i-trash" data-title="Comfort Zone" data-w="420" data-x="c" data-y="c" aria-label="Comfort zone">
@@ -734,6 +804,7 @@ details.warm li{margin:3px 0 3px 18px}
   <div class="sm-side">XZ<i>/OS</i> 2000</div>
   <div class="sm-items" role="menu">
     <a href="portal/" role="menuitem" class="feat"><svg><use href="#i-key"/></svg>Client Login<small>Coaching portal</small></a>
+    <button data-open="train" role="menuitem" class="feat"><svg><use href="#i-setup"/></svg>Train with Cayd<small>Private online coaching</small></button>
     <hr>
     <button data-open="programs" role="menuitem"><svg><use href="#i-folder"/></svg>Free Programs</button>
     <button data-open="warp" role="menuitem"><svg><use href="#i-warp"/></svg>WARP Setup</button>
@@ -1341,6 +1412,7 @@ const INTENTS = [
   [/youtube|video|watch|weekly rep|channel/, () => { openWin("watch"); say("Now playing The Weekly Rep."); }],
   [/about|who|cayd|caydrick|bio|coach\b|photo|picture/, () => { openWin("about"); say("Here's Cayd. Photos are in the viewer on the left."); }],
   [/contact|email|hire|talk|message|reach|price|cost|coaching/, () => { openWin("contact"); say("Message window's open. Pricing and coaching questions go straight to Cayd."); }],
+  [/\b(train with|private (training|coaching)|personal train(ing|er)|online coaching|coach me|work with cayd|sign me up)\b/, () => { openWin("train"); say("Train with Cayd setup is open. Four minutes and you're in."); }],
   [/\b(clip|clippy|paperclip|assistant)\b/, () => { clipOn(); say("Clip is on duty. He's the paperclip in the corner with the LED visor."); }],
   [/guest ?book|\bsign (it|the|your)\b/, () => { openWin("guestbook", { sign: true }); say("The guestbook is open. Pick your pixel look and leave your mark."); }],
   [/\b(race|racing|kart|go-?kart|video ?game|play a game)\b/, () => { openWin("kart"); say("XZ Kart is open. Beat the Inner Critic. Arrows to drive, Space for items."); }],
@@ -1910,7 +1982,7 @@ function resetIdle() {
   if (reduced || !finePointer.matches || B.on) return;
   idle = setTimeout(() => {
     const a = document.activeElement;
-    if (document.hidden || (!wins.paint.hidden && wins.paint.classList.contains("active")) || (!wins.kart.hidden && wins.kart.classList.contains("active")) || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
+    if (document.hidden || ["paint", "kart", "train", "guestbook", "notepad"].some((id) => !wins[id].hidden && wins[id].classList.contains("active")) || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
     startSkit(false);
   }, 5000);
 }
@@ -1936,6 +2008,9 @@ const RACERS = [
   { name: "Cayd", map: CAYD_TOP.slice(0, 13), pal: CPAL, col: "#B8432A", ps: 1.15 },
   { name: "Master Kettle", map: KETTLE, pal: KPAL, col: "#3E5670", ps: 1.2, lines: ["Form first. Speed second.", "Breathe through the turn.", "Hips drive the kart."] },
   { name: "XZ-1", map: KBOT, pal: KPAL, col: "#5E8C3A", ps: 1.2, lines: ["Calculating optimal line...", "beep. passing. beep.", "I was built for this."] },
+  { name: "Rob", map: ["....gggggg....", "..gGgggggGgg..", ".gggggggggggg.", ".kkkkkkkkkkkk.", "..ssssssssss..", "..sesssssess..", "..ssssSsssss..", "..ssssmmssss..", "...ssssssss...", ".....sSSs.....", "..ccCcccCcc...", ".cCcccccccCcc.", "ccccCccccCcccc"], pal: { g: "#5B6B3A", G: "#3F4A28", k: "#2E3420", s: "#D9A27E", S: "#B9805F", e: "#141414", m: "#8A4A3A", c: "#6B7B45", C: "#3F4A28" }, col: "#4B5A2E", ps: 1.15, lines: ["Hooah! Eyes on the road.", "Rally point is the finish line.", "Embrace the suck.", "Cale, quit drafting me."] },
+  { name: "Cale", map: ["....gggggg....", "..gGgggggGgg..", ".gggggggggggg.", ".kkkkkkkkkkkk.", "..ssssssssss..", "..sesssssess..", "..ssssSsssss..", "..ssssmmssss..", "...ssssssss...", ".....sSSs.....", "..ccCcccCcc...", ".cCcccccccCcc.", "ccccCccccCcccc"], pal: { g: "#B8A27A", G: "#8C7A55", k: "#5C4E33", s: "#8A5A3C", S: "#6E4630", e: "#141414", m: "#5C3A24", c: "#C2AE86", C: "#8C7A55" }, col: "#9C8458", ps: 1.15, lines: ["Copy that. Passing on your left.", "Hydrate or die-drate.", "Rob, you're in my lane again.", "Oscar Mike. Let's go."] },
+  { name: "Longhorndown", map: [".....yyyy.....", "....kkkkkk....", "...yyyyyyyy...", "..kkkkkkkkkk..", "..yyyyyyyyyy..", "..ssssssssss..", "..sesssssess..", "..yYsssssYys..", "..ssssmmssss..", "...ssssssss...", ".....sSSs.....", "..kkkyyyykkk..", ".kkkkyyyykkkk."], pal: { y: "#F2C14E", Y: "#C9902E", k: "#141414", s: "#F1C9A5", S: "#D9A27E", e: "#141414", m: "#8A4A3A" }, col: "#141414", ps: 1.15, lines: ["GO HAWKS!", "Iowa nice. Iowa FAST.", "Corn-fed and full throttle.", "Black and gold, baby!"] },
   { name: "Inner Critic", map: KCRIT, pal: { k: "#141414", g: "#6B665E", w: "#fff" }, col: "#6B665E", ps: 1.3, lines: ["You're not a racer.", "You'll crash. You always do.", "Who said you could drive?", "Go back to the box."] },
 ];
 const SEG = 200, ROADW = 2000, CAMH = 1000, DRAW = 160, DEPTH = 1 / Math.tan((50 * Math.PI) / 180), LAPS = 3, MAXV = SEG * 45;
@@ -1960,8 +2035,10 @@ const kSeg = (z) => KT.segs[Math.floor(z / SEG) % KT.segs.length];
 const kKeys = {};
 const kNew = () => {
   Object.assign(KT, { state: "count", t: 0, msg: [], drops: [], best: +(localStorage.getItem("xz_kart_best") || 0), shake: 0, done: [] });
-  KT.cars = RACERS.map((r, i) => ({ r, me: i === 0, z: SEG * (6 - (i >> 1) * 3) + (i === 0 ? -SEG * 4 : 0), x: [0.0, -0.45, 0.45, 0][i] + (i === 0 ? -0.45 : 0), v: 0, lap: 0, item: null, boost: 0, spin: 0, lane: [0, -0.45, 0.45, 0.1][i], skill: [1, 0.9, 0.93, 0.87][i], fin: 0 }));
-  [[1, 0], [6, -0.5], [6, 0.5], [9, 0]].forEach(([z, x], i) => { KT.cars[i].z = SEG * z; KT.cars[i].x = x; KT.cars[i].lane = x; });
+  const SK = { "Master Kettle": 0.9, "XZ-1": 0.93, Rob: 0.91, Cale: 0.92, Longhorndown: 0.89, "Inner Critic": 0.87 };
+  KT.cars = RACERS.map((r, i) => ({ r, me: i === 0, z: 0, x: 0, v: 0, lap: 0, item: null, boost: 0, spin: 0, lane: 0, skill: i === 0 ? 1 : SK[r.name] || 0.9, fin: 0 }));
+  // grid: Cayd starts at the back, the Inner Critic on pole
+  [[1, 0], [6, -0.5], [6, 0.5], [9, -0.5], [9, 0.5], [12, -0.5], [12, 0.5]].forEach(([z, x], i) => { KT.cars[i].z = SEG * z; KT.cars[i].x = x; KT.cars[i].lane = x; });
   KT.me = KT.cars[0];
 };
 function kSay(who, s) { KT.msg.push({ who, s, t: 3 }); if (KT.msg.length > 2) KT.msg.shift(); }
@@ -2036,7 +2113,7 @@ function kStep(dt) {
 function kFinish() {
   KT.state = "finish"; KT.t2 = 0; const t = KT.me.time;
   if (!KT.best || t < KT.best) { KT.best = t; KT.newBest = true; try { localStorage.setItem("xz_kart_best", t.toFixed(2)); } catch (e) {} } else KT.newBest = false;
-  kSay("", KT.me.fin === 1 ? "1ST PLACE. Comfort Zone: exited at speed." : KT.me.fin === 4 ? "4th. Every champion has a 4th place story." : `${["", "1st", "2nd", "3rd"][KT.me.fin]} place. Rep it again.`);
+  kSay("", KT.me.fin === 1 ? "1ST PLACE. Comfort Zone: exited at speed." : KT.me.fin === RACERS.length ? "Last place. Every champion has a last place story." : `${["", "1st", "2nd", "3rd", "4th", "5th", "6th"][KT.me.fin]} place. Rep it again.`);
 }
 /* ---- render ---- */
 function kProject(p, cx, cy, cz) { const z = p.z - cz; p.s = DEPTH / z; p.X = Math.round(KW / 2 + p.s * (p.x - cx) * KW / 2); p.Y = Math.round(KH / 2 - p.s * (p.y - cy) * KH / 2); p.Wd = Math.round(p.s * ROADW * KW / 2); }
@@ -2120,7 +2197,7 @@ function kText(s, x, y, size, col = "#fff", align = "center") { const g = KG; g.
 const fmt = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, "0")}`;
 function kHud() {
   const g = KG, me = KT.me;
-  kText(["", "1ST", "2ND", "3RD", "4TH"][me.pos] || "", 14, 30, 30, me.pos === 1 ? "#F2C14E" : "#fff", "left");
+  kText(["", "1ST", "2ND", "3RD", "4TH", "5TH", "6TH", "7TH"][me.pos] || "", 14, 30, 30, me.pos === 1 ? "#F2C14E" : "#fff", "left");
   kText(`LAP ${Math.min(LAPS, me.lap + 1)}/${LAPS}`, 14, 60, 14, "#fff", "left");
   kText(fmt(KT.state === "count" ? 0 : KT.state === "finish" ? me.time : KT.t), KW - 14, 22, 14, "#fff", "right");
   if (KT.best) kText("BEST " + fmt(KT.best), KW - 14, 42, 10, "#B9E08A", "right");
@@ -2129,7 +2206,7 @@ function kHud() {
   kText(me.item ? { SHAKE: "SHAKE", ROLLER: "ROLLER", PREWORK: "PRE-WO" }[me.item] : "-", KW / 2, 30, 10, me.item ? "#F2C14E" : "#8C867A");
   if (me.item) kText("SPACE", KW / 2, 62, 8, "#E6E1D6");
   // standings
-  KT.cars.slice().sort((a, b) => a.pos - b.pos).forEach((c, i) => { g.fillStyle = c.me ? "rgba(184,67,42,.85)" : "rgba(0,0,0,.55)"; g.fillRect(8, 82 + i * 18, 128, 16); kText(`${c.pos} ${c.r.name}`, 13, 90 + i * 18, 9, "#fff", "left"); });
+  KT.cars.slice().sort((a, b) => a.pos - b.pos).forEach((c, i) => { g.fillStyle = c.me ? "rgba(184,67,42,.85)" : "rgba(0,0,0,.55)"; g.fillRect(8, 78 + i * 16, 128, 14); kText(`${c.pos} ${c.r.name}`, 13, 85 + i * 16, 8, "#fff", "left"); });
   // speed
   g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(KW - 128, KH - 22, 116, 12); g.fillStyle = me.boost > 0 ? "#F2C14E" : "#B9E08A"; g.fillRect(KW - 126, KH - 20, 112 * cl(me.v / (MAXV * 1.35), 0, 1), 8);
   kText(Math.round(me.v / 100) + " km/h", KW - 70, KH - 32, 10);
@@ -2138,12 +2215,12 @@ function kHud() {
   if (KT.state === "count") { const n = 3 - Math.floor(KT.t); kText(n > 0 ? String(n) : "GO!", KW / 2, KH / 2 - 30, 64, n > 0 ? "#fff" : "#B9E08A"); if (KT.t < 1.2) kText("COMFORT ZONE GRAND PRIX", KW / 2, KH / 2 + 30, 16, "#F2C14E"); }
   if (KT.state === "race" && KT.t < 1) kText("GO!", KW / 2, KH / 2 - 30, 64, "#B9E08A");
   if (KT.state === "finish") {
-    g.fillStyle = "rgba(12,11,10,.78)"; g.fillRect(KW / 2 - 190, 70, 380, 230); g.strokeStyle = "#F2C14E"; g.strokeRect(KW / 2 - 190, 70, 380, 230);
-    kText("RESULTS", KW / 2, 96, 22, "#F2C14E");
+    g.fillStyle = "rgba(12,11,10,.78)"; g.fillRect(KW / 2 - 190, 50, 380, 300); g.strokeStyle = "#F2C14E"; g.strokeRect(KW / 2 - 190, 50, 380, 300);
+    kText("RESULTS", KW / 2, 74, 22, "#F2C14E");
     const list = KT.cars.slice().sort((a, b) => (a.fin || 9) - (b.fin || 9) || dist(b) - dist(a));
-    list.forEach((c, i) => kText(`${i + 1}. ${c.r.name}${c.fin ? "  " + fmt(c.time) : "  ..."}`, KW / 2 - 160, 132 + i * 26, 13, c.me ? "#F2C14E" : "#fff", "left"));
-    if (KT.newBest) kText("NEW PERSONAL BEST!", KW / 2, 246, 13, "#B9E08A");
-    kText("ENTER or tap to race again", KW / 2, 276, 10, "#E6E1D6");
+    list.forEach((c, i) => kText(`${i + 1}. ${c.r.name}${c.fin ? "  " + fmt(c.time) : "  ..."}`, KW / 2 - 160, 104 + i * 24, 12, c.me ? "#F2C14E" : "#fff", "left"));
+    if (KT.newBest) kText("NEW PERSONAL BEST!", KW / 2, 282, 13, "#B9E08A");
+    kText("ENTER or tap to race again", KW / 2, 330, 10, "#E6E1D6");
   }
 }
 function kLoop(now) {
@@ -2315,6 +2392,92 @@ onOpen.guestbook = (o) => { gbTab(o?.sign ? "sign" : "read"); gbLoad(true); };
 onOpen["guestbook:again"] = (o) => { if (o?.sign) gbTab("sign"); };
 $$("[data-gbsign]").forEach((b) => (b.onclick = () => openWin("guestbook", { sign: true })));
 
+/* ============================================================ Train with Cayd setup wizard
+   Saves each intake to Firestore (collection "intakes": anyone can create, only the coach can read)
+   and emails Cayd a copy through FormSubmit. ?wzdemo skips both, for testing. */
+const WZ = { step: 0, max: 7 };
+const wzForm = $("#wzform"), wzSteps = $$("#wzsteps li");
+function wzDraw() { const cv = $("#wzcayd"), g = cv.getContext("2d"); g.clearRect(0, 0, cv.width, cv.height); sprite(CAYD[0], cv.width / 2, cv.height / 2, 4.4, CPAL, g); }
+function wzShow(s) {
+  $$(".wzstep", wzForm).forEach((d) => (d.hidden = d.dataset.step !== String(s)));
+  if (typeof s === "number") { WZ.step = s; wzSteps.forEach((li, i) => { li.classList.toggle("on", i === s); li.classList.toggle("ok", i < s); }); }
+  const n = typeof s === "number";
+  $("#wzback").hidden = !n || s === 0; $("#wznext").hidden = !n && s !== "done" && s !== "fail";
+  $("#wznext").textContent = s === "done" ? "Finish" : s === "fail" ? "Retry" : s === WZ.max ? "Install" : "Next >";
+  $("#wzcancel").hidden = s === "done" || s === "install";
+  $("#wzerr").textContent = ""; $("#wzbody").scrollTop = 0;
+  if (s === WZ.max) wzReview();
+}
+const wzVal = (name) => { const els = wzForm.elements[name]; if (!els) return ""; if (els instanceof RadioNodeList) { const c = [...els].filter((e) => e.checked).map((e) => e.value); return els[0]?.type === "checkbox" ? c.join(", ") : c[0] || ""; } return els.type === "checkbox" ? els.checked : String(els.value || "").trim(); };
+function wzCheck(s) {
+  if (s === 1) {
+    if (!wzVal("name")) return "Please enter your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(wzVal("email"))) return "Please enter a valid email so Cayd can reach you.";
+  }
+  if (s === 2 && !wzVal("goals")) return "Pick at least one goal.";
+  if (s === 6 && !wzForm.elements.consent.checked) return "Please check the box to share your answers with Cayd.";
+  return "";
+}
+const PUSH = ["", "Gentle encouragement", "Balanced", "Drill sergeant"];
+function wzAnswers() {
+  const parq = $$(".wzq", wzForm).map((q, i) => [q.firstElementChild.textContent, wzVal("pq" + i)]);
+  return [
+    ["Name", wzVal("name")], ["Email", wzVal("email")], ["Phone", wzVal("phone")], ["Age", wzVal("age")], ["Location", wzVal("city")], ["Knows Cayd from", wzVal("source")],
+    ["Goals", wzVal("goals")], ["12-week win", wzVal("win")],
+    ["Experience", wzVal("exp")], ["Active days now", wzVal("active")], ["Comfortable with", wzVal("comfy")], ["Current training", wzVal("now")],
+    ["Days per week", wzVal("days")], ["Session length", wzVal("len")], ["Trains at", wzVal("where")], ["Equipment", wzVal("equip")],
+    ["Health check", parq.filter(([, a]) => a === "Yes").map(([q]) => "YES: " + q).join("\n") || "All no"], ["Injuries / pain", wzVal("injuries")],
+    ["Push style", PUSH[+wzVal("push")] || "Balanced"], ["Contact by", wzVal("contact")], ["Notes", wzVal("notes")],
+  ];
+}
+function wzReview() {
+  const box = $("#wzreview"); box.textContent = "";
+  for (const [k, v] of wzAnswers()) { if (!v) continue; const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v; box.append(dt, dd); }
+}
+let wzStore = null;
+async function wzSave(entry) {
+  if (location.search.includes("wzdemo")) { await new Promise((r) => setTimeout(r, 400)); return; }
+  if (!wzStore) {
+    const { FIREBASE } = await import("./portal/config.js"); const V = "10.12.2";
+    const [{ initializeApp, getApps }, F] = await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`), import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)]);
+    const db = F.getFirestore(getApps()[0] || initializeApp(FIREBASE));
+    wzStore = (e) => F.addDoc(F.collection(db, "intakes"), { ...e, created: F.serverTimestamp() });
+  }
+  await wzStore(entry);
+}
+async function wzInstall() {
+  if (wzForm.elements.website.value) return;
+  wzShow("install");
+  const log = $("#wzlog"), fill = $("#wzfill"), inst = $("#wzinst"); log.textContent = "";
+  const lines = ["Extracting excuses.zip... 0 files found. Nice.", "Copying discipline.dll", "Registering habits.sys", "Installing never_miss_twice.exe", "Deleting comfort_zone.lnk", "Calibrating coach.exe to your goals", "Sending your answers to Cayd"];
+  const ans = wzAnswers(), summary = ans.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
+  const yes = ans.find(([k]) => k === "Health check")[1] !== "All no";
+  const save = wzSave({ name: wzVal("name").slice(0, 80), email: wzVal("email").toLowerCase().slice(0, 120), phone: wzVal("phone").slice(0, 30), goals: wzVal("goals").slice(0, 300), parqYes: yes, summary: summary.slice(0, 8000), status: "new" });
+  for (let i = 0; i < lines.length; i++) { inst.textContent = lines[i]; log.textContent += "> " + lines[i] + "\n"; fill.style.width = ((i + 1) / lines.length) * 100 + "%"; await new Promise((r) => setTimeout(r, 420)); }
+  try {
+    await save;
+    if (!location.search.includes("wzdemo")) fetch("https://formsubmit.co/ajax/caydrick@xitzone.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: `New Train with Cayd intake: ${wzVal("name")}${yes ? " (health check: YES)" : ""}`, _template: "box", _replyto: wzVal("email"), message: summary }) }).catch(() => {});
+    log.textContent += "> Done.\n";
+    $("#wzdonename").textContent = `You're in, ${wzVal("name").split(" ")[0]}.`;
+    try { localStorage.setItem("xz_intake_sent", String(Date.now())); } catch (e) {}
+    wzShow("done");
+    clipSay("It looks like you just installed a new you. I'll hold your papers. That's literally my job.", [["Thanks, Clip", clipDone]]);
+  } catch (err) { console.warn("intake", err); wzShow("fail"); }
+}
+$("#wznext").onclick = () => {
+  const s = WZ.step, cur = $$(".wzstep", wzForm).find((d) => !d.hidden)?.dataset.step;
+  if (cur === "done") { closeWin("train"); return; }
+  if (cur === "fail") { wzInstall(); return; }
+  const err = wzCheck(s); if (err) { $("#wzerr").textContent = err; return; }
+  if (s === WZ.max) wzInstall(); else wzShow(s + 1);
+};
+$("#wzback").onclick = () => WZ.step > 0 && wzShow(WZ.step - 1);
+$("#wzcancel").onclick = () => { if (WZ.step === 0 || confirm("Exit setup? Your answers won't be sent.")) closeWin("train"); };
+$$(".wzchips[data-max] input", wzForm).forEach((c) => c.addEventListener("change", () => { const box = c.closest(".wzchips"), on = $$("input:checked", box); if (on.length > +box.dataset.max) { c.checked = false; $("#wzerr").textContent = `Pick up to ${box.dataset.max}.`; } }));
+$$(".wzq input", wzForm).forEach((r) => r.addEventListener("change", () => ($("#wzparqnote").hidden = !$$(".wzq input[value=Yes]:checked", wzForm).length)));
+wzForm.addEventListener("submit", (e) => e.preventDefault());
+onOpen.train = () => { wzDraw(); const cur = $$(".wzstep", wzForm).find((d) => !d.hidden)?.dataset.step; if (cur === "done" || cur === "fail") { wzForm.reset(); wzShow(0); } else wzShow(WZ.step); };
+
 /* ============================================================ XZ Notepad */
 const NP = $("#nptext");
 const NPDEF = "TO DO (Cayd)\n\n[ ] exit comfort zone\n[ ] drink water\n[x] beat the Inner Critic at XZ Kart\n[ ] stop letting Clip format my to-do lists\n\nNOTE TO SELF: one rep counts.\n";
@@ -2409,7 +2572,7 @@ function clipShow() {
 function clipHide() { clipEl.hidden = true; clearInterval(CLIP.timer); CLIP.timer = 0; clipBub.hidden = true; }
 function clipSay(text, btns = [], { title = "CLIP.AI v0.98" } = {}) {
   if (CLIP.off || CLIP.away) return false;
-  clipShow(); clipBub.hidden = false; $("#cliphd").textContent = title;
+  clipShow(); clearTimeout(CLIP.peekT); clipEl.classList.remove("peek"); clipBub.hidden = false; $("#cliphd").textContent = title;
   clipBtns.textContent = ""; clipTxt.textContent = "";
   const dots = document.createElement("span"); dots.className = "clipthink"; dots.textContent = "thinking"; clipTxt.append(dots);
   const my = ++CLIP.typing; CLIP.wave = performance.now() + 900;
@@ -2421,7 +2584,8 @@ function clipSay(text, btns = [], { title = "CLIP.AI v0.98" } = {}) {
   }, 650);
   return true;
 }
-const clipDone = () => { clipBub.hidden = true; };
+const clipDone = () => { clipBub.hidden = true; clipPeek(); };
+function clipPeek() { clearTimeout(CLIP.peekT); if (!phone()) return; CLIP.peekT = setTimeout(() => { if (clipBub.hidden) clipEl.classList.add("peek"); }, 2500); }
 const CLIPTIPS = {
   programs: "It looks like you're picking a program. Tip: choose the gym you actually train in, not the one you wish you trained in.",
   paint: "It looks like you're making art. Would you like help? ...Kidding. You've got this. Hit 'Send to Cayd' when it's a masterpiece.",
@@ -2433,6 +2597,7 @@ const CLIPTIPS = {
   contact: "It looks like you're writing to Cayd. Tip: say what you're training for. Better answers, faster.",
   agent: "Oh, XZ-1! We go way back. It does the answers. I do the vibes.",
   watch: "It looks like you're watching videos. Popcorn.exe not found. Protein shake.exe found.",
+  train: "It looks like you're installing a new you. Great choice. Be honest on the health check. I'll hold your papers.",
   notepad: "It looks like you're writing a note! Would you like help? (I'm going to help either way.)",
   trash: "It looks like you're opening the Comfort Zone. It's mostly excuses in there. I'd empty it.",
 };
@@ -2447,7 +2612,7 @@ const CLIPQUIPS = [
   "Every rep is a vote for who you're becoming. I'm holding the ballots together. I'm a paperclip.",
 ];
 function clipHook(id) {
-  if (CLIP.off || CLIP.away || phone() || CLIP.seen.has(id) || !CLIPTIPS[id]) return;
+  if (CLIP.off || CLIP.away || CLIP.seen.has(id) || !CLIPTIPS[id]) return;
   if (Date.now() - CLIP.last < 35000) return;
   CLIP.seen.add(id); CLIP.last = Date.now();
   try { sessionStorage.setItem("xz_clip_seen", JSON.stringify([...CLIP.seen])); } catch (e) {}
@@ -2467,6 +2632,7 @@ function clipOff() {
 }
 function clipOn() { CLIP.off = false; try { localStorage.removeItem("xz_clip_off"); } catch (e) {} clipSay("I'm back! Did you miss me? Don't answer that.", [["Hi Clip", clipDone]]); }
 clipC.onclick = () => (clipBub.hidden ? clipMenu() : clipDone());
+clipC.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); clipC.click(); } };
 $("#clipx").onclick = (e) => { e.stopPropagation(); clipDone(); };
 $("#clip-menu").onclick = () => setTimeout(() => (CLIP.off ? clipOn() : clipMenu()), 120);
 // buddy interplay
