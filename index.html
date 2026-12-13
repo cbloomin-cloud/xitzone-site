@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Xitzone website — V.17 "XZ/OS" + Train with Cayd -->
+<!-- Xitzone website — V.18 "XZ/OS" + Neon Grid kart -->
 <title>Xitzone | Caydrick Bloomquist, Performance Coach</title>
 <meta name="description" content="Performance coach Caydrick Bloomquist. Free 8-week training programs matched to the gym you train in: hybrid, strength, EMOM and Tabata, threshold running, triphasic and tactical. Plus WARP neuro performance coaching and a gym design journal.">
 <meta property="og:title" content="Xitzone | Caydrick Bloomquist, Performance Coach">
@@ -531,7 +531,7 @@ details.warm li{margin:3px 0 3px 18px}
             <div class="ring">&#9668; <button data-ring="-1">prev</button> | Performance Webring | <button data-ring="1">next</button> &#9658;</div>
             <span class="badge88"><b>8</b>WEEKS<br>FREE</span>
           </div>
-          <p>Xitzone LLC provides general fitness education and coaching, not medical advice. Free programs are for healthy adults of all fitness levels; check with a healthcare provider before starting a new program. Individual results vary. Opinions are my own and do not represent Johnson Commercial Fitness, lululemon or any other brand. &copy; 2026 Xitzone LLC &middot; V.17</p>
+          <p>Xitzone LLC provides general fitness education and coaching, not medical advice. Free programs are for healthy adults of all fitness levels; check with a healthcare provider before starting a new program. Individual results vary. Opinions are my own and do not represent Johnson Commercial Fitness, lululemon or any other brand. &copy; 2026 Xitzone LLC &middot; V.18</p>
         </div>
       </div>
     </div>
@@ -719,9 +719,9 @@ details.warm li{margin:3px 0 3px 18px}
   <section class="win" data-id="kart" data-icon="i-kart" data-title="XZ Kart: Comfort Zone Grand Prix" data-w="700" data-h="540" data-x="c" data-y="30" aria-label="XZ Kart racing game">
     <div class="wb kart">
       <canvas id="kc" width="640" height="400" tabindex="0" aria-label="Race: arrow keys or WASD to drive, Space to use your item"></canvas>
-      <div class="kbar"><span><b>&#8593;</b> gas &nbsp;<b>&#8592; &#8594;</b> steer &nbsp;<b>Space</b> item &nbsp;<span class="kmob">Phone: hold left or right side to steer, gas is automatic.</span></span><span><button class="btn" id="kitem">Use item</button> <button class="btn" id="kreset">Restart</button></span></div>
+      <div class="kbar"><span><b>&#8593;</b> gas &nbsp;<b>&#8592; &#8594;</b> steer &nbsp;<b>Space</b> item &nbsp;<span class="kmob">Phone: hold left or right side to steer, gas is automatic.</span></span><span><button class="btn" id="kitem">Use item</button> <button class="btn" id="ktrack">Track: Neon Grid</button> <button class="btn" id="ksnd">Sound: On</button> <button class="btn" id="kreset">Restart</button></span></div>
     </div>
-    <div class="status"><span>3 laps &middot; Cayd vs Rob, Cale, Longhorndown, Master Kettle, XZ-1 and the Inner Critic</span><span>Item boxes: ? on the track</span></div>
+    <div class="status"><span>3 laps &middot; Cayd vs Rob, Cale, Longhorndown, Master Kettle, XZ-1 and the Inner Critic</span><span id="ktrackinfo">Neon Grid: hit the glowing boost pads</span></div>
   </section>
   <section class="win" data-id="guestbook" data-icon="i-book" data-title="Guestbook.exe" data-w="640" data-h="580" data-x="c" data-y="40" aria-label="Guestbook">
     <div class="gbtabs"><button class="btn on" data-gbtab="read">Read the book</button><button class="btn" data-gbtab="sign">Sign it</button><span id="gbcount"></span></div>
@@ -2014,7 +2014,9 @@ const RACERS = [
   { name: "Inner Critic", map: KCRIT, pal: { k: "#141414", g: "#6B665E", w: "#fff" }, col: "#6B665E", ps: 1.3, lines: ["You're not a racer.", "You'll crash. You always do.", "Who said you could drive?", "Go back to the box."] },
 ];
 const SEG = 200, ROADW = 2000, CAMH = 1000, DRAW = 160, DEPTH = 1 / Math.tan((50 * Math.PI) / 180), LAPS = 3, MAXV = SEG * 45;
-const KT = { segs: [], len: 0, raf: 0, on: false };
+const KT = { segs: [], len: 0, raf: 0, on: false, fr: 0, dt: 0.016, parts: [], grid: (() => { try { return localStorage.getItem("xz_kart_track") !== "sunset"; } catch (e) { return true; } })() };
+const NEON = { Cayd: "#FF5A1F", "Master Kettle": "#36C5FF", "XZ-1": "#7CFF4F", Rob: "#C6FF00", Cale: "#FFB347", Longhorndown: "#FFE600", "Inner Critic": "#B14DFF" };
+const kBestKey = () => "xz_kart_best" + (KT.grid ? "_grid" : "");
 function kBuild() {
   const segs = []; let y = 0;
   const add = (n, curve, hill) => { for (let i = 0; i < n; i++) { const p = i / n, y0 = y; y += hill * Math.sin(p * Math.PI) * 0 + hill / n; segs.push({ i: segs.length, curve, y0, y1: y, props: [], boxes: null }); } };
@@ -2029,12 +2031,14 @@ function kBuild() {
     if (i % 31 === 7) s.props.push({ k: "palm", x: i % 62 ? -2.2 : 2.2 });
   });
   [80, 230, 380, 520].forEach((i) => (segs[i].boxes = [-0.55, 0, 0.55].map((x) => ({ x, t: 0 }))));
+  // Neon Grid boost pads: [segment, lane]
+  [[40, 0.4], [160, -0.4], [300, 0], [450, 0.45], [600, -0.35], [680, 0.2]].forEach(([i, x]) => { for (let k = 0; k < 4; k++) segs[i + k].pad = x; });
   KT.segs = segs; KT.len = segs.length * SEG;
 }
 const kSeg = (z) => KT.segs[Math.floor(z / SEG) % KT.segs.length];
 const kKeys = {};
 const kNew = () => {
-  Object.assign(KT, { state: "count", t: 0, msg: [], drops: [], best: +(localStorage.getItem("xz_kart_best") || 0), shake: 0, done: [] });
+  Object.assign(KT, { state: "count", t: 0, msg: [], drops: [], best: +(localStorage.getItem(kBestKey()) || 0), shake: 0, done: [], parts: [], beep: -1 });
   const SK = { "Master Kettle": 0.9, "XZ-1": 0.93, Rob: 0.91, Cale: 0.92, Longhorndown: 0.89, "Inner Critic": 0.87 };
   KT.cars = RACERS.map((r, i) => ({ r, me: i === 0, z: 0, x: 0, v: 0, lap: 0, item: null, boost: 0, spin: 0, lane: 0, skill: i === 0 ? 1 : SK[r.name] || 0.9, fin: 0 }));
   // grid: Cayd starts at the back, the Inner Critic on pole
@@ -2054,7 +2058,7 @@ const PZ = 4.2 * SEG; // the player kart is drawn this far ahead of the camera
 const dist = (c) => c.lap * KT.len + c.z + (c.me ? PZ : 0);
 function kStep(dt) {
   KT.t += dt;
-  if (KT.state === "count") { if (KT.t > 3.2) { KT.state = "race"; KT.t = 0; kSay("Master Kettle", "One rep at a time. GO!"); } }
+  if (KT.state === "count") { const b = Math.floor(KT.t); if (b !== KT.beep && b < 3) { KT.beep = b; kSnd("beep"); } if (KT.t > 3.2) { KT.state = "race"; KT.t = 0; kSnd("go"); kSay("Master Kettle", KT.grid ? "Welcome to the grid. One rep at a time. GO!" : "One rep at a time. GO!"); } }
   const racing = KT.state === "race" || KT.state === "finish";
   const key = (c) => (c.fin ? 1e9 - c.fin : dist(c)), order = KT.cars.slice().sort((a, b) => key(b) - key(a));
   KT.cars.forEach((c) => (c.pos = order.indexOf(c) + 1));
@@ -2087,9 +2091,13 @@ function kStep(dt) {
     if (c.z >= KT.len) { c.z -= KT.len; if (racing && !c.fin) { c.lap++; if (c.lap >= LAPS) { c.fin = KT.done.push(c); c.time = KT.t; if (c.me) kFinish(); else kSay(c.r.name, c.r.name === "Inner Critic" ? "Told you. ...wait, did I win?" : "Finished. Good reps, everyone."); } else if (c.me) kSay("", c.lap === LAPS - 1 ? "FINAL LAP" : `LAP ${c.lap + 1}/${LAPS}`); } }
     // item boxes
     const off = c.me ? PZ : 0, s2 = kSeg(c.z + off);
-    if (s2.boxes && kSeg(oz + off) !== s2) for (const b of s2.boxes) if (b.t <= 0 && Math.abs(b.x - c.x) < 0.3) { b.t = 4; if (!c.item) { c.item = pick(ITEMS_K)[0]; if (c.me) kSay("", "Got: " + ITEMS_K.find((x) => x[0] === c.item)[1]); } }
+    if (s2.boxes && kSeg(oz + off) !== s2) for (const b of s2.boxes) if (b.t <= 0 && Math.abs(b.x - c.x) < 0.3) { b.t = 4; if (!c.item) { c.item = pick(ITEMS_K)[0]; if (c.me) kSnd("item"); if (c.me) kSay("", "Got: " + ITEMS_K.find((x) => x[0] === c.item)[1]); } }
+    // boost pads (Neon Grid)
+    if (KT.grid && s2.pad != null && Math.abs(s2.pad - c.x) < 0.24 && c.boost < 0.7) { c.boost = 0.9; if (c.me) { kSnd("boost"); KT.shake = Math.max(KT.shake, 0.25); if (Math.random() < 0.35) kSay("", pick(["BOOST PAD!", "Light speed. Literally.", "Grid boost engaged."])); } }
+    // light trails
+    if (KT.grid) { c.trT = (c.trT || 0) + dt; if (c.trT >= 0.03) { c.trT = 0; (c.tr ||= []).push({ z: c.lap * KT.len + c.z + off, x: c.x }); if (c.tr.length > 24) c.tr.shift(); } }
     // dropped rollers
-    for (const d of KT.drops) if (!d.hit && d.by !== c && Math.abs(d.z - ((c.z + off) % KT.len)) < SEG * 0.6 && Math.abs(d.x - c.x) < 0.25) { d.hit = 1; c.spin = 1.1; if (c.me) { KT.shake = 0.6; kSay("", "Rolled out. Literally."); } else if (d.by.me) kSay(c.r.name, c.r.name === "Inner Critic" ? "HEY. That's not fair!" : "Oof. Tight hamstrings."); }
+    for (const d of KT.drops) if (!d.hit && d.by !== c && Math.abs(d.z - ((c.z + off) % KT.len)) < SEG * 0.6 && Math.abs(d.x - c.x) < 0.25) { d.hit = 1; c.spin = 1.1; if (c.me) { kSnd("hit"); KT.shake = 0.6; kSay("", "Rolled out. Literally."); } else if (d.by.me) kSay(c.r.name, c.r.name === "Inner Critic" ? "HEY. That's not fair!" : "Oof. Tight hamstrings."); }
   }
   KT.drops = KT.drops.filter((d) => !d.hit);
   KT.segs.forEach((s) => s.boxes?.forEach((b) => (b.t -= dt)));
@@ -2111,29 +2119,146 @@ function kStep(dt) {
   KT.msg.forEach((m) => (m.t -= dt)); KT.msg = KT.msg.filter((m) => m.t > 0);
 }
 function kFinish() {
-  KT.state = "finish"; KT.t2 = 0; const t = KT.me.time;
-  if (!KT.best || t < KT.best) { KT.best = t; KT.newBest = true; try { localStorage.setItem("xz_kart_best", t.toFixed(2)); } catch (e) {} } else KT.newBest = false;
+  KT.state = "finish"; KT.t2 = 0; const t = KT.me.time; kSnd("finish");
+  if (!KT.best || t < KT.best) { KT.best = t; KT.newBest = true; try { localStorage.setItem(kBestKey(), t.toFixed(2)); } catch (e) {} } else KT.newBest = false;
   kSay("", KT.me.fin === 1 ? "1ST PLACE. Comfort Zone: exited at speed." : KT.me.fin === RACERS.length ? "Last place. Every champion has a last place story." : `${["", "1st", "2nd", "3rd", "4th", "5th", "6th"][KT.me.fin]} place. Rep it again.`);
+}
+/* ---- Neon Grid look ---- */
+function kGlowLine(path, col, w) { const g = KG; g.strokeStyle = col; g.globalAlpha = 0.22; g.lineWidth = w * 4; g.stroke(path); g.globalAlpha = 1; g.lineWidth = w; g.stroke(path); }
+function kPropNeon(k, x, y, w) {
+  const g = KG, tm = performance.now() / 1000;
+  if (k === "cone") { const p = new Path2D(); p.moveTo(x, y - w * 1.3); p.lineTo(x + w * 0.45, y); p.lineTo(x - w * 0.45, y); p.closePath(); g.fillStyle = "#12051A"; g.fill(p); kGlowLine(p, "#FF2BD6", Math.max(1, w * 0.12)); }
+  if (k === "palm") { const h = w * 6, p = new Path2D(); p.rect(x - w * 0.14, y - h, w * 0.28, h); g.fillStyle = "#070B18"; g.fill(p); kGlowLine(p, "#00E5FF", Math.max(1, w * 0.08)); g.fillStyle = (Math.floor(tm * 2 + x) % 2) ? "#FF2BD6" : "#FFE600"; g.globalAlpha = 0.35; g.beginPath(); g.arc(x, y - h, w * 0.7, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; g.beginPath(); g.arc(x, y - h, w * 0.25, 0, Math.PI * 2); g.fill(); }
+  if (k === "sign") { const bw = w * 7, bh = w * 2.4, p = new Path2D(); p.rect(x - bw / 2, y - bh * 2.2, bw, bh); g.fillStyle = "#0A0F1F"; g.fillRect(x - w * 0.1, y - bh * 1.2, w * 0.2, bh * 1.2); g.fillStyle = "#04060D"; g.fill(p); kGlowLine(p, "#00E5FF", Math.max(1, w * 0.1)); if (bw > 40) { g.font = `700 ${Math.round(bh * 0.42)}px Silkscreen, monospace`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#FF2BD6"; g.globalAlpha = 0.4; g.fillText("EXIT THE BOX", x + 1, y - bh * 1.7 + 1); g.globalAlpha = 1; g.fillStyle = "#E8FDFF"; g.fillText("EXIT THE BOX", x, y - bh * 1.7); } }
+  if (k === "box") { const bw = w * 1.4, d = bw * 0.3, hue = (tm * 120) % 360, col = `hsl(${hue},100%,62%)`, p = new Path2D(); const X = x - bw / 2, Y = y - bw * 1.7;
+    p.rect(X, Y, bw, bw); p.moveTo(X, Y); p.lineTo(X + d, Y - d); p.lineTo(X + bw + d, Y - d); p.lineTo(X + bw, Y); p.moveTo(X + bw + d, Y - d); p.lineTo(X + bw + d, Y + bw - d); p.lineTo(X + bw, Y + bw);
+    g.fillStyle = "rgba(10,14,30,.75)"; g.fillRect(X, Y, bw, bw); kGlowLine(p, col, Math.max(1, bw * 0.06)); g.fillStyle = "#fff"; g.font = `700 ${Math.max(6, Math.round(bw * 0.6))}px Silkscreen, monospace`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("?", x, Y + bw / 2 + 1); }
+  if (k === "roller") { const p = new Path2D(); p.rect(x - w * 1.1, y - w * 0.7, w * 2.2, w * 0.7); g.fillStyle = "#06101C"; g.fill(p); kGlowLine(p, "#36C5FF", Math.max(1, w * 0.1)); }
+}
+function kSkyNeon() {
+  const g = KG, bgx = KT.bgx || 0;
+  const sky = g.createLinearGradient(0, 0, 0, KH / 2); sky.addColorStop(0, "#010208"); sky.addColorStop(0.55, "#0B0830"); sky.addColorStop(1, "#2A0B4A"); g.fillStyle = sky; g.fillRect(0, 0, KW, KH);
+  g.fillStyle = "#CFE9FF"; for (let i = 0; i < 46; i++) { const sx = (((i * 137.5) % KW) - bgx * 0.05 + KW * 4) % KW, sy = (i * 61) % (KH * 0.33); g.globalAlpha = 0.3 + ((i * 7) % 5) / 8; g.fillRect(sx, sy, i % 7 ? 1 : 2, i % 7 ? 1 : 2); } g.globalAlpha = 1;
+  // striped synth sun
+  const sx = KW / 2 - ((bgx * 0.2) % KW), sy = KH * 0.36, R = 48; const sg = g.createLinearGradient(0, sy - R, 0, sy + R); sg.addColorStop(0, "#FFE600"); sg.addColorStop(0.55, "#FF2BD6"); sg.addColorStop(1, "#7A1AFF");
+  g.save(); g.beginPath(); g.arc(sx, sy, R, 0, Math.PI * 2); g.clip(); g.fillStyle = sg; g.fillRect(sx - R, sy - R, R * 2, R * 2); g.fillStyle = "#170A36"; for (let i = 0; i < 6; i++) { const yy = sy + 4 + i * 8 + ((performance.now() / 120) % 8); g.fillRect(sx - R, yy, R * 2, 1.5 + i * 0.7); } g.restore();
+  // wireframe mountains
+  const m = new Path2D(); m.moveTo(-10, KH / 2); for (let x = -10; x <= KW + 40; x += 30) m.lineTo(x, KH / 2 - 8 - Math.abs(Math.sin((x + bgx * 0.7) / 70)) * 34 - Math.abs(Math.sin((x + bgx * 0.7) / 23)) * 8); m.lineTo(KW + 40, KH / 2);
+  g.fillStyle = "#0A0620"; g.fill(m); kGlowLine(m, "#B14DFF", 1);
+  // skyline
+  const sk = new Path2D(), off = ((bgx * 0.45) % 64 + 64) % 64; g.fillStyle = "#04030C";
+  for (let i = -1; i < KW / 32 + 2; i++) { const id = i + Math.floor((bgx * 0.45) / 64) * 2, h = 10 + ((id * 2654435761) >>> 0) % 38, bx = i * 32 - off * 0.5; if (((id * 40503) >>> 0) % 3 === 0) continue; g.fillRect(bx, KH / 2 - h, 26, h); sk.moveTo(bx, KH / 2); sk.lineTo(bx, KH / 2 - h); sk.lineTo(bx + 26, KH / 2 - h); sk.lineTo(bx + 26, KH / 2);
+    g.fillStyle = i % 2 ? "rgba(0,229,255,.55)" : "rgba(255,43,214,.55)"; for (let wy = KH / 2 - h + 4; wy < KH / 2 - 3; wy += 6) for (let wx = bx + 4; wx < bx + 23; wx += 6) if (((wx * 7 + wy * 13 + id) | 0) % 5 === 0) g.fillRect(wx, wy, 2, 2); g.fillStyle = "#04030C"; }
+  kGlowLine(sk, "#00E5FF", 1);
+  g.fillStyle = "#03050C"; g.fillRect(0, KH / 2 - 1, KW, KH / 2 + 1);
+  const hz = g.createLinearGradient(0, KH / 2 - 14, 0, KH / 2 + 6); hz.addColorStop(0, "rgba(255,43,214,0)"); hz.addColorStop(0.7, "rgba(255,43,214,.35)"); hz.addColorStop(1, "rgba(0,229,255,0)"); g.fillStyle = hz; g.fillRect(0, KH / 2 - 14, KW, 20);
+  g.fillStyle = "#00E5FF"; g.fillRect(0, KH / 2 - 1, KW, 1);
+}
+function kTrail(c) {
+  const tr = c.tr; if (!tr || tr.length < 2) return;
+  const g = KG, col = NEON[c.r.name] || "#00E5FF", me = KT.me;
+  const pts = tr.map((p) => {
+    const zz = ((p.z % KT.len) + KT.len) % KT.len, s = kSeg(zz);
+    if (s.fr !== KT.fr || !s.p1 || !s.p1.s || s.p1.z - me.z <= DEPTH * 10) return null;
+    const f = (zz % SEG) / SEG, sc = lerp(s.p1.s, s.p2.s, f);
+    return { X: lerp(s.p1.X, s.p2.X, f) + sc * p.x * ROADW * KW / 2, Y: lerp(s.p1.Y, s.p2.Y, f), h: sc * KW * 190 * 0.3, clip: s.clip };
+  });
+  const n = pts.length;
+  for (let i = 0; i < n - 1; i++) {
+    const a = pts[i], b = pts[i + 1]; if (!a || !b || Math.abs(a.X - b.X) > KW) continue;
+    const fade = (i + 1) / n;
+    g.save(); g.beginPath(); g.rect(0, 0, KW, Math.min(a.clip, b.clip)); g.clip();
+    g.globalAlpha = 0.28 * fade; g.fillStyle = col; g.beginPath(); g.moveTo(a.X, a.Y); g.lineTo(a.X, a.Y - a.h); g.lineTo(b.X, b.Y - b.h); g.lineTo(b.X, b.Y); g.closePath(); g.fill();
+    g.globalAlpha = 0.9 * fade; g.strokeStyle = col; g.lineWidth = Math.max(1, b.h * 0.1); g.beginPath(); g.moveTo(a.X, a.Y - a.h); g.lineTo(b.X, b.Y - b.h); g.stroke();
+    g.strokeStyle = "#fff"; g.globalAlpha = 0.5 * fade; g.lineWidth = Math.max(0.5, b.h * 0.03); g.stroke();
+    g.restore();
+  }
+}
+function kParts() {
+  const g = KG, dt = KT.dt;
+  for (const p of KT.parts) { p.t -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; g.globalAlpha = Math.max(0, p.t / 0.9); g.fillStyle = p.col; g.fillRect(p.x, p.y, p.sz, p.sz); }
+  g.globalAlpha = 1; KT.parts = KT.parts.filter((p) => p.t > 0);
+}
+/* ---- synth soundtrack + effects (Web Audio, no files) ---- */
+const KS = { on: (() => { try { return localStorage.getItem("xz_kart_snd") !== "0"; } catch (e) { return true; } })(), ctx: null };
+const NOTE = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const KPROG = [[45, 57, 60, 64], [41, 53, 57, 60], [48, 55, 60, 64], [43, 55, 59, 62]];
+function kAudio() {
+  if (KS.ctx || !KS.on) return;
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  try {
+    const c = (KS.ctx = new AC());
+    KS.master = c.createGain(); KS.master.gain.value = 0; KS.master.connect(c.destination);
+    KS.music = c.createGain(); KS.music.gain.value = 0.55; KS.music.connect(KS.master);
+    KS.eng = c.createOscillator(); KS.eng.type = "sawtooth"; KS.engF = c.createBiquadFilter(); KS.engF.type = "lowpass"; KS.engF.frequency.value = 500; KS.engG = c.createGain(); KS.engG.gain.value = 0;
+    KS.eng.connect(KS.engF); KS.engF.connect(KS.engG); KS.engG.connect(KS.master); KS.eng.start();
+    const b = c.createBuffer(1, Math.floor(c.sampleRate * 0.25), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; KS.noise = b;
+    KS.next = c.currentTime + 0.1; KS.step = 0;
+  } catch (e) { KS.ctx = null; }
+}
+function kTone(t, f, dur, type, vol, dest, slide) { const c = KS.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(dest || KS.master); o.start(t); o.stop(t + dur + 0.02); }
+function kNoise(t, dur, vol, hp) { const c = KS.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = KS.noise; f.type = "highpass"; f.frequency.value = hp; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(KS.music); s.start(t); s.stop(t + dur); }
+function kMusic() {
+  const c = KS.ctx, spb = 60 / 118 / 4;
+  if (KS.next < c.currentTime) KS.next = c.currentTime + 0.05;
+  while (KS.next < c.currentTime + 0.15) {
+    const t = KS.next, st = KS.step, ch = KPROG[Math.floor(st / 32) % 4];
+    if (st % 2 === 0) kTone(t, NOTE(ch[0] - 12 + (st % 4 === 2 ? 12 : 0)), spb * 1.8, "sawtooth", 0.2, KS.music);
+    kTone(t, NOTE(ch[1 + (st % 3)] + 12), spb * 0.9, "square", 0.045, KS.music);
+    if (st % 4 === 0) kTone(t, 130, 0.2, "sine", 0.55, KS.music, 40);
+    if (st % 8 === 4) kNoise(t, 0.14, 0.22, 1500);
+    if (st % 2 === 1) kNoise(t, 0.03, 0.07, 7000);
+    KS.next += spb; KS.step++;
+  }
+}
+function kSnd(k) {
+  const c = KS.ctx; if (!c || !KS.on) return; const t = c.currentTime;
+  if (k === "beep") kTone(t, 660, 0.18, "square", 0.14);
+  if (k === "go") kTone(t, 1320, 0.45, "square", 0.14);
+  if (k === "item") { kTone(t, 880, 0.08, "square", 0.1); kTone(t + 0.08, 1320, 0.14, "square", 0.1); }
+  if (k === "boost") kTone(t, 180, 0.55, "sawtooth", 0.14, null, 1400);
+  if (k === "hit") kTone(t, 420, 0.5, "square", 0.14, null, 55);
+  if (k === "finish") [0, 4, 7, 12].forEach((n, i) => kTone(t + i * 0.12, NOTE(72 + n), 0.3, "square", 0.11));
+}
+function kSoundFrame(active) {
+  const c = KS.ctx; if (!c) return;
+  const on = KS.on && active;
+  KS.master.gain.setTargetAtTime(on ? 0.32 : 0, c.currentTime, 0.08);
+  if (!on) return;
+  if (c.state === "suspended") c.resume();
+  kMusic();
+  const me = KT.me, v = me ? me.v / MAXV : 0;
+  KS.eng.frequency.setTargetAtTime(42 + v * 120 + (me && me.boost > 0 ? 45 : 0), c.currentTime, 0.05);
+  KS.engG.gain.setTargetAtTime(KT.state === "race" ? 0.04 + v * 0.05 : 0, c.currentTime, 0.1);
 }
 /* ---- render ---- */
 function kProject(p, cx, cy, cz) { const z = p.z - cz; p.s = DEPTH / z; p.X = Math.round(KW / 2 + p.s * (p.x - cx) * KW / 2); p.Y = Math.round(KH / 2 - p.s * (p.y - cy) * KH / 2); p.Wd = Math.round(p.s * ROADW * KW / 2); }
 function kPoly(x1, y1, w1, x2, y2, w2, col) { KG.fillStyle = col; KG.beginPath(); KG.moveTo(x1 - w1, y1); KG.lineTo(x2 - w2, y2); KG.lineTo(x2 + w2, y2); KG.lineTo(x1 + w1, y1); KG.closePath(); KG.fill(); }
 function kKart(x, y, w, c, clipY) {
   const s = w / 20; if (s < 0.25 || y < 0) return;
+  // pixel-shatter burst when a kart gets hit
+  if (c.spin > 0 && !c.dz) { c.dz = true; const col = KT.grid ? NEON[c.r.name] || "#00E5FF" : c.r.col; for (let i = 0; i < 26; i++) { const a = Math.random() * Math.PI * 2, v = (40 + Math.random() * 160) * Math.max(0.4, s / 3); KT.parts.push({ x: x + (Math.random() - 0.5) * 16 * s, y: y - Math.random() * 14 * s, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, t: 0.9, sz: Math.max(2, s * (1 + Math.random() * 1.5)), col: Math.random() < 0.3 ? "#fff" : col }); } }
+  if (c.spin <= 0) c.dz = false;
   const g = KG; g.save(); if (clipY !== undefined) { g.beginPath(); g.rect(0, 0, KW, clipY); g.clip(); }
   const spin = c.spin > 0 ? Math.sin(c.spin * 30) : 0;
   g.translate(x, y); if (spin) g.scale(spin < 0 ? -1 : 1, 1);
   const rr = (a, b, w2, h, col) => { g.fillStyle = col; g.fillRect(Math.round(a * s), Math.round(b * s), Math.ceil(w2 * s), Math.ceil(h * s)); };
-  rr(-10, -5, 5, 5, "#141414"); rr(5, -5, 5, 5, "#141414");
-  rr(-9, -9, 18, 6, c.r.col); rr(-7, -11, 14, 3, c.r.col); rr(-9, -4, 18, 2, "#26231F"); rr(-3, -8, 6, 2, "#F2C14E");
+  if (KT.grid) {
+    const n = NEON[c.r.name] || "#00E5FF";
+    g.globalAlpha = 0.4; g.fillStyle = n; g.beginPath(); g.ellipse(0, 0, 15 * s, 3.2 * s, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+    rr(-10, -5, 5, 5, "#05060A"); rr(5, -5, 5, 5, "#05060A"); rr(-10, -2.5, 5, 1, n); rr(5, -2.5, 5, 1, n);
+    rr(-9, -9, 18, 6, "#0B0E18"); rr(-7, -11, 14, 3, "#0B0E18"); rr(-9, -9, 18, 1, n); rr(-9, -4, 18, 1.2, n); rr(-7, -11, 14, 1, n); rr(-9, -9, 1, 6, n); rr(8, -9, 1, 6, n); rr(-3, -8, 6, 2, "#fff");
+  } else { rr(-10, -5, 5, 5, "#141414"); rr(5, -5, 5, 5, "#141414");
+  rr(-9, -9, 18, 6, c.r.col); rr(-7, -11, 14, 3, c.r.col); rr(-9, -4, 18, 2, "#26231F"); rr(-3, -8, 6, 2, "#F2C14E"); }
   const m = c.r.map, ps = (s * c.r.ps * 10) / m[0].length;
   sprite(m, 0, -11 * s - (m.length * ps) / 2 + 2 * s, ps, c.r.pal, g);
-  if (c.boost > 0) { g.fillStyle = Math.random() < 0.5 ? "#F2C14E" : "#B8432A"; g.fillRect(-6 * s, -1 * s, 4 * s, (2 + Math.random() * 4) * s); g.fillRect(2 * s, -1 * s, 4 * s, (2 + Math.random() * 4) * s); }
+  if (c.boost > 0) { g.fillStyle = KT.grid ? (Math.random() < 0.5 ? "#fff" : NEON[c.r.name] || "#00E5FF") : Math.random() < 0.5 ? "#F2C14E" : "#B8432A"; g.fillRect(-6 * s, -1 * s, 4 * s, (2 + Math.random() * 4) * s); g.fillRect(2 * s, -1 * s, 4 * s, (2 + Math.random() * 4) * s); }
   g.restore();
 }
 function kProp(k, x, y, s, clipY) {
   const g = KG; const w = s * KW * 60; if (w < 1 || y < 0) return;
   g.save(); g.beginPath(); g.rect(0, 0, KW, clipY); g.clip();
+  if (KT.grid && k !== "kb") { kPropNeon(k, x, y, w); g.restore(); return; }
   if (k === "cone") { g.fillStyle = "#E86A2C"; g.beginPath(); g.moveTo(x, y - w * 1.3); g.lineTo(x + w * 0.4, y); g.lineTo(x - w * 0.4, y); g.fill(); g.fillStyle = "#fff"; g.fillRect(x - w * 0.22, y - w * 0.6, w * 0.44, w * 0.15); }
   if (k === "kb") sprite(KETTLE, x, y - w * 0.9, (w * 1.8) / 14, KPAL, g);
   if (k === "palm") { const h = w * 6; g.fillStyle = "#6E4A12"; g.fillRect(x - w * 0.15, y - h, w * 0.3, h); g.fillStyle = "#2F5A2F"; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i - 2) * 0.6; g.beginPath(); g.ellipse(x + Math.cos(a) * w, y - h + Math.sin(a) * w * 0.5, w * 1.2, w * 0.3, a, 0, Math.PI * 2); g.fill(); } }
@@ -2149,12 +2274,15 @@ function kRender() {
   g.save();
   if (KT.shake > 0) g.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
   // sky
-  const sky = g.createLinearGradient(0, 0, 0, KH / 2); sky.addColorStop(0, "#1B1530"); sky.addColorStop(0.6, "#7B3A5A"); sky.addColorStop(1, "#E8A894"); g.fillStyle = sky; g.fillRect(0, 0, KW, KH);
+  KT.fr++;
   KT.bgx = (KT.bgx || 0) + base.curve * (me.v / MAXV) * 0.6;
+  if (KT.grid) kSkyNeon(); else {
+  const sky = g.createLinearGradient(0, 0, 0, KH / 2); sky.addColorStop(0, "#1B1530"); sky.addColorStop(0.6, "#7B3A5A"); sky.addColorStop(1, "#E8A894"); g.fillStyle = sky; g.fillRect(0, 0, KW, KH);
   g.fillStyle = "#F2C14E"; g.beginPath(); g.arc(KW / 2 - KT.bgx * 0.2 % KW, KH * 0.34, 34, 0, Math.PI * 2); g.fill();
   g.fillStyle = "#3A2440"; g.beginPath(); g.moveTo(0, KH / 2 + 10);
   for (let x = 0; x <= KW + 40; x += 40) g.lineTo(x, KH / 2 - 20 - Math.abs(Math.sin((x + KT.bgx) / 90)) * 40); g.lineTo(KW, KH / 2 + 10); g.fill();
-  g.fillStyle = "#26182C"; g.fillRect(0, KH / 2 - 2, KW, KH / 2 + 2);
+  g.fillStyle = "#26182C"; g.fillRect(0, KH / 2 - 2, KW, KH / 2 + 2); }
+  const gridP = KT.grid ? new Path2D() : null, edgeP = KT.grid ? new Path2D() : null, rumP = KT.grid ? new Path2D() : null, midP = KT.grid ? new Path2D() : null;
   // road
   let maxY = KH, x = 0, dx = -(base.curve * pp);
   const drawn = [];
@@ -2164,9 +2292,20 @@ function kRender() {
     const camX = me.x * ROADW;
     kProject(p1, camX - x, camY, me.z - (me.z >= KT.len ? KT.len : 0)); kProject(p2, camX - x - dx, camY, me.z);
     x += dx; dx += s.curve;
-    s.clip = maxY; s.p1 = p1; s.p2 = p2; drawn.push(s);
+    s.clip = maxY; s.p1 = p1; s.p2 = p2; s.fr = KT.fr; drawn.push(s);
     if (p1.z - me.z <= DEPTH * 10 || p2.Y >= maxY || p2.Y >= p1.Y) continue;
     const dark = Math.floor(s.i / 3) % 2;
+    if (KT.grid) {
+      g.fillStyle = "#03050C"; g.fillRect(0, p2.Y, KW, p1.Y - p2.Y);
+      kPoly(p1.X, p1.Y, p1.Wd, p2.X, p2.Y, p2.Wd, dark ? "#070B17" : "#080D1B");
+      for (const ox of [1.35, 1.9, 2.7, 3.8, 5.4, 7.6, 10.5]) { gridP.moveTo(p1.X - ox * p1.Wd, p1.Y); gridP.lineTo(p2.X - ox * p2.Wd, p2.Y); gridP.moveTo(p1.X + ox * p1.Wd, p1.Y); gridP.lineTo(p2.X + ox * p2.Wd, p2.Y); }
+      if (s.i % 2 === 0) { gridP.moveTo(0, p2.Y); gridP.lineTo(p2.X - p2.Wd * 1.12, p2.Y); gridP.moveTo(p2.X + p2.Wd * 1.12, p2.Y); gridP.lineTo(KW, p2.Y); }
+      edgeP.moveTo(p1.X - p1.Wd, p1.Y); edgeP.lineTo(p2.X - p2.Wd, p2.Y); edgeP.moveTo(p1.X + p1.Wd, p1.Y); edgeP.lineTo(p2.X + p2.Wd, p2.Y);
+      if (dark) { rumP.moveTo(p1.X - p1.Wd * 1.1, p1.Y); rumP.lineTo(p2.X - p2.Wd * 1.1, p2.Y); rumP.moveTo(p1.X + p1.Wd * 1.1, p1.Y); rumP.lineTo(p2.X + p2.Wd * 1.1, p2.Y); midP.moveTo(p1.X, p1.Y); midP.lineTo(p2.X, p2.Y); }
+      if (s.pad != null) { const on = (Math.floor(s.i - performance.now() / 70) % 4 + 4) % 4 < 2; kPoly(p1.X + s.pad * p1.Wd, p1.Y, p1.Wd * 0.17, p2.X + s.pad * p2.Wd, p2.Y, p2.Wd * 0.17, on ? "#FFE600" : "#FF2BD6"); kPoly(p1.X + s.pad * p1.Wd, p1.Y, p1.Wd * 0.07, p2.X + s.pad * p2.Wd, p2.Y, p2.Wd * 0.07, on ? "#fff" : "#FFB8F2"); }
+      if (s.i === 0) { for (let q = 0; q < 8; q++) { const a = p1.X - p1.Wd + (q * 2 * p1.Wd) / 8; g.fillStyle = q % 2 ? "#E8FDFF" : "#00E5FF"; g.fillRect(a, p2.Y, (2 * p1.Wd) / 8, Math.max(1, p1.Y - p2.Y)); } }
+      maxY = p2.Y; continue;
+    }
     g.fillStyle = dark ? "#2F5A2F" : "#3B6B38"; g.fillRect(0, p2.Y, KW, p1.Y - p2.Y);
     const r1 = p1.Wd / 6, r2 = p2.Wd / 6;
     kPoly(p1.X, p1.Y, p1.Wd + r1, p2.X, p2.Y, p2.Wd + r2, dark ? "#F3EFE8" : "#B8432A");
@@ -2175,6 +2314,7 @@ function kRender() {
     if (s.i === 0) { kPoly(p1.X, p1.Y, p1.Wd, p2.X, p2.Y, p2.Wd, "#F3EFE8"); for (let q = 0; q < 8; q++) { const a = p1.X - p1.Wd + (q * 2 * p1.Wd) / 8; g.fillStyle = "#141414"; if (q % 2) g.fillRect(a, p2.Y, (2 * p1.Wd) / 8, (p1.Y - p2.Y) / 2); else g.fillRect(a, p2.Y + (p1.Y - p2.Y) / 2, (2 * p1.Wd) / 8, (p1.Y - p2.Y) / 2 + 1); } }
     maxY = p2.Y;
   }
+  if (KT.grid) { g.strokeStyle = "rgba(0,229,255,.32)"; g.lineWidth = 1; g.stroke(gridP); kGlowLine(rumP, "#FF2BD6", 1.5); kGlowLine(edgeP, "#00E5FF", 2); g.globalAlpha = 0.55; g.strokeStyle = "#E8FDFF"; g.lineWidth = 1; g.stroke(midP); g.globalAlpha = 1; }
   // sprites back to front
   for (let k = drawn.length - 1; k > 0; k--) {
     const s = drawn[k], p = s.p1; if (!p.s || p.z - me.z <= DEPTH * 10) continue;
@@ -2184,12 +2324,15 @@ function kRender() {
     for (const d of KT.drops) if (kSeg(d.z) === s) kProp("roller", at(d.x), p.Y, p.s, s.clip);
     for (const c of KT.cars) if (!c.me && kSeg(c.z) === s) {
       const f = (c.z % SEG) / SEG, Y = lerp(p.Y, s.p2.Y, f), sc = lerp(p.s, s.p2.s, f), X = lerp(p.X, s.p2.X, f) + sc * c.x * ROADW * KW / 2;
+      if (KT.grid) kTrail(c);
       kKart(X, Y, sc * KW * 190, c, s.clip);
     }
   }
+  if (KT.grid) kTrail(me);
   kKart(KW / 2, KH - 18 - (me.spin > 0 ? 0 : Math.abs(Math.sin(performance.now() / 60)) * (me.v > 100 ? 1 : 0)), 120, me);
+  kParts();
   // speed lines
-  if (me.boost > 0) { g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 2; g.beginPath(); for (let i = 0; i < 14; i++) { const a = Math.random() * Math.PI * 2, r = 120 + Math.random() * 80; g.moveTo(KW / 2 + Math.cos(a) * r, KH / 2 + Math.sin(a) * r * 0.6); g.lineTo(KW / 2 + Math.cos(a) * (r + 80), KH / 2 + Math.sin(a) * (r + 80) * 0.6); } g.stroke(); }
+  if (me.boost > 0) { g.strokeStyle = KT.grid ? "rgba(0,229,255,.6)" : "rgba(255,255,255,.5)"; g.lineWidth = 2; g.beginPath(); for (let i = 0; i < 14; i++) { const a = Math.random() * Math.PI * 2, r = 120 + Math.random() * 80; g.moveTo(KW / 2 + Math.cos(a) * r, KH / 2 + Math.sin(a) * r * 0.6); g.lineTo(KW / 2 + Math.cos(a) * (r + 80), KH / 2 + Math.sin(a) * (r + 80) * 0.6); } g.stroke(); }
   g.restore();
   kHud();
 }
@@ -2206,13 +2349,13 @@ function kHud() {
   kText(me.item ? { SHAKE: "SHAKE", ROLLER: "ROLLER", PREWORK: "PRE-WO" }[me.item] : "-", KW / 2, 30, 10, me.item ? "#F2C14E" : "#8C867A");
   if (me.item) kText("SPACE", KW / 2, 62, 8, "#E6E1D6");
   // standings
-  KT.cars.slice().sort((a, b) => a.pos - b.pos).forEach((c, i) => { g.fillStyle = c.me ? "rgba(184,67,42,.85)" : "rgba(0,0,0,.55)"; g.fillRect(8, 78 + i * 16, 128, 14); kText(`${c.pos} ${c.r.name}`, 13, 85 + i * 16, 8, "#fff", "left"); });
+  KT.cars.slice().sort((a, b) => a.pos - b.pos).forEach((c, i) => { g.fillStyle = c.me ? "rgba(184,67,42,.85)" : "rgba(0,0,0,.55)"; g.fillRect(8, 78 + i * 16, 128, 14); if (KT.grid) { g.fillStyle = NEON[c.r.name] || "#00E5FF"; g.fillRect(8, 78 + i * 16, 3, 14); } kText(`${c.pos} ${c.r.name}`, 13, 85 + i * 16, 8, "#fff", "left"); });
   // speed
   g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(KW - 128, KH - 22, 116, 12); g.fillStyle = me.boost > 0 ? "#F2C14E" : "#B9E08A"; g.fillRect(KW - 126, KH - 20, 112 * cl(me.v / (MAXV * 1.35), 0, 1), 8);
   kText(Math.round(me.v / 100) + " km/h", KW - 70, KH - 32, 10);
   // chatter
   KT.msg.forEach((m, i) => { const s = (m.who ? m.who + ": " : "") + m.s; g.font = "700 11px Tahoma, sans-serif"; const w = g.measureText(s).width + 16; g.globalAlpha = cl(m.t, 0, 1); g.fillStyle = m.who === "Inner Critic" ? "rgba(60,58,54,.92)" : "rgba(20,19,17,.85)"; g.fillRect(KW / 2 - w / 2, KH - 90 + i * 22 - 150, w, 20); g.fillStyle = "#fff"; g.textAlign = "center"; g.fillText(s, KW / 2, KH - 80 + i * 22 - 150); g.globalAlpha = 1; });
-  if (KT.state === "count") { const n = 3 - Math.floor(KT.t); kText(n > 0 ? String(n) : "GO!", KW / 2, KH / 2 - 30, 64, n > 0 ? "#fff" : "#B9E08A"); if (KT.t < 1.2) kText("COMFORT ZONE GRAND PRIX", KW / 2, KH / 2 + 30, 16, "#F2C14E"); }
+  if (KT.state === "count") { const n = 3 - Math.floor(KT.t); kText(n > 0 ? String(n) : "GO!", KW / 2, KH / 2 - 30, 64, n > 0 ? "#fff" : "#B9E08A"); if (KT.t < 1.2) kText(KT.grid ? "NEON GRID GRAND PRIX" : "COMFORT ZONE GRAND PRIX", KW / 2, KH / 2 + 30, 16, KT.grid ? "#00E5FF" : "#F2C14E"); }
   if (KT.state === "race" && KT.t < 1) kText("GO!", KW / 2, KH / 2 - 30, 64, "#B9E08A");
   if (KT.state === "finish") {
     g.fillStyle = "rgba(12,11,10,.78)"; g.fillRect(KW / 2 - 190, 50, 380, 300); g.strokeStyle = "#F2C14E"; g.strokeRect(KW / 2 - 190, 50, 380, 300);
@@ -2226,11 +2369,11 @@ function kHud() {
 function kLoop(now) {
   if (!KT.on) return;
   const dt = Math.min(0.05, (now - (KT.last || now)) / 1000); KT.last = now;
-  kStep(dt); kRender();
+  KT.dt = dt; kStep(dt); kRender(); kSoundFrame(kActive() && !document.hidden);
   KT.raf = requestAnimationFrame(kLoop);
 }
-function kStart() { if (!KT.segs.length) kBuild(); kNew(); if (!KT.on) { KT.on = true; KT.last = 0; KT.raf = requestAnimationFrame(kLoop); } KC.focus(); }
-function kStop() { KT.on = false; cancelAnimationFrame(KT.raf); }
+function kStart() { kAudio(); if (!KT.segs.length) kBuild(); kNew(); if (!KT.on) { KT.on = true; KT.last = 0; KT.raf = requestAnimationFrame(kLoop); } KC.focus(); }
+function kStop() { KT.on = false; cancelAnimationFrame(KT.raf); if (KS.ctx) { KS.master.gain.setTargetAtTime(0, KS.ctx.currentTime, 0.05); setTimeout(() => !KT.on && KS.ctx && KS.ctx.suspend(), 300); } }
 onOpen.kart = kStart;
 onClose.kart = kStop;
 const kActive = () => KT.on && !wins.kart.hidden && wins.kart.classList.contains("active");
@@ -2253,6 +2396,10 @@ KC.addEventListener("pointermove", (e) => { if (!KT.touch) return; const r = KC.
 ["pointerup", "pointercancel"].forEach((ev) => KC.addEventListener(ev, () => (KT.touch = null)));
 $("#kitem").onclick = () => KT.state === "race" && kUse(KT.me);
 $("#kreset").onclick = () => kStart();
+function kTrackUI() { $("#ktrack").textContent = "Track: " + (KT.grid ? "Neon Grid" : "Sunset"); $("#ktrackinfo").textContent = KT.grid ? "Neon Grid: hit the glowing boost pads" : "Sunset Circuit: item boxes are the ? cubes"; $("#ksnd").textContent = "Sound: " + (KS.on ? "On" : "Off"); }
+$("#ktrack").onclick = () => { KT.grid = !KT.grid; try { localStorage.setItem("xz_kart_track", KT.grid ? "grid" : "sunset"); } catch (e) {} kTrackUI(); kStart(); };
+$("#ksnd").onclick = () => { KS.on = !KS.on; try { localStorage.setItem("xz_kart_snd", KS.on ? "1" : "0"); } catch (e) {} kAudio(); kTrackUI(); KC.focus(); };
+kTrackUI();
 
 /* ============================================================ Guestbook.exe
    Entries live in Firestore (collection "guestbook", same project as the client portal).
