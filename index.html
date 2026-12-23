@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Xitzone website — V.18 "XZ/OS" + Neon Grid kart -->
+<!-- Xitzone website — V.19 "XZ/OS" + online kart, live wallpaper, themes -->
 <title>Xitzone | Caydrick Bloomquist, Performance Coach</title>
 <meta name="description" content="Performance coach Caydrick Bloomquist. Free 8-week training programs matched to the gym you train in: hybrid, strength, EMOM and Tabata, threshold running, triphasic and tactical. Plus WARP neuro performance coaching and a gym design journal.">
 <meta property="og:title" content="Xitzone | Caydrick Bloomquist, Performance Coach">
@@ -58,6 +58,23 @@ textarea.field{resize:vertical;min-height:110px}
 .ic span{padding:1px 3px;text-shadow:1px 1px 0 #000}
 .ic:hover span,.ic:focus-visible span{background:var(--rust);text-shadow:none}
 .ic:focus-visible{border-color:#F3EFE8;outline:none}
+
+/* ---------- live wallpaper + themes ---------- */
+#wallc{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#wallc[hidden]+*{}
+html[data-theme=grid]{--desk:#04040E;--face:#D5D9EC;--face-2:#C6CBE2;--hi:#FFFFFF;--lo:#7E86AE;--dk:#14173A;--rust:#B0128F;--rust-d:#1A0B6E}
+html[data-theme=grid] .win.active{box-shadow:inset -1px -1px var(--lo),inset 1px 1px #fff,0 0 0 1px #00E5FF,0 0 26px rgba(0,229,255,.38)}
+html[data-theme=grid] .win.active .tb{background:linear-gradient(90deg,#1A0B6E,#B0128F 65%,#FF2BD6)}
+html[data-theme=grid] #taskbar{box-shadow:0 -1px 0 #00E5FF,0 -6px 26px rgba(0,229,255,.3)}
+html[data-theme=grid] .ic:hover span,html[data-theme=grid] .ic:focus-visible span{background:#B0128F}
+html[data-theme=term]{--desk:#020602;--face:#C9D6C4;--face-2:#B9C8B3;--hi:#F4FFF0;--lo:#6F8469;--dk:#0B1A0A;--rust:#1F6B25;--rust-d:#06300B}
+html[data-theme=term] .win.active .tb{background:linear-gradient(90deg,#031E06,#1F6B25)}
+html[data-theme=term] .ic{color:#9CFF8A}
+html[data-theme=term] .wall span{color:rgba(124,255,79,.45)}
+html[data-theme=dusk] .win.active,html:not([data-theme]) .win.active{box-shadow:inset -1px -1px var(--lo),inset 1px 1px #F6F3EC,10px 14px 0 rgba(0,0,0,.34),0 0 34px rgba(255,106,61,.2)}
+html.crtfx body::after{content:"";position:fixed;inset:0;z-index:9500;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.42))}
+.dsp{padding:14px;display:grid;gap:12px}.dmon{justify-self:center;background:var(--dk);padding:10px 10px 18px;border:3px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi)}#dprev{width:224px;height:140px;image-rendering:pixelated;background:#000}
+.dsp fieldset{border:2px groove #fff;padding:8px 12px 10px;display:grid;gap:6px}.dsp legend{padding:0 5px;font-weight:700}.dsp label{display:flex;gap:8px;align-items:center;min-height:24px;cursor:pointer}#dthemes{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.dbtn{text-align:right}
 
 /* ---------- windows ---------- */
 .win{position:absolute;display:flex;flex-direction:column;min-width:260px;max-width:calc(100vw - 12px);max-height:calc(100vh - var(--tb) - 8px);padding:3px;z-index:5;
@@ -285,6 +302,17 @@ details.warm li{margin:3px 0 3px 18px}
 .wzbtns{display:flex;gap:6px;justify-content:flex-end;align-items:center;padding:10px 12px;border-top:2px groove #fff}
 #wzerr{margin-right:auto;color:var(--rust-d);font-weight:700;font-size:12px}
 @media (max-width:720px){.wz{grid-template-columns:1fr}.wzside{display:none}.wzgrid{grid-template-columns:1fr}.wzq{grid-template-columns:1fr auto auto}.wzreview{grid-template-columns:1fr}}
+/* ---------- kart menu + online lobby ---------- */
+#kmenu{position:absolute;inset:0;z-index:2;overflow:auto;padding:16px;background:linear-gradient(180deg,rgba(5,4,20,.93),rgba(26,8,50,.95));color:#F3EFE8;display:flex;flex-direction:column;gap:12px}
+#kmenu h2{font:700 20px/1.1 var(--px);color:#00E5FF;text-shadow:0 0 14px rgba(0,229,255,.6)}#kmenu p{font-size:12.5px;color:#CFCBE0}
+.kpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.kc{--n:#00E5FF;background:#090B16;border:2px solid #2C2F48;color:#fff;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;min-width:0}
+.kc canvas{width:72px;height:60px;image-rendering:pixelated}.kc b{font:700 10px/1.2 var(--px);letter-spacing:-.03em}.kc small{color:#A9A6C4;font-size:10.500px;line-height:1.3;text-align:center}
+.kc:hover,.kc:focus-visible{border-color:var(--n);outline:none}.kc.on{border-color:var(--n);box-shadow:0 0 16px var(--n),inset 0 0 18px rgba(255,255,255,.06)}.kc:disabled{opacity:.38;cursor:not-allowed}
+.krow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.krow .btn{min-height:34px}#kmenu .field{width:auto;color:#141414;min-height:34px;font-size:16px}
+.kcode{font:400 48px/.8 var(--term);letter-spacing:.2em;color:#FFE600;background:#05060C;border:2px solid #FFE600;padding:10px 6px 10px 14px}
+.kpl{display:flex;flex-wrap:wrap;gap:6px}.kpl span{background:#05060C;border-left:4px solid var(--n);padding:6px 10px;font-weight:700;font-size:12px}.kpl small{color:#A9A6C4;font-weight:400}
+#kmenu .kerr{color:#FFB38F;font-weight:700;min-height:1.3em}
 /* ---------- XZ Notepad ---------- */
 .win[data-id=notepad]{display:flex;flex-direction:column}
 .npbar{display:flex;gap:4px;align-items:center;padding:4px 6px;font-size:12px}.npbar label{margin-left:6px;display:flex;gap:4px;align-items:center}#npinfo{margin-left:auto;color:#6B665E}
@@ -338,7 +366,7 @@ details.warm li{margin:3px 0 3px 18px}
 .gbsend{display:flex;align-items:center;gap:10px;font-size:12.5px}#gbout{color:#6E2414;font-weight:700}
 @media (max-width:720px){.gbrow{grid-template-columns:1fr}}
 /* ---------- XZ Kart ---------- */
-.kart{background:#141414;display:flex;flex-direction:column;gap:6px;padding:6px;overflow:hidden}
+.kart{position:relative;background:#141414;display:flex;flex-direction:column;gap:6px;padding:6px;overflow:hidden}
 #kc{width:100%;height:auto;aspect-ratio:16/10;image-rendering:pixelated;background:#000;outline:none;touch-action:none;cursor:default;max-height:calc(100% - 34px);object-fit:contain}
 .kbar{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#C9C4B8;font-size:11px;flex-wrap:wrap}
 .kbar b{color:#F2C14E}.kmob{display:none}
@@ -470,6 +498,7 @@ details.warm li{margin:3px 0 3px 18px}
     <symbol id="i-kart" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="3" fill="#4A3426"/><rect x="6" y="2" width="4" height="1" fill="#3E5670"/><rect x="7" y="4" width="2" height="2" fill="#D9A27E"/><rect x="3" y="7" width="10" height="4" fill="#B8432A"/><rect x="4" y="6" width="8" height="1" fill="#B8432A"/><rect x="6" y="8" width="4" height="1" fill="#F2C14E"/><rect x="1" y="10" width="4" height="4" fill="#141414"/><rect x="11" y="10" width="4" height="4" fill="#141414"/><rect x="2" y="11" width="2" height="2" fill="#8C867A"/><rect x="12" y="11" width="2" height="2" fill="#8C867A"/><rect x="0" y="14" width="16" height="1" fill="#F3EFE8"/></symbol>
     <symbol id="i-book" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="14" fill="#6E2414"/><rect x="3" y="1" width="11" height="13" fill="#B8432A"/><rect x="3" y="14" width="11" height="1" fill="#F3EFE8"/><rect x="5" y="4" width="7" height="3" fill="#F3EFE8"/><rect x="6" y="5" width="5" height="1" fill="#26231F"/><rect x="2" y="1" width="1" height="14" fill="#26231F"/><rect x="8" y="9" width="1" height="1" fill="#F2C14E"/><rect x="7" y="10" width="3" height="1" fill="#F2C14E"/><rect x="8" y="11" width="1" height="1" fill="#F2C14E"/></symbol>
     <symbol id="i-clip" viewBox="0 0 16 16"><path d="M5 5v7.5a2.5 2.5 0 0 0 5 0V3.5a1.8 1.8 0 0 0-3.6 0V11a.9.9 0 0 0 1.8 0V5.5" fill="none" stroke="#26231F" stroke-width="2" stroke-linecap="round"/><path d="M5 5v7.5a2.5 2.5 0 0 0 5 0V3.5a1.8 1.8 0 0 0-3.6 0V11a.9.9 0 0 0 1.8 0V5.5" fill="none" stroke="#C9CED6" stroke-width="1" stroke-linecap="round"/><rect x="4.4" y="7" width="6.2" height="2.6" fill="#0F1A0F"/><rect x="5.4" y="7.7" width="1.2" height="1.2" fill="#B9E08A"/><rect x="8.4" y="7.7" width="1.2" height="1.2" fill="#B9E08A"/></symbol>
+    <symbol id="i-disp" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="11" fill="#D9D3C6"/><rect x="2" y="2" width="12" height="9" fill="#141414"/><rect x="3" y="3" width="10" height="4" fill="#2A0B4A"/><rect x="6" y="4" width="4" height="3" fill="#FFB000"/><rect x="3" y="7" width="10" height="3" fill="#B8432A"/><rect x="6" y="12" width="4" height="2" fill="#8C867A"/><rect x="4" y="14" width="8" height="1" fill="#D9D3C6"/></symbol>
     <symbol id="i-note" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="14" fill="#141414"/><rect x="3" y="2" width="10" height="12" fill="#FFFFE1"/><rect x="3" y="2" width="10" height="2" fill="#3E5670"/><rect x="4" y="6" width="8" height="1" fill="#8C867A"/><rect x="4" y="8" width="7" height="1" fill="#8C867A"/><rect x="4" y="10" width="8" height="1" fill="#8C867A"/><rect x="4" y="12" width="5" height="1" fill="#8C867A"/><rect x="4" y="0" width="1" height="3" fill="#8C867A"/><rect x="7" y="0" width="1" height="3" fill="#8C867A"/><rect x="10" y="0" width="1" height="3" fill="#8C867A"/></symbol>
     <symbol id="i-setup" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="4" width="14" height="11" fill="#141414"/><rect x="2" y="5" width="12" height="9" fill="#B8432A"/><rect x="2" y="5" width="12" height="2" fill="#6E2414"/><rect x="5" y="8" width="6" height="4" fill="#F3EFE8"/><rect x="6" y="9" width="4" height="1" fill="#141414"/><rect x="6" y="11" width="3" height="1" fill="#141414"/><rect x="7" y="0" width="2" height="5" fill="#F2C14E"/><rect x="5" y="2" width="6" height="1" fill="#F2C14E"/><rect x="6" y="3" width="4" height="1" fill="#F2C14E"/></symbol>
     <symbol id="i-power" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="7" fill="#B8432A"/><rect x="4" y="3" width="2" height="2" fill="#26231F"/><rect x="10" y="3" width="2" height="2" fill="#26231F"/><rect x="2" y="5" width="2" height="6" fill="#26231F"/><rect x="12" y="5" width="2" height="6" fill="#26231F"/><rect x="4" y="11" width="2" height="2" fill="#26231F"/><rect x="10" y="11" width="2" height="2" fill="#26231F"/><rect x="6" y="13" width="4" height="2" fill="#26231F"/></symbol>
@@ -481,7 +510,7 @@ details.warm li{margin:3px 0 3px 18px}
 <div id="boot" hidden aria-hidden="true"><div class="logo">XZ/OS</div><div id="bootlog"></div><div class="loadbar" hidden><i></i></div><small>click or press any key to skip</small></div>
 
 <!-- ================= desktop ================= -->
-<main id="desktop">
+<main id="desktop"><canvas id="wallc" aria-hidden="true"></canvas>
   <div class="wall" aria-hidden="true"><b>XITZONE</b><span>EXIT THE COMFORT ZONE</span></div>
   <nav id="icons" aria-label="Desktop">
     <button class="ic" data-open="welcome"><svg><use href="#i-web"/></svg><span>Welcome.htm</span></button>
@@ -498,6 +527,7 @@ details.warm li{margin:3px 0 3px 18px}
     <button class="ic" data-open="kart"><svg><use href="#i-kart"/></svg><span>XZ Kart</span></button>
     <button class="ic" data-open="guestbook"><svg><use href="#i-book"/></svg><span>Guestbook</span></button>
     <button class="ic" data-open="notepad"><svg><use href="#i-note"/></svg><span>Notepad</span></button>
+    <button class="ic" data-open="display"><svg><use href="#i-disp"/></svg><span>Display</span></button>
     <button class="ic" data-open="trash"><svg><use href="#i-trash"/></svg><span>Comfort Zone</span></button>
   </nav>
 
@@ -516,7 +546,7 @@ details.warm li{margin:3px 0 3px 18px}
           <div class="kicker">Caydrick Bloomquist &middot; Performance Coach</div>
           <h1>Exit the<br><em>comfort zone.</em></h1>
           <p>Free 8-week training programs matched to the gym you actually train in, plus a journal on gym design, trends and what's next in the industry.</p>
-          <div class="cta"><button class="btn primary" data-open="programs">Find your free program</button><button class="btn" data-open="agent">Ask XZ-1</button><button class="btn" data-open="warp">Explore WARP</button><button class="btn primary" data-open="train">Train with me</button><button class="btn gbspark" data-gbsign>&#10022; Sign my guestbook!</button></div>
+          <div class="cta"><button class="btn primary" data-open="programs">Find your free program</button><button class="btn" data-open="agent">Ask XZ-1</button><button class="btn" data-open="warp">Explore WARP</button><button class="btn primary" data-open="train">Train with me</button><button class="btn" data-race>Race your buddies</button><button class="btn gbspark" data-gbsign>&#10022; Sign my guestbook!</button></div>
         </div>
         <div class="grid4">
           <button class="tile" data-open="programs"><h3><svg><use href="#i-folder"/></svg>Free programs</h3><p>Seven 8-week programs. Pick where you train, get 8 weeks built for that room.</p><u>Open folder &rsaquo;</u></button>
@@ -531,7 +561,7 @@ details.warm li{margin:3px 0 3px 18px}
             <div class="ring">&#9668; <button data-ring="-1">prev</button> | Performance Webring | <button data-ring="1">next</button> &#9658;</div>
             <span class="badge88"><b>8</b>WEEKS<br>FREE</span>
           </div>
-          <p>Xitzone LLC provides general fitness education and coaching, not medical advice. Free programs are for healthy adults of all fitness levels; check with a healthcare provider before starting a new program. Individual results vary. Opinions are my own and do not represent Johnson Commercial Fitness, lululemon or any other brand. &copy; 2026 Xitzone LLC &middot; V.18</p>
+          <p>Xitzone LLC provides general fitness education and coaching, not medical advice. Free programs are for healthy adults of all fitness levels; check with a healthcare provider before starting a new program. Individual results vary. Opinions are my own and do not represent Johnson Commercial Fitness, lululemon or any other brand. &copy; 2026 Xitzone LLC &middot; V.19</p>
         </div>
       </div>
     </div>
@@ -719,9 +749,10 @@ details.warm li{margin:3px 0 3px 18px}
   <section class="win" data-id="kart" data-icon="i-kart" data-title="XZ Kart: Comfort Zone Grand Prix" data-w="700" data-h="540" data-x="c" data-y="30" aria-label="XZ Kart racing game">
     <div class="wb kart">
       <canvas id="kc" width="640" height="400" tabindex="0" aria-label="Race: arrow keys or WASD to drive, Space to use your item"></canvas>
-      <div class="kbar"><span><b>&#8593;</b> gas &nbsp;<b>&#8592; &#8594;</b> steer &nbsp;<b>Space</b> item &nbsp;<span class="kmob">Phone: hold left or right side to steer, gas is automatic.</span></span><span><button class="btn" id="kitem">Use item</button> <button class="btn" id="ktrack">Track: Neon Grid</button> <button class="btn" id="ksnd">Sound: On</button> <button class="btn" id="kreset">Restart</button></span></div>
+      <div id="kmenu"></div>
+      <div class="kbar"><span><b>&#8593;</b> gas &nbsp;<b>&#8592; &#8594;</b> steer &nbsp;<b>Space</b> item &nbsp;<span class="kmob">Phone: hold left or right side to steer, gas is automatic.</span></span><span><button class="btn" id="kitem">Use item</button> <button class="btn" id="ktrack">Track: Neon Grid</button> <button class="btn" id="ksnd">Sound: On</button> <button class="btn" id="kreset">Racers &amp; online</button></span></div>
     </div>
-    <div class="status"><span>3 laps &middot; Cayd vs Rob, Cale, Longhorndown, Master Kettle, XZ-1 and the Inner Critic</span><span id="ktrackinfo">Neon Grid: hit the glowing boost pads</span></div>
+    <div class="status"><span>3 laps &middot; 7 racers &middot; solo or online with your buddies</span><span id="ktrackinfo">Neon Grid: hit the glowing boost pads</span></div>
   </section>
   <section class="win" data-id="guestbook" data-icon="i-book" data-title="Guestbook.exe" data-w="640" data-h="580" data-x="c" data-y="40" aria-label="Guestbook">
     <div class="gbtabs"><button class="btn on" data-gbtab="read">Read the book</button><button class="btn" data-gbtab="sign">Sign it</button><span id="gbcount"></span></div>
@@ -789,6 +820,12 @@ details.warm li{margin:3px 0 3px 18px}
       </div>
     </form>
   </section>
+  <section class="win" data-id="display" data-icon="i-disp" data-title="Display Properties" data-w="430" data-h="auto" data-x="c" data-y="50" aria-label="Display Properties">
+    <div class="wb dsp"><div class="dmon"><canvas id="dprev" width="160" height="100" aria-hidden="true"></canvas></div>
+      <fieldset><legend>Theme</legend><div id="dthemes"></div></fieldset>
+      <fieldset><legend>Extras</legend><label><input type="checkbox" id="dcrt"> CRT scanlines</label><label><input type="checkbox" id="dlive"> Live wallpaper</label><label><input type="checkbox" id="dsnd"> Click sounds</label></fieldset>
+      <div class="dbtn"><button class="btn primary" data-dclose>OK</button></div></div>
+  </section>
 
   <!-- ===== Comfort zone (trash) ===== -->
   <section class="win" data-id="trash" data-icon="i-trash" data-title="Comfort Zone" data-w="420" data-x="c" data-y="c" aria-label="Comfort zone">
@@ -812,9 +849,10 @@ details.warm li{margin:3px 0 3px 18px}
     <button data-open="watch" role="menuitem"><svg><use href="#i-tv"/></svg>The Weekly Rep</button>
     <button data-open="about" role="menuitem"><svg><use href="#i-id"/></svg>About Me</button>
     <button data-open="paint" role="menuitem"><svg><use href="#i-paint"/></svg>XZ Paint</button>
-    <button data-open="kart" role="menuitem"><svg><use href="#i-kart"/></svg>XZ Kart</button>
+    <button data-open="kart" role="menuitem"><svg><use href="#i-kart"/></svg>XZ Kart<small>Solo or online</small></button>
     <button data-open="guestbook" role="menuitem"><svg><use href="#i-book"/></svg>Guestbook</button>
     <button data-open="notepad" role="menuitem"><svg><use href="#i-note"/></svg>XZ Notepad</button>
+    <button data-open="display" role="menuitem"><svg><use href="#i-disp"/></svg>Display Properties</button>
     <button data-open="contact" role="menuitem"><svg><use href="#i-mail"/></svg>Contact</button>
     <hr>
     <button data-open="agent" role="menuitem"><svg><use href="#i-bot"/></svg>Ask XZ-1</button>
@@ -1413,6 +1451,8 @@ const INTENTS = [
   [/about|who|cayd|caydrick|bio|coach\b|photo|picture/, () => { openWin("about"); say("Here's Cayd. Photos are in the viewer on the left."); }],
   [/contact|email|hire|talk|message|reach|price|cost|coaching/, () => { openWin("contact"); say("Message window's open. Pricing and coaching questions go straight to Cayd."); }],
   [/\b(train with|private (training|coaching)|personal train(ing|er)|online coaching|coach me|work with cayd|sign me up)\b/, () => { openWin("train"); say("Train with Cayd setup is open. Four minutes and you're in."); }],
+  [/\b(theme|themes|wallpaper|dark mode|display settings)\b/, () => { openWin("display"); say("Display Properties is open. Pick your vibe."); }],
+  [/\b(multiplayer|race my (friends?|budd(y|ies))|play online)\b/, () => { openWin("kart"); kMenu("online"); say("Make a room and send your buddies the code."); }],
   [/\b(clip|clippy|paperclip|assistant)\b/, () => { clipOn(); say("Clip is on duty. He's the paperclip in the corner with the LED visor."); }],
   [/guest ?book|\bsign (it|the|your)\b/, () => { openWin("guestbook", { sign: true }); say("The guestbook is open. Pick your pixel look and leave your mark."); }],
   [/\b(race|racing|kart|go-?kart|video ?game|play a game)\b/, () => { openWin("kart"); say("XZ Kart is open. Beat the Inner Critic. Arrows to drive, Space for items."); }],
@@ -2014,6 +2054,9 @@ const RACERS = [
   { name: "Inner Critic", map: KCRIT, pal: { k: "#141414", g: "#6B665E", w: "#fff" }, col: "#6B665E", ps: 1.3, lines: ["You're not a racer.", "You'll crash. You always do.", "Who said you could drive?", "Go back to the box."] },
 ];
 const SEG = 200, ROADW = 2000, CAMH = 1000, DRAW = 160, DEPTH = 1 / Math.tan((50 * Math.PI) / 180), LAPS = 3, MAXV = SEG * 45;
+// small handling differences so picking a racer matters: [top speed, acceleration, steering]
+const KSTAT = { Cayd: [1, 1, 1], "Master Kettle": [1.015, 0.86, 0.98], "XZ-1": [1.005, 0.96, 1.04], Rob: [1.01, 0.94, 0.98], Cale: [0.995, 1.06, 1.02], Longhorndown: [1.02, 0.84, 0.92], "Inner Critic": [0.99, 1.1, 1.06] };
+const kn = (c) => c.tag || c.r.name;
 const KT = { segs: [], len: 0, raf: 0, on: false, fr: 0, dt: 0.016, parts: [], grid: (() => { try { return localStorage.getItem("xz_kart_track") !== "sunset"; } catch (e) { return true; } })() };
 const NEON = { Cayd: "#FF5A1F", "Master Kettle": "#36C5FF", "XZ-1": "#7CFF4F", Rob: "#C6FF00", Cale: "#FFB347", Longhorndown: "#FFE600", "Inner Critic": "#B14DFF" };
 const kBestKey = () => "xz_kart_best" + (KT.grid ? "_grid" : "");
@@ -2037,13 +2080,18 @@ function kBuild() {
 }
 const kSeg = (z) => KT.segs[Math.floor(z / SEG) % KT.segs.length];
 const kKeys = {};
-const kNew = () => {
+const kNew = (cast) => {
   Object.assign(KT, { state: "count", t: 0, msg: [], drops: [], best: +(localStorage.getItem(kBestKey()) || 0), shake: 0, done: [], parts: [], beep: -1 });
-  const SK = { "Master Kettle": 0.9, "XZ-1": 0.93, Rob: 0.91, Cale: 0.92, Longhorndown: 0.89, "Inner Critic": 0.87 };
-  KT.cars = RACERS.map((r, i) => ({ r, me: i === 0, z: 0, x: 0, v: 0, lap: 0, item: null, boost: 0, spin: 0, lane: 0, skill: i === 0 ? 1 : SK[r.name] || 0.9, fin: 0 }));
-  // grid: Cayd starts at the back, the Inner Critic on pole
-  [[1, 0], [6, -0.5], [6, 0.5], [9, -0.5], [9, 0.5], [12, -0.5], [12, 0.5]].forEach(([z, x], i) => { KT.cars[i].z = SEG * z; KT.cars[i].x = x; KT.cars[i].lane = x; });
-  KT.me = KT.cars[0];
+  const SK = { Cayd: 0.92, "Master Kettle": 0.9, "XZ-1": 0.93, Rob: 0.91, Cale: 0.92, Longhorndown: 0.89, "Inner Critic": 0.87 };
+  // cast: who drives what. Solo = your pick at the back of the grid, everyone else is a bot.
+  const pickI = KT.pick || 0;
+  cast ||= [{ i: pickI, me: true }, ...RACERS.map((_, i) => i).filter((i) => i !== pickI).map((i) => ({ i }))];
+  KT.cars = cast.map((k) => ({ r: RACERS[k.i], i: k.i, me: !!k.me, human: !!(k.me || k.tag), remote: !!k.remote, tag: k.tag || "", z: 0, x: 0, v: 0, lap: 0, item: null, boost: 0, spin: 0, lane: 0, skill: SK[RACERS[k.i].name] || 0.9, st: KSTAT[RACERS[k.i].name], fin: 0 }));
+  const hum = KT.cars.filter((c) => c.human), bots = KT.cars.filter((c) => !c.human);
+  hum.forEach((c, k) => { c.x = c.lane = hum.length > 1 ? -0.8 + (1.6 * k) / (hum.length - 1) : 0; c.z = SEG * (c.me ? 1 : 5.2); });
+  bots.forEach((c, k) => { c.x = c.lane = k % 2 ? 0.5 : -0.5; c.z = SEG * (hum.length > 1 ? 9 + (k >> 1) * 3 : 6 + (k >> 1) * 3); });
+  KT.cars.forEach((c) => (c.tp = c.z));
+  KT.me = KT.cars.find((c) => c.me);
 };
 function kSay(who, s) { KT.msg.push({ who, s, t: 3 }); if (KT.msg.length > 2) KT.msg.shift(); }
 const ITEMS_K = [["SHAKE", "Protein Shake: boost"], ["ROLLER", "Foam Roller: drop it behind you"], ["PREWORK", "Pre-Workout: mega boost"]];
@@ -2052,8 +2100,11 @@ function kUse(c) {
   const it = c.item; c.item = null;
   if (it === "SHAKE") { c.boost = 1.4; if (c.me) kSay("", "GLUG GLUG. +SPEED"); }
   if (it === "PREWORK") { c.boost = 2.6; if (c.me) { KT.shake = 2.6; kSay("", "PRE-WORKOUT. You can taste colors."); } }
-  if (it === "ROLLER") { KT.drops.push({ z: (c.z + (c.me ? PZ : 0) - SEG * 2 + KT.len * 9) % KT.len, x: c.x, by: c }); if (c.me) kSay("", "Foam roller deployed. Recover THIS."); else if (c.r.name === "Inner Critic") kSay("Inner Critic", "Watch your step. Heh."); }
+  if (it === "ROLLER") { kDrop({ id: Math.floor(Math.random() * 1e9), z: (c.z + (c.me ? PZ : 0) - SEG * 2 + KT.len * 9) % KT.len, x: c.x, by: c }); if (c.me) kSay("", "Foam roller deployed. Recover THIS."); else if (c.r.name === "Inner Critic") kSay("Inner Critic", "Watch your step. Heh."); }
 }
+function kDrop(d) { KT.drops.push(d); if (NET.on) netSend({ t: "drop", id: d.id, z: d.z, x: d.x, c: d.by.i }); }
+// A finish can arrive from another player late, so places are always recomputed from the times.
+function kFin(c, time) { if (c.fin) return; c.time = time; KT.done.push(c); KT.done.sort((a, b) => a.time - b.time); KT.done.forEach((q, i) => (q.fin = i + 1)); }
 const PZ = 4.2 * SEG; // the player kart is drawn this far ahead of the camera
 const dist = (c) => c.lap * KT.len + c.z + (c.me ? PZ : 0);
 function kStep(dt) {
@@ -2063,6 +2114,7 @@ function kStep(dt) {
   const key = (c) => (c.fin ? 1e9 - c.fin : dist(c)), order = KT.cars.slice().sort((a, b) => key(b) - key(a));
   KT.cars.forEach((c) => (c.pos = order.indexOf(c) + 1));
   for (const c of KT.cars) {
+    if (c.remote) { kRemote(c, dt); continue; }
     const seg = kSeg(c.z), sp = c.v / MAXV;
     let gas = false, brake = false, steer = 0;
     if (c.me && KT.state === "race") {
@@ -2075,20 +2127,20 @@ function kStep(dt) {
       steer = cl((c.lane - c.x) * 3 + seg.curve * 0.15, -1, 1);
       if (c.item && Math.random() < 0.01) kUse(c);
       // rubber band so the race stays close
-      const gap = (dist(KT.me) - dist(c)) / SEG;
+      const H = KT.cars.filter((q) => q.human), gap = (H.reduce((a, q) => a + dist(q), 0) / Math.max(1, H.length) - dist(c)) / SEG;
       c.skillNow = c.skill * (gap > 25 ? 1.12 : gap < -15 ? 0.82 : 1);
     } else if (c.me && KT.state === "finish") { gas = true; steer = cl(-c.x * 2, -1, 1); }
-    const top = MAXV * (c.me ? 1 : c.skillNow || c.skill) * (c.boost > 0 ? 1.35 : 1);
+    const top = MAXV * (c.me ? c.st[0] : c.skillNow || c.skill) * (c.boost > 0 ? 1.35 : 1);
     if (c.spin > 0) { c.spin -= dt; c.v *= 1 - 2.5 * dt; }
-    else if (gas) c.v += (top - c.v) * 0.9 * dt + (c.boost > 0 ? MAXV * dt : 0);
+    else if (gas) c.v += (top - c.v) * 0.9 * (c.me ? c.st[1] : 1) * dt + (c.boost > 0 ? MAXV * dt : 0);
     else if (brake) c.v -= MAXV * 1.6 * dt; else c.v -= MAXV * 0.35 * dt;
     if (c.boost > 0) c.boost -= dt;
-    c.x += steer * dt * 2.2 * (0.3 + sp * 0.7);
+    c.x += steer * dt * 2.2 * (c.me ? c.st[2] : 1) * (0.3 + sp * 0.7);
     c.x -= seg.curve * sp * sp * dt * 0.22;
     if (Math.abs(c.x) > 1.05) { c.v -= c.v * 1.1 * dt; if (c.me && c.v > MAXV * 0.3) KT.shake = Math.max(KT.shake, 0.15); }
     c.x = cl(c.x, -2.2, 2.2); c.v = cl(c.v, 0, MAXV * 1.6);
     const oz = c.z; c.z += c.v * dt;
-    if (c.z >= KT.len) { c.z -= KT.len; if (racing && !c.fin) { c.lap++; if (c.lap >= LAPS) { c.fin = KT.done.push(c); c.time = KT.t; if (c.me) kFinish(); else kSay(c.r.name, c.r.name === "Inner Critic" ? "Told you. ...wait, did I win?" : "Finished. Good reps, everyone."); } else if (c.me) kSay("", c.lap === LAPS - 1 ? "FINAL LAP" : `LAP ${c.lap + 1}/${LAPS}`); } }
+    if (c.z >= KT.len) { c.z -= KT.len; if (racing && !c.fin) { c.lap++; if (c.lap >= LAPS) { kFin(c, KT.t); if (NET.on) netSend({ t: "fin", c: c.i, time: KT.t }); if (c.me) kFinish(); else kSay(c.r.name, c.r.name === "Inner Critic" ? "Told you. ...wait, did I win?" : "Finished. Good reps, everyone."); } else if (c.me) kSay("", c.lap === LAPS - 1 ? "FINAL LAP" : `LAP ${c.lap + 1}/${LAPS}`); } }
     // item boxes
     const off = c.me ? PZ : 0, s2 = kSeg(c.z + off);
     if (s2.boxes && kSeg(oz + off) !== s2) for (const b of s2.boxes) if (b.t <= 0 && Math.abs(b.x - c.x) < 0.3) { b.t = 4; if (!c.item) { c.item = pick(ITEMS_K)[0]; if (c.me) kSnd("item"); if (c.me) kSay("", "Got: " + ITEMS_K.find((x) => x[0] === c.item)[1]); } }
@@ -2097,7 +2149,7 @@ function kStep(dt) {
     // light trails
     if (KT.grid) { c.trT = (c.trT || 0) + dt; if (c.trT >= 0.03) { c.trT = 0; (c.tr ||= []).push({ z: c.lap * KT.len + c.z + off, x: c.x }); if (c.tr.length > 24) c.tr.shift(); } }
     // dropped rollers
-    for (const d of KT.drops) if (!d.hit && d.by !== c && Math.abs(d.z - ((c.z + off) % KT.len)) < SEG * 0.6 && Math.abs(d.x - c.x) < 0.25) { d.hit = 1; c.spin = 1.1; if (c.me) { kSnd("hit"); KT.shake = 0.6; kSay("", "Rolled out. Literally."); } else if (d.by.me) kSay(c.r.name, c.r.name === "Inner Critic" ? "HEY. That's not fair!" : "Oof. Tight hamstrings."); }
+    for (const d of KT.drops) if (!d.hit && d.by !== c && Math.abs(d.z - ((c.z + off) % KT.len)) < SEG * 0.6 && Math.abs(d.x - c.x) < 0.25) { d.hit = 1; c.spin = 1.1; if (NET.on) netSend({ t: "hit", id: d.id, c: c.i }); if (c.me) { kSnd("hit"); KT.shake = 0.6; kSay("", "Rolled out. Literally."); } else if (d.by.me) kSay(c.r.name, c.r.name === "Inner Critic" ? "HEY. That's not fair!" : "Oof. Tight hamstrings."); }
   }
   KT.drops = KT.drops.filter((d) => !d.hit);
   KT.segs.forEach((s) => s.boxes?.forEach((b) => (b.t -= dt)));
@@ -2106,22 +2158,32 @@ function kStep(dt) {
   for (const c of KT.cars) if (!c.me) {
     let dz = c.z - me.z - PZ; if (dz > KT.len / 2) dz -= KT.len; if (dz < -KT.len / 2) dz += KT.len;
     if (Math.abs(dz) < SEG * 0.8 && Math.abs(c.x - me.x) < 0.32) {
-      if (dz > 0 && me.v > c.v) me.v = c.v * 0.92; else if (dz < 0 && c.v > me.v) c.v = me.v * 0.92;
+      if (dz > 0 && me.v > c.v) me.v = c.v * 0.92; else if (dz < 0 && c.v > me.v && !c.remote) c.v = me.v * 0.92;
       me.x += Math.sign(me.x - c.x || 1) * 0.04; KT.shake = Math.max(KT.shake, 0.2);
     }
     // trash talk when passing
     const ahead = dz > 0; if (c.wasAhead !== undefined && c.wasAhead !== ahead && KT.state === "race" && Math.random() < 0.8) {
-      if (!ahead) kSay("", `Cayd passed ${c.r.name}!`); else if (c.r.lines) kSay(c.r.name, pick(c.r.lines));
+      if (!ahead) kSay("", `${kn(me)} passed ${kn(c)}!`); else if (c.human) kSay("", `${kn(c)} passed you!`); else if (c.r.lines) kSay(c.r.name, pick(c.r.lines));
     }
     c.wasAhead = ahead;
   }
   if (KT.shake > 0) KT.shake -= dt;
   KT.msg.forEach((m) => (m.t -= dt)); KT.msg = KT.msg.filter((m) => m.t > 0);
 }
+// Karts driven by another browser: glide toward the last reported position.
+function kRemote(c, dt) {
+  if (performance.now() - (c.heard || 0) > 1500) c.v *= Math.max(0, 1 - 4 * dt); // no news: phone locked or signal lost
+  if (KT.state !== "count") c.tp += c.v * dt;
+  let P = c.lap * KT.len + c.z; const d = c.tp - P;
+  P = Math.abs(d) > SEG * 20 ? c.tp : P + (KT.state === "count" ? 0 : c.v * dt) + (c.tp - P - (KT.state === "count" ? 0 : c.v * dt)) * Math.min(1, dt * 8);
+  P = Math.max(0, P); c.lap = Math.floor(P / KT.len); c.z = P % KT.len; c.x += ((c.tx ?? c.x) - c.x) * Math.min(1, dt * 10);
+  if (c.boost > 0) c.boost -= dt; if (c.spin > 0) c.spin -= dt;
+  if (KT.grid) { c.trT = (c.trT || 0) + dt; if (c.trT >= 0.03) { c.trT = 0; (c.tr ||= []).push({ z: P, x: c.x }); if (c.tr.length > 24) c.tr.shift(); } }
+}
 function kFinish() {
   KT.state = "finish"; KT.t2 = 0; const t = KT.me.time; kSnd("finish");
   if (!KT.best || t < KT.best) { KT.best = t; KT.newBest = true; try { localStorage.setItem(kBestKey(), t.toFixed(2)); } catch (e) {} } else KT.newBest = false;
-  kSay("", KT.me.fin === 1 ? "1ST PLACE. Comfort Zone: exited at speed." : KT.me.fin === RACERS.length ? "Last place. Every champion has a last place story." : `${["", "1st", "2nd", "3rd", "4th", "5th", "6th"][KT.me.fin]} place. Rep it again.`);
+  kSay("", KT.me.fin === 1 ? "1ST PLACE. Comfort Zone: exited at speed." : KT.me.fin === KT.cars.length ? "Last place. Every champion has a last place story." : `${["", "1st", "2nd", "3rd", "4th", "5th", "6th"][KT.me.fin]} place. Rep it again.`);
 }
 /* ---- Neon Grid look ---- */
 function kGlowLine(path, col, w) { const g = KG; g.strokeStyle = col; g.globalAlpha = 0.22; g.lineWidth = w * 4; g.stroke(path); g.globalAlpha = 1; g.lineWidth = w; g.stroke(path); }
@@ -2326,6 +2388,7 @@ function kRender() {
       const f = (c.z % SEG) / SEG, Y = lerp(p.Y, s.p2.Y, f), sc = lerp(p.s, s.p2.s, f), X = lerp(p.X, s.p2.X, f) + sc * c.x * ROADW * KW / 2;
       if (KT.grid) kTrail(c);
       kKart(X, Y, sc * KW * 190, c, s.clip);
+      if (c.tag && sc * KW * 190 > 14) kText(c.tag, X, Y - sc * KW * 190 * 1.18, Math.max(8, Math.min(15, sc * KW * 26)), NEON[c.r.name]);
     }
   }
   if (KT.grid) kTrail(me);
@@ -2349,7 +2412,7 @@ function kHud() {
   kText(me.item ? { SHAKE: "SHAKE", ROLLER: "ROLLER", PREWORK: "PRE-WO" }[me.item] : "-", KW / 2, 30, 10, me.item ? "#F2C14E" : "#8C867A");
   if (me.item) kText("SPACE", KW / 2, 62, 8, "#E6E1D6");
   // standings
-  KT.cars.slice().sort((a, b) => a.pos - b.pos).forEach((c, i) => { g.fillStyle = c.me ? "rgba(184,67,42,.85)" : "rgba(0,0,0,.55)"; g.fillRect(8, 78 + i * 16, 128, 14); if (KT.grid) { g.fillStyle = NEON[c.r.name] || "#00E5FF"; g.fillRect(8, 78 + i * 16, 3, 14); } kText(`${c.pos} ${c.r.name}`, 13, 85 + i * 16, 8, "#fff", "left"); });
+  KT.cars.slice().sort((a, b) => a.pos - b.pos).forEach((c, i) => { g.fillStyle = c.me ? "rgba(184,67,42,.85)" : "rgba(0,0,0,.55)"; g.fillRect(8, 78 + i * 16, 128, 14); if (KT.grid) { g.fillStyle = NEON[c.r.name] || "#00E5FF"; g.fillRect(8, 78 + i * 16, 3, 14); } kText(`${c.pos} ${kn(c)}`, 13, 85 + i * 16, 8, "#fff", "left"); });
   // speed
   g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(KW - 128, KH - 22, 116, 12); g.fillStyle = me.boost > 0 ? "#F2C14E" : "#B9E08A"; g.fillRect(KW - 126, KH - 20, 112 * cl(me.v / (MAXV * 1.35), 0, 1), 8);
   kText(Math.round(me.v / 100) + " km/h", KW - 70, KH - 32, 10);
@@ -2361,45 +2424,222 @@ function kHud() {
     g.fillStyle = "rgba(12,11,10,.78)"; g.fillRect(KW / 2 - 190, 50, 380, 300); g.strokeStyle = "#F2C14E"; g.strokeRect(KW / 2 - 190, 50, 380, 300);
     kText("RESULTS", KW / 2, 74, 22, "#F2C14E");
     const list = KT.cars.slice().sort((a, b) => (a.fin || 9) - (b.fin || 9) || dist(b) - dist(a));
-    list.forEach((c, i) => kText(`${i + 1}. ${c.r.name}${c.fin ? "  " + fmt(c.time) : "  ..."}`, KW / 2 - 160, 104 + i * 24, 12, c.me ? "#F2C14E" : "#fff", "left"));
+    list.forEach((c, i) => kText(`${i + 1}. ${kn(c)}${c.tag ? " (" + c.r.name + ")" : ""}${c.fin ? "  " + fmt(c.time) : "  ..."}`, KW / 2 - 160, 104 + i * 24, 12, c.me ? "#F2C14E" : "#fff", "left"));
     if (KT.newBest) kText("NEW PERSONAL BEST!", KW / 2, 282, 13, "#B9E08A");
-    kText("ENTER or tap to race again", KW / 2, 330, 10, "#E6E1D6");
+    kText(NET.on ? (NET.host ? "ENTER or tap: back to the lobby" : "Waiting for the host...") : "ENTER or tap to race again", KW / 2, 330, 10, "#E6E1D6");
   }
 }
 function kLoop(now) {
   if (!KT.on) return;
-  const dt = Math.min(0.05, (now - (KT.last || now)) / 1000); KT.last = now;
-  KT.dt = dt; kStep(dt); kRender(); kSoundFrame(kActive() && !document.hidden);
+  const dt = Math.min(NET.on ? 1 : 0.05, (now - (KT.last || now)) / 1000); KT.last = now;
+  KT.dt = Math.min(0.05, dt); for (let left = dt; left > 1e-4 && KT.on; left -= 0.05) kStep(Math.min(0.05, left)); // small steps, so a slow phone keeps the same race clock
+  kRender(); netTick(dt); kSoundFrame(kActive() && !document.hidden);
   KT.raf = requestAnimationFrame(kLoop);
 }
-function kStart() { kAudio(); if (!KT.segs.length) kBuild(); kNew(); if (!KT.on) { KT.on = true; KT.last = 0; KT.raf = requestAnimationFrame(kLoop); } KC.focus(); }
+function kStart(cast) { $("#kmenu").hidden = true; kAudio(); if (!KT.segs.length) kBuild(); kNew(cast); if (!KT.on) { KT.on = true; KT.last = 0; KT.raf = requestAnimationFrame(kLoop); } KC.focus(); }
 function kStop() { KT.on = false; cancelAnimationFrame(KT.raf); if (KS.ctx) { KS.master.gain.setTargetAtTime(0, KS.ctx.currentTime, 0.05); setTimeout(() => !KT.on && KS.ctx && KS.ctx.suspend(), 300); } }
-onOpen.kart = kStart;
-onClose.kart = kStop;
+onOpen.kart = () => { if (!KT.segs.length) kBuild(); kNew(); kRender(); kMenu(KT.join ? "online" : "pick"); };
+onClose.kart = () => { netLeave(); kStop(); };
 const kActive = () => KT.on && !wins.kart.hidden && wins.kart.classList.contains("active");
 addEventListener("keydown", (e) => {
-  if (!kActive() || B.on) return;
+  if (!kActive() || B.on || !$("#kmenu").hidden || e.target.matches?.("input,textarea,select")) return;
+  if (NET.on && /^Digit[1-4]$/.test(e.code)) { netSay(+e.code[5] - 1); return; }
   if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "KeyW", "KeyA", "KeyS", "KeyD", "Enter"].includes(e.code)) {
     e.preventDefault(); kKeys[e.code] = true;
     if (e.code === "Space" && KT.state === "race") kUse(KT.me);
-    if (e.code === "Enter" && KT.state === "finish") kStart();
+    if (e.code === "Enter" && KT.state === "finish") kAgain();
   }
 });
 addEventListener("keyup", (e) => { kKeys[e.code] = false; });
 addEventListener("blur", () => { for (const k in kKeys) kKeys[k] = false; });
 KC.addEventListener("pointerdown", (e) => {
-  if (KT.state === "finish") return kStart();
+  if (KT.state === "finish") return kAgain();
   const r = KC.getBoundingClientRect(), fx2 = (e.clientX - r.left) / r.width;
   if (e.pointerType !== "mouse") { if (fx2 > 0.4 && fx2 < 0.6 && (e.clientY - r.top) / r.height < 0.3) return kUse(KT.me); KT.touch = fx2 < 0.4 ? "L" : fx2 > 0.6 ? "R" : "G"; KC.setPointerCapture(e.pointerId); }
 });
 KC.addEventListener("pointermove", (e) => { if (!KT.touch) return; const r = KC.getBoundingClientRect(), fx2 = (e.clientX - r.left) / r.width; KT.touch = fx2 < 0.4 ? "L" : fx2 > 0.6 ? "R" : "G"; });
 ["pointerup", "pointercancel"].forEach((ev) => KC.addEventListener(ev, () => (KT.touch = null)));
 $("#kitem").onclick = () => KT.state === "race" && kUse(KT.me);
-$("#kreset").onclick = () => kStart();
+function kAgain() { if (!NET.on) return kStart(); if (NET.host) { const late = KT.cars.find((c) => c.remote && c.tag && !c.fin); if (late && performance.now() - (NET.sure || 0) > 4000) { NET.sure = performance.now(); return kSay("", `${kn(late)} is still racing. Press again to end it.`); } netSend({ t: "back" }); netLobby(); } }
+$("#kreset").onclick = () => { if (NET.on) { if (confirm("Leave this online room?")) { netLeave(); kStop(); kMenu("pick"); } return; } kStop(); kMenu("pick"); };
 function kTrackUI() { $("#ktrack").textContent = "Track: " + (KT.grid ? "Neon Grid" : "Sunset"); $("#ktrackinfo").textContent = KT.grid ? "Neon Grid: hit the glowing boost pads" : "Sunset Circuit: item boxes are the ? cubes"; $("#ksnd").textContent = "Sound: " + (KS.on ? "On" : "Off"); }
-$("#ktrack").onclick = () => { KT.grid = !KT.grid; try { localStorage.setItem("xz_kart_track", KT.grid ? "grid" : "sunset"); } catch (e) {} kTrackUI(); kStart(); };
+$("#ktrack").onclick = () => { if (NET.on && (!NET.host || $("#kmenu").hidden)) return; KT.grid = !KT.grid; try { localStorage.setItem("xz_kart_track", KT.grid ? "grid" : "sunset"); } catch (e) {} kTrackUI(); if (NET.on) { netShare(); return; } if ($("#kmenu").hidden) kStart(); else { kNew(); kRender(); } };
 $("#ksnd").onclick = () => { KS.on = !KS.on; try { localStorage.setItem("xz_kart_snd", KS.on ? "1" : "0"); } catch (e) {} kAudio(); kTrackUI(); KC.focus(); };
 kTrackUI();
+document.addEventListener("click", (e) => { if (e.target.closest("[data-race]")) { openWin("kart"); if (!KT.on && !NET.on) kMenu("online"); } });
+
+/* ============================================================ XZ Kart menu + online play
+   Friends connect browser to browser (WebRTC). Firestore only carries the connection handshake
+   for a room code (collection "kartrooms"), and the host deletes it as people connect.
+   The host runs the bots; every browser runs its own kart. ?kartlocal does the handshake between
+   two tabs of the same browser, for testing. */
+const NET = { on: false, host: false, me: "", code: "", peers: {}, players: [], acc: 0, sig: null };
+const KBIO = { Cayd: "Balanced. Headband included.", "Master Kettle": "Heavy. Strong finish.", "XZ-1": "Precise. Beeps politely.", Rob: "Steady soldier. Hooah.", Cale: "Quick off the line.", Longhorndown: "Fastest. Corners like corn.", "Inner Critic": "Launches hard. Talks more." };
+const TAUNTS = ["Eat my chalk!", "Light weight, baby!", "On your left.", "Good reps, everyone."];
+const kLS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) { return ""; } };
+KT.pick = Math.max(0, RACERS.findIndex((r) => r.name === kLS("xz_kart_racer")));
+const cleanName = (s) => String(s || "").replace(/[^\p{L}\p{N} _.'-]/gu, "").trim().slice(0, 12) || "Buddy";
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const kbtn = (text, fn, prim) => { const b = el("button", "btn" + (prim ? " primary" : ""), text); b.type = "button"; b.onclick = fn; return b; };
+function kCards(taken, on) {
+  const box = el("div", "kpick");
+  RACERS.forEach((r, i) => {
+    const b = el("button", "kc" + (KT.pick === i ? " on" : "")); b.type = "button"; b.style.setProperty("--n", NEON[r.name]); b.setAttribute("aria-pressed", KT.pick === i); b.disabled = taken.has(i);
+    const cv = el("canvas"); cv.width = 72; cv.height = 60; const g = cv.getContext("2d"), s = 44 / Math.max(r.map[0].length, r.map.length);
+    sprite(r.map, 36, 24, Math.max(2, Math.floor(s)), r.pal, g); g.fillStyle = "#05060A"; g.fillRect(8, 46, 14, 12); g.fillRect(50, 46, 14, 12); g.fillStyle = NEON[r.name]; g.fillRect(12, 42, 48, 3); g.fillStyle = "#0B0E18"; g.fillRect(12, 45, 48, 9); g.fillStyle = NEON[r.name]; g.fillRect(12, 54, 48, 2);
+    b.append(cv, el("b", "", r.name), el("small", "", taken.has(i) ? "Taken" : KBIO[r.name])); b.onclick = () => { KT.pick = i; kLS("xz_kart_racer", r.name); on(i); }; box.append(b);
+  });
+  return box;
+}
+function kMenu(screen, msg = "") {
+  const m = $("#kmenu"), top = m.scrollTop; m.hidden = false; m.textContent = "";
+  if (screen === "pick") {
+    m.append(el("h2", "", "Choose your racer"), kCards(new Set(), () => kMenu("pick")));
+    const r = el("div", "krow"); r.append(kbtn("Race solo", () => kStart(), true), kbtn("Race your buddies online", () => kMenu("online"))); m.append(r, el("p", "kerr", msg));
+  } else if (screen === "online") {
+    m.append(el("h2", "", "Race your buddies"), el("p", "", "One person makes a room and shares the code. Up to 7 racers. Bots fill the empty karts."));
+    const n = el("input", "field"); n.maxLength = 12; n.placeholder = "Your name"; n.value = kLS("xz_kart_name"); n.setAttribute("aria-label", "Your name");
+    const c = el("input", "field"); c.maxLength = 5; c.placeholder = "Room code"; c.size = 10; c.value = KT.join || ""; c.style.textTransform = "uppercase"; c.setAttribute("aria-label", "Room code");
+    const err = el("p", "kerr", msg), go = (fn) => () => { if (!n.value.trim()) { err.textContent = "Type your name first."; n.focus(); return; } kLS("xz_kart_name", cleanName(n.value)); fn(); };
+    const a = el("div", "krow"), b = el("div", "krow"); a.append(n);
+    const join = kbtn("Join room", go(() => netJoin(c.value.toUpperCase().trim())), !!KT.join), host = kbtn("Make a room", go(netHost), !KT.join); c.onkeydown = (e) => { if (e.key === "Enter") join.click(); };
+    b.append(host, el("span", "", "or"), c, join); m.append(a, b, err, kbtn("Back", () => { KT.join = ""; kMenu("pick"); })); m.lastChild.style.alignSelf = "flex-start"; if (!phone()) n.focus();
+  } else if (screen === "wait") {
+    m.append(el("h2", "", msg), el("p", "", "Hang tight. This takes a few seconds."), kbtn("Cancel", () => { netLeave(); kMenu("online"); })); m.lastChild.style.alignSelf = "flex-start";
+  } else {
+    const link = `${location.protocol === "https:" ? location.origin : "https://www.xitzone.com"}/#race-${NET.code}`;
+    m.append(el("h2", "", "Lobby")); const r = el("div", "krow"); r.append(el("span", "kcode", NET.code), kbtn("Invite buddies", async () => { const text = `Race me on XZ Kart. Room ${NET.code}`; try { if (navigator.share && phone()) await navigator.share({ text, url: link }); else { await navigator.clipboard.writeText(`${text}: ${link}`); note.textContent = "Invite copied. Paste it in your group chat."; } } catch (e) { if (e.name !== "AbortError") note.textContent = link; } })); m.append(r);
+    const pl = el("div", "kpl"); NET.players.forEach((p) => { const s = el("span", "", p.name + " "); s.style.setProperty("--n", NEON[RACERS[p.i].name]); s.append(el("small", "", RACERS[p.i].name + (p.id === "host" ? ", host" : ""))); pl.append(s); }); m.append(pl);
+    m.append(kCards(new Set(NET.players.filter((p) => p.id !== NET.me).map((p) => p.i)), (i) => { if (NET.host) netPick("host", i); else netSend({ t: "pick", i }); kMenu("lobby"); }));
+    const b = el("div", "krow"), note = el("p", "kerr", msg);
+    if (NET.host) b.append(kbtn("Start race", netGo, true), kbtn(`Track: ${KT.grid ? "Neon Grid" : "Sunset"}`, () => $("#ktrack").click())); else b.append(el("p", "", `Waiting for the host to start. Track: ${KT.grid ? "Neon Grid" : "Sunset"}.`));
+    b.append(kbtn("Leave", () => { netLeave(); kMenu("pick"); })); m.append(b, note, el("p", "", "In the race, press 1 to 4 to talk trash. Players connect directly to each other."));
+  }
+  m.scrollTop = top;
+}
+/* ---- handshake ---- */
+const ROOM_ABC = "ACDEFHJKLMNPQRTUVWXY3479" /* no lookalikes */, RTC = { iceServers: [{ urls: ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"] }] };
+const rid = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => ROOM_ABC[b % ROOM_ABC.length]).join("");
+async function netSignal() {
+  if (location.search.includes("kartlocal")) {
+    const bc = new BroadcastChannel("xzkart");
+    return {
+      async host(code, onOffer) { bc.onmessage = ({ data: d }) => { if (d.code === code && d.offer) onOffer(d.id, d.offer, (answer) => bc.postMessage({ code, id: d.id, answer })); }; },
+      async join(code, id, offer, onAnswer) { bc.onmessage = ({ data: d }) => { if (d.code === code && d.id === id && d.answer) onAnswer(d.answer); }; bc.postMessage({ code, id, offer }); },
+      async open() {}, async drop() {}, async close() { bc.close(); },
+    };
+  }
+  const { FIREBASE } = await import("./portal/config.js"), V = "10.12.2";
+  const [{ initializeApp, getApps }, F] = await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`), import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)]);
+  const db = F.getFirestore(getApps()[0] || initializeApp(FIREBASE)), room = (c) => F.doc(db, "kartrooms", c), peer = (c, id) => F.doc(db, "kartrooms", c, "peers", id);
+  let stop = null, mine = null;
+  return {
+    async host(code, onOffer) {
+      await F.setDoc(room(code), { created: F.serverTimestamp(), open: true }); mine = room(code);
+      stop = F.onSnapshot(F.collection(db, "kartrooms", code, "peers"), (s) => s.docChanges().forEach((ch) => { if (ch.type === "added" && ch.doc.data().offer && !ch.doc.data().answer) onOffer(ch.doc.id, ch.doc.data().offer, (answer) => F.updateDoc(peer(code, ch.doc.id), { answer })); }));
+    },
+    async join(code, id, offer, onAnswer) {
+      const r = await F.getDoc(room(code)); if (!r.exists()) throw new Error("No room with that code. Check it with the host."); if (!r.data().open) throw new Error("That race already started. Ask the host to go back to the lobby.");
+      await F.setDoc(peer(code, id), { offer }); stop = F.onSnapshot(peer(code, id), (s) => { if (s.data()?.answer) onAnswer(s.data().answer); });
+    },
+    async open(v) { if (mine) await F.updateDoc(mine, { open: v }); },
+    async drop(code, id) { await F.deleteDoc(peer(code, id)); },
+    async close() { stop?.(); if (mine) await F.deleteDoc(mine); },
+  };
+}
+const iceDone = (pc) => new Promise((res) => { if (pc.iceGatheringState === "complete") return res(); const t = setTimeout(res, 3000); pc.addEventListener("icegatheringstatechange", () => { if (pc.iceGatheringState === "complete") { clearTimeout(t); res(); } }); });
+const netErr = (e) => (/permission/i.test(e?.code + e?.message) ? "Online play isn't switched on yet. Try again later." : e?.message?.length < 90 ? e.message : "Couldn't connect. Try again.");
+async function netHost() {
+  netLeave(); const run = (NET.run = {}); kMenu("wait", "Making your room");
+  try {
+    const sig = await netSignal(); if (NET.run !== run) return; NET.sig = sig;
+    const code = rid(5);
+    await sig.host(code, async (id, offer, answer) => {
+      if (NET.run !== run || NET.peers[id] || Object.keys(NET.peers).length >= RACERS.length - 1) return;
+      const pc = new RTCPeerConnection(RTC), P = (NET.peers[id] = { pc, ch: null });
+      const kill = setTimeout(() => { if (P.ch?.readyState !== "open") netGone(id); }, 25000);
+      pc.ondatachannel = (e) => { P.ch = e.channel; P.ch.onopen = () => { clearTimeout(kill); sig.drop(code, id).catch(() => {}); }; P.ch.onmessage = (m) => netFromGuest(id, m.data); P.ch.onclose = () => netGone(id); };
+      pc.onconnectionstatechange = () => { if (pc.connectionState === "failed") netGone(id); };
+      try { await pc.setRemoteDescription(JSON.parse(offer)); await pc.setLocalDescription(await pc.createAnswer()); await iceDone(pc); await answer(JSON.stringify(pc.localDescription)); } catch (e) { netGone(id); }
+    });
+    if (NET.run !== run) { sig.close().catch(() => {}); return; }
+    Object.assign(NET, { on: true, host: true, me: "host", code, players: [{ id: "host", name: cleanName(kLS("xz_kart_name")), i: KT.pick }] }); kMenu("lobby");
+  } catch (e) { console.warn("kart host", e); if (NET.run === run) { netLeave(); kMenu("online", netErr(e)); } }
+}
+async function netJoin(code) {
+  if (!/^[A-HJ-NP-Z2-9]{5}$/.test(code)) return kMenu("online", "Room codes are 5 letters and numbers.");
+  netLeave(); KT.join = code; const run = (NET.run = {}), id = rid(12); kMenu("wait", `Joining ${code}`);
+  const fail = (m) => { if (NET.run === run) { netLeave(); kMenu("online", m); } };
+  try {
+    const sig = await netSignal(); if (NET.run !== run) return; NET.sig = sig;
+    const pc = new RTCPeerConnection(RTC), ch = pc.createDataChannel("kart", { ordered: true }); NET.peers.host = { pc, ch };
+    ch.onopen = () => { if (NET.run !== run) return; clearTimeout(NET.wait); Object.assign(NET, { on: true, host: false, me: id, code }); netSend({ t: "hi", name: cleanName(kLS("xz_kart_name")), i: KT.pick }); };
+    ch.onmessage = (m) => NET.run === run && netFromHost(m.data);
+    ch.onclose = () => { if (NET.run !== run) return; const racing = KT.on && KT.state === "race"; netLeave(); if (racing) { KT.cars.forEach((c) => { if (c.remote) c.remote = false; if (!c.me) c.human = false; }); kSay("", "The host left. Bots took over."); } else { kStop(); kMenu("pick", "The host closed the room."); } };
+    NET.wait = setTimeout(() => fail("Couldn't reach the host. Some work, school or cell networks block this. Try home Wi-Fi."), 25000);
+    await pc.setLocalDescription(await pc.createOffer()); await iceDone(pc); if (NET.run !== run) return;
+    let got = false; await sig.join(code, id, JSON.stringify(pc.localDescription), (a) => { if (!got && NET.run === run) { got = true; pc.setRemoteDescription(JSON.parse(a)).catch(() => fail("Couldn't connect. Try again.")); } });
+  } catch (e) { console.warn("kart join", e); fail(netErr(e)); }
+}
+function netLeave() {
+  NET.run = null; clearTimeout(NET.wait); const s = NET.sig, P = NET.peers;
+  Object.assign(NET, { on: false, host: false, peers: {}, players: [], sig: null, code: "" });
+  Object.values(P).forEach((p) => { try { p.ch?.close(); p.pc.close(); } catch (e) {} }); s?.close().catch(() => {});
+}
+addEventListener("pagehide", () => NET.on && netLeave());
+/* ---- messages. Everything from another browser is checked before it is used. ---- */
+const fin = (v, lo, hi) => (typeof v === "number" && Number.isFinite(v) ? cl(v, lo, hi) : null);
+const okI = (i) => Number.isInteger(i) && i >= 0 && i < RACERS.length;
+function netSend(m, skip) { const s = JSON.stringify(m); for (const [id, p] of Object.entries(NET.peers)) if (id !== skip && p.ch?.readyState === "open" && (NET.host ? NET.players.some((q) => q.id === id) : true) && !(m.t === "S" && p.ch.bufferedAmount > 20000)) p.ch.send(s); }
+function netTell(id, m) { const p = NET.peers[id]; if (p?.ch?.readyState === "open") p.ch.send(JSON.stringify(m)); }
+function netShare(msg) { if (!NET.host) return; NET.players.forEach((p) => p.id !== "host" && netTell(p.id, { t: "lobby", you: p.id, grid: KT.grid, players: NET.players })); if (!$("#kmenu").hidden) kMenu("lobby", msg); }
+function netPick(id, i) { const p = NET.players.find((q) => q.id === id); if (p && okI(i) && !NET.players.some((q) => q.id !== id && q.i === i)) p.i = i; netShare(); }
+function netLobby() { kStop(); NET.sig?.open(true).catch(() => {}); kMenu("lobby"); netShare(); }
+function netGone(id) {
+  const P = NET.peers[id]; if (!P) return; delete NET.peers[id]; try { P.pc.close(); } catch (e) {}
+  const p = NET.players.find((q) => q.id === id); if (!p) return; NET.players = NET.players.filter((q) => q !== p);
+  const c = KT.on && KT.cars.find((q) => q.i === p.i && q.remote); if (c) { c.remote = c.human = false; c.tag = ""; kSay("", `${p.name} left. A bot took the wheel.`); }
+  netShare(`${p.name} left.`);
+}
+function netGo() {
+  NET.sig?.open(false).catch(() => {});
+  const cast = [...NET.players.map((p) => ({ i: p.i, tag: p.name, id: p.id })), ...RACERS.map((_, i) => i).filter((i) => !NET.players.some((p) => p.i === i)).map((i) => ({ i }))];
+  netSend({ t: "go", grid: KT.grid, cast }); kStart(cast.map((c) => ({ ...c, me: c.id === "host", remote: !!c.id && c.id !== "host" })));
+}
+const netState = (c) => [c.i, Math.round(dist(c)), +c.x.toFixed(3), Math.round(c.v), +Math.max(0, c.boost).toFixed(2), +Math.max(0, c.spin).toFixed(2)];
+function netTick(dt) { if (!NET.on) return; NET.acc += dt; if (NET.acc < 1 / 15) return; NET.acc = 0; netSend({ t: "S", s: NET.host ? KT.cars.map(netState) : [netState(KT.me)] }); }
+function netApply(s, only) {
+  if (!Array.isArray(s) || !KT.cars) return;
+  for (const q of s.slice(0, RACERS.length)) { if (!Array.isArray(q) || (only !== undefined && q[0] !== only)) continue; const c = KT.cars.find((k) => k.i === q[0]); if (!c || !c.remote) continue;
+    const P = fin(q[1], 0, KT.len * (LAPS + 3)), x = fin(q[2], -2.2, 2.2), v = fin(q[3], 0, MAXV * 1.7), b = fin(q[4], 0, 3), sp = fin(q[5], 0, 2); if ([P, x, v, b, sp].includes(null)) continue; c.heard = performance.now(); c.tp = P; c.tx = x; c.v = v; c.boost = b; c.spin = sp; }
+}
+function netEvent(d, own) { // drops, hits, finishes and trash talk. own = the only kart this sender may speak for
+  if (!KT.on || !okI(d.c) || (own !== undefined && d.c !== own)) return false; const c = KT.cars.find((k) => k.i === d.c); if (!c || c.me) return false;
+  if (d.t === "drop") { const z = fin(d.z, 0, KT.len), x = fin(d.x, -2.2, 2.2); if (z === null || x === null || KT.drops.length > 40) return false; KT.drops.push({ id: d.id, z, x, by: c }); return true; }
+  if (d.t === "hit") { const r = KT.drops.find((k) => k.id === d.id); KT.drops = KT.drops.filter((k) => k !== r); c.spin = 1.1; if (r?.by.me) { kSnd("item"); kSay("", `You rolled out ${kn(c)}!`); } return true; }
+  if (d.t === "fin") { const t = fin(d.time, 10, 3600); if (t === null) return false; kFin(c, t); kSay("", `${kn(c)} finished!`); return true; }
+  if (d.t === "say") { if (!TAUNTS[d.n]) return false; kSay(kn(c), TAUNTS[d.n]); return true; }
+  return false;
+}
+function netSay(n) { if (!TAUNTS[n] || performance.now() - (NET.said || 0) < 1500) return; NET.said = performance.now(); kSay("You", TAUNTS[n]); netSend({ t: "say", c: KT.me.i, n }); }
+const netParse = (s) => { try { const d = typeof s === "string" && s.length < 6000 ? JSON.parse(s) : null; return d && typeof d === "object" ? d : null; } catch (e) { return null; } };
+function netFromGuest(id, raw) {
+  const d = netParse(raw); if (!d || !NET.host) return; const p = NET.players.find((q) => q.id === id);
+  if (d.t === "hi" && !p) {
+    if (KT.on) { netGone(id); return; } const free = RACERS.map((_, i) => i).filter((i) => !NET.players.some((q) => q.i === i)); if (!free.length) return netGone(id);
+    NET.players.push({ id, name: cleanName(d.name), i: free.includes(d.i) ? d.i : free[0] }); netShare(); return;
+  }
+  if (!p) return;
+  if (d.t === "pick" && !$("#kmenu").hidden) netPick(id, d.i); else if (d.t === "S") netApply(d.s, p.i); else if (netEvent(d, p.i)) netSend(d, id);
+}
+function netFromHost(raw) {
+  const d = netParse(raw); if (!d) return;
+  const setGrid = () => { KT.grid = !!d.grid; kTrackUI(); };
+  if (d.t === "lobby" && Array.isArray(d.players)) { NET.players = d.players.filter((p) => p && okI(p.i)).slice(0, RACERS.length).map((p) => ({ id: String(p.id), i: p.i, name: cleanName(p.name) })); const me = NET.players.find((p) => p.id === NET.me); if (me) KT.pick = me.i; setGrid(); if (!KT.on) kMenu("lobby"); }
+  else if (d.t === "go" && Array.isArray(d.cast)) { const cast = d.cast.filter((c) => c && okI(c.i)).slice(0, RACERS.length).map((c) => ({ i: c.i, tag: c.id ? cleanName(c.name || c.tag) : "", me: c.id === NET.me, remote: c.id !== NET.me })); if (new Set(cast.map((c) => c.i)).size !== cast.length || cast.filter((c) => c.me).length !== 1) return; setGrid(); kStart(cast); }
+  else if (d.t === "back") { kStop(); kMenu("lobby"); }
+  else if (d.t === "S") netApply(d.s); else netEvent(d);
+}
 
 /* ============================================================ Guestbook.exe
    Entries live in Firestore (collection "guestbook", same project as the client portal).
@@ -2625,6 +2865,70 @@ $$(".wzq input", wzForm).forEach((r) => r.addEventListener("change", () => ($("#
 wzForm.addEventListener("submit", (e) => e.preventDefault());
 onOpen.train = () => { wzDraw(); const cur = $$(".wzstep", wzForm).find((d) => !d.hidden)?.dataset.step; if (cur === "done" || cur === "fail") { wzForm.reset(); wzShow(0); } else wzShow(WZ.step); };
 
+/* ============================================================ Display Properties: themes + live wallpaper
+   The wallpaper is drawn at a third of the screen size and scaled up, so it stays cheap and pixelly. */
+const DTHEMES = { dusk: "After Hours", grid: "Neon Grid", term: "Terminal", classic: "Classic" };
+const dGet = (k, d) => { try { return localStorage.getItem("xz_d_" + k) ?? d; } catch (e) { return d; } }, dSet = (k, v) => { try { localStorage.setItem("xz_d_" + k, v); } catch (e) {} };
+const WALL = { theme: DTHEMES[dGet("theme")] ? dGet("theme") : "dusk", live: dGet("live", reduced ? "0" : "1") === "1", crt: dGet("crt", "0") === "1", snd: dGet("snd", "0") === "1", c: $("#wallc"), mx: 0, my: 0, rip: [], run: null, next: 5, last: 0, rain: [], ac: null };
+WALL.g = WALL.c.getContext("2d");
+const WPAL = {
+  dusk: { sky: ["#0B0A10", "#241019", "#6E2414"], sun: ["#FFC46B", "#FF6A3D", "#B8432A"], line: "255,106,61", hill: "#160D12", hill2: "#22121A", floor: "#0B090C" },
+  grid: { sky: ["#010208", "#0B0830", "#3A0B5A"], sun: ["#FFE600", "#FF2BD6", "#7A1AFF"], line: "0,229,255", hill: "#0A0620", hill2: "#150A38", floor: "#03050C" },
+};
+const WORDS = ["ONE MORE REP", "SHOW UP", "NEVER MISS TWICE", "EXIT THE ZONE", "BREATHE", "BRACE", "CARRY ON", "RACK IT", "HYDRATE", "GO"];
+function wallDraw(g, W, H, tm, full) {
+  if (WALL.theme === "term") {
+    g.fillStyle = "#020602"; g.fillRect(0, 0, W, H); g.font = "8px monospace"; g.textAlign = "center"; const n = Math.floor(W / 11);
+    for (let i = 0; i < n; i++) { const w = WORDS[(i * 7) % WORDS.length], sp = 9 + ((i * 53) % 17), L = H + w.length * 9 + 60, y0 = ((tm * sp + i * 97) % L); for (let k = 0; k < w.length; k++) { const y = y0 - (w.length - k) * 9; if (y < 0 || y > H + 8) continue; g.fillStyle = k === w.length - 1 ? "rgba(214,255,200,.75)" : `rgba(90,230,80,${0.08 + (0.34 * k) / w.length})`; g.fillText(w[k], i * 11 + 6, y); } }
+    return;
+  }
+  const P = WPAL[WALL.theme], hz = Math.round(H * 0.6), px = full ? WALL.mx : 0;
+  const sky = g.createLinearGradient(0, 0, 0, hz); sky.addColorStop(0, P.sky[0]); sky.addColorStop(0.55, P.sky[1]); sky.addColorStop(1, P.sky[2]); g.fillStyle = sky; g.fillRect(0, 0, W, hz);
+  for (let i = 0; i < 70; i++) { const tw = 0.25 + 0.5 * Math.abs(Math.sin(tm * 0.7 + i * 1.7)); g.fillStyle = `rgba(255,240,225,${tw})`; g.fillRect((i * 137.5 - px * 3 + W * 2) % W, (i * 61.8) % (hz * 0.62), 1, 1); }
+  // sun with slow-moving bands
+  const sx = W * 0.66 - px * 6, R = Math.min(W, H) * 0.2, sy = hz - R * 0.55, sg = g.createLinearGradient(0, sy - R, 0, hz); P.sun.forEach((c, i) => sg.addColorStop(i / 2, c));
+  const gl = g.createRadialGradient(sx, sy, R * 0.6, sx, sy, R * 2.4); gl.addColorStop(0, `rgba(${P.line},.3)`); gl.addColorStop(1, `rgba(${P.line},0)`); g.fillStyle = gl; g.fillRect(0, 0, W, hz);
+  g.save(); g.beginPath(); g.arc(sx, sy, R, 0, 6.283); g.clip(); g.fillStyle = sg; g.fillRect(sx - R, sy - R, R * 2, R * 2); g.fillStyle = P.sky[2]; for (let i = 0; i < 7; i++) { const f = (i + ((tm * 0.12) % 1)) / 7; g.fillRect(sx - R, sy - R * 0.1 + f * R * 1.1, R * 2, 0.6 + f * 3.5); } g.restore();
+  for (const [k, col, amp, sh] of [[1, P.hill2, 0.15, 10], [2, P.hill, 0.09, 18]]) { g.fillStyle = col; g.beginPath(); g.moveTo(0, hz); for (let x = 0; x <= W + 6; x += 6) g.lineTo(x, hz - H * amp * (0.35 + 0.65 * Math.abs(Math.sin((x + px * sh + k * 90) / (38 * k)) * Math.cos((x + px * sh) / 71)))); g.lineTo(W, hz); g.fill(); }
+  // rolling grid floor
+  g.fillStyle = P.floor; g.fillRect(0, hz, W, H - hz); g.fillStyle = `rgba(${P.line},.9)`; g.fillRect(0, hz, W, 1);
+  const vx = W * 0.5 - px * 14; g.lineWidth = 1; g.strokeStyle = `rgba(${P.line},.26)`; g.beginPath();
+  for (let i = -26; i <= 26; i++) { g.moveTo(vx + i * 9, hz); g.lineTo(vx + i * W * 0.16, H); } g.stroke();
+  for (let i = 0; i < 13; i++) { const z = (i + 1 - ((tm * 0.55) % 1)) / 13, y = hz + (H - hz) * Math.pow(z, 2.6); g.fillStyle = `rgba(${P.line},${0.1 + 0.4 * z})`; g.fillRect(0, Math.round(y), W, 1); }
+  // clicks send a ring across the grid
+  for (const r of WALL.rip) { const a = tm - r.t; if (a < 0 || a > 1.6 || !full) continue; g.strokeStyle = `rgba(${P.line},${0.8 * (1 - a / 1.6)})`; g.beginPath(); g.ellipse(r.x, r.y, 4 + a * 90, (4 + a * 90) * (r.y > hz ? 0.35 : 1), 0, 0, 6.283); g.stroke(); }
+  // now and then a racer tears across
+  const q = WALL.run; if (q && full) {
+    const x = q.d > 0 ? -30 + (tm - q.t) * q.v : W + 30 - (tm - q.t) * q.v, y = q.y * H, col = NEON[RACERS[q.i].name];
+    if (x < -60 || x > W + 60) WALL.run = null; else { const tr = g.createLinearGradient(x, 0, x - q.d * 120, 0); g.globalAlpha = 0.75; tr.addColorStop(0, col); tr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = tr; g.fillRect(q.d > 0 ? x - 120 : x, y - 5, 120, 4); g.globalAlpha = 1; g.fillStyle = "#05060A"; g.fillRect(x - 11, y - 3, 6, 5); g.fillRect(x + 5, y - 3, 6, 5); g.fillStyle = "#0B0E18"; g.fillRect(x - 10, y - 8, 20, 6); g.fillStyle = col; g.fillRect(x - 10, y - 8, 20, 1); g.fillRect(x - 10, y - 3, 20, 1); const m = RACERS[q.i].map; sprite(m, x, y - 8 - m.length / 2, 1, RACERS[q.i].pal, g); }
+  }
+}
+const wallSize = () => { const d = $("#desktop"); WALL.c.width = Math.max(120, Math.round(d.clientWidth / 3)); WALL.c.height = Math.max(120, Math.round(d.clientHeight / 3)); if (WALL.theme !== "classic") wallDraw(WALL.g, WALL.c.width, WALL.c.height, WALL.t || 3, true); };
+function wallLoop(now) {
+  requestAnimationFrame(wallLoop);
+  // 24 fps, and paused whenever it can't be seen or the kart needs the power
+  if (document.hidden || WALL.theme === "classic" || !WALL.live || KT.on || $$(".win.max").some((w) => !w.hidden) || (phone() && Object.values(wins).some((w) => !w.hidden)) || now - WALL.last < 41) return;
+  WALL.t = (WALL.t || 3) + Math.min(0.1, (now - WALL.last) / 1000); WALL.last = now;
+  if (!WALL.run && WALL.t > WALL.next && WALL.theme !== "term") { WALL.run = { i: Math.floor(Math.random() * RACERS.length), d: Math.random() < 0.5 ? 1 : -1, v: 120 + Math.random() * 90, y: 0.74 + Math.random() * 0.2, t: WALL.t }; WALL.next = WALL.t + 9 + Math.random() * 12; }
+  WALL.rip = WALL.rip.filter((r) => WALL.t - r.t < 1.6); wallDraw(WALL.g, WALL.c.width, WALL.c.height, WALL.t, true);
+}
+function themeApply() {
+  document.documentElement.dataset.theme = WALL.theme; document.documentElement.classList.toggle("crtfx", WALL.crt); WALL.c.hidden = WALL.theme === "classic"; wallSize();
+  const pv = $("#dprev"), g = pv.getContext("2d"); if (WALL.theme === "classic") { g.fillStyle = "#161513"; g.fillRect(0, 0, 160, 100); g.font = "700 26px Silkscreen, monospace"; g.textAlign = "center"; g.strokeStyle = "rgba(243,239,232,.4)"; g.strokeText("XZ", 80, 60); } else wallDraw(g, 160, 100, 3, false);
+}
+$("#dthemes").innerHTML = Object.entries(DTHEMES).map(([k, n]) => `<label><input type="radio" name="dtheme" value="${k}"${k === WALL.theme ? " checked" : ""}> ${n}</label>`).join("");
+$("#dthemes").onchange = (e) => { WALL.theme = e.target.value; dSet("theme", WALL.theme); themeApply(); };
+[["#dcrt", "crt"], ["#dlive", "live"], ["#dsnd", "snd"]].forEach(([s, k]) => { $(s).checked = WALL[k]; $(s).onchange = (e) => { WALL[k] = e.target.checked; dSet(k, WALL[k] ? "1" : "0"); themeApply(); }; });
+$("[data-dclose]").onclick = () => closeWin("display");
+addEventListener("resize", wallSize);
+addEventListener("pointermove", (e) => { WALL.mx = (e.clientX / innerWidth - 0.5) * 2; }, { passive: true });
+$("#desktop").addEventListener("pointerdown", (e) => { if (!e.target.closest(".win,.ic")) WALL.rip.push({ x: e.clientX / 3, y: e.clientY / 3, t: WALL.t || 3 }); });
+document.addEventListener("pointerdown", (e) => {
+  if (!WALL.snd || !e.target.closest("button,a,summary,label")) return;
+  try { const A = (WALL.ac ||= new (window.AudioContext || window.webkitAudioContext)()), o = A.createOscillator(), g = A.createGain(), n = A.currentTime; A.resume(); o.type = "square"; o.frequency.setValueAtTime(1400, n); o.frequency.exponentialRampToValueAtTime(300, n + 0.03); g.gain.setValueAtTime(0.05, n); g.gain.exponentialRampToValueAtTime(0.0001, n + 0.04); o.connect(g); g.connect(A.destination); o.start(n); o.stop(n + 0.05); } catch (err) {}
+});
+themeApply(); requestAnimationFrame(wallLoop);
+
 /* ============================================================ XZ Notepad */
 const NP = $("#nptext");
 const NPDEF = "TO DO (Cayd)\n\n[ ] exit comfort zone\n[ ] drink water\n[x] beat the Inner Critic at XZ Kart\n[ ] stop letting Clip format my to-do lists\n\nNOTE TO SELF: one rep counts.\n";
@@ -2736,7 +3040,8 @@ function clipPeek() { clearTimeout(CLIP.peekT); if (!phone()) return; CLIP.peekT
 const CLIPTIPS = {
   programs: "It looks like you're picking a program. Tip: choose the gym you actually train in, not the one you wish you trained in.",
   paint: "It looks like you're making art. Would you like help? ...Kidding. You've got this. Hit 'Send to Cayd' when it's a masterpiece.",
-  kart: "It looks like you're trying to race. Pro tip: Foam Rollers go BEHIND you. The Inner Critic hates that.",
+  kart: "It looks like you're trying to race. Pick a racer, or make a room and send your buddies the code.",
+  display: "It looks like you're redecorating. Neon Grid makes me look very shiny. Just saying.",
   guestbook: "It looks like you're signing a guestbook. Bold move. Pick the 'Said yet' badge. It's my favorite.",
   warp: "It looks like you're exploring your brain. Mine runs on a 486. Yours is way faster.",
   journal: "It looks like you're reading. Respect. I just skim the headlines and pretend.",
@@ -2805,7 +3110,7 @@ function clipIntro() {
 
 /* ============================================================ start */
 function startDesktop() {
-  const want = location.hash.slice(1);
+  let want = location.hash.slice(1); const rm = want.match(/^race-([A-HJ-NP-Z2-9]{5})$/i); if (rm) { KT.join = rm[1].toUpperCase(); want = "kart"; }
   openWin("welcome", { quiet: true });
   if (!phone()) setTimeout(() => openWin("agent", { quiet: true }), reduced ? 0 : 450);
   if (wins[want] && want !== "welcome") setTimeout(() => openWin(want), reduced ? 0 : 650);
