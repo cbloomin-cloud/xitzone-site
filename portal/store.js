@@ -7,6 +7,9 @@ const norm = (e) => String(e || "").trim().toLowerCase();
 const isCoachEmail = (e) => norm(e) === norm(COACH_EMAIL);
 const byDateDesc = (a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (b.created || 0) - (a.created || 0);
 
+const byDateAsc = (a, b) => String(a.date || "").localeCompare(String(b.date || "")) || (a.created || 0) - (b.created || 0);
+const byCreated = (a, b) => (a.created || 0) - (b.created || 0);
+
 export async function createStore() {
   const demo = new URLSearchParams(location.search).has("demo") || !FIREBASE.apiKey;
   return demo ? demoStore() : firebaseStore();
@@ -46,7 +49,7 @@ async function firebaseStore() {
     listClients: () => all(F.collection(db, "clients")),
     saveClient: (email, data) => F.setDoc(F.doc(db, "clients", norm(email)), data, { merge: true }),
     async deleteClient(email) {
-      for (const name of ["logs", "checkins"]) for (const d of (await F.getDocs(sub(email, name))).docs) await F.deleteDoc(d.ref);
+      for (const name of ["logs", "checkins", "workouts", "messages"]) for (const d of (await F.getDocs(sub(email, name))).docs) await F.deleteDoc(d.ref);
       await F.deleteDoc(F.doc(db, "private", norm(email))).catch(() => {});
       await F.deleteDoc(F.doc(db, "clients", norm(email)));
     },
@@ -61,6 +64,22 @@ async function firebaseStore() {
     listCheckins: async (email) => (await all(sub(email, "checkins"))).sort(byDateDesc),
     addCheckin: (email, data) => F.addDoc(sub(email, "checkins"), { ...data, created: Date.now() }),
     updateCheckin: (email, id, data) => F.setDoc(F.doc(sub(email, "checkins"), id), data, { merge: true }),
+
+    // Dated workouts. Clients can only read the ones that were sent, so they must query with sent == true.
+    listWorkouts: async (email, asClient = false) => (await all(asClient ? F.query(sub(email, "workouts"), F.where("sent", "==", true)) : sub(email, "workouts"))).sort(byDateAsc),
+    async getWorkout(email, id) { const s = await F.getDoc(F.doc(sub(email, "workouts"), id)); return s.exists() ? { id: s.id, ...s.data() } : null; },
+    async saveWorkout(email, id, data) { if (id) { await F.setDoc(F.doc(sub(email, "workouts"), id), data, { merge: true }); return { id }; } return F.addDoc(sub(email, "workouts"), { ...data, created: Date.now() }); },
+    deleteWorkout: (email, id) => F.deleteDoc(F.doc(sub(email, "workouts"), id)),
+
+    listMessages: async (email) => (await all(sub(email, "messages"))).sort(byCreated),
+    watchMessages: (email, cb, fail) => F.onSnapshot(sub(email, "messages"), (s) => cb(s.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreated)), fail),
+    addMessage: (email, from, text) => F.addDoc(sub(email, "messages"), { from, text, created: Date.now() }),
+
+    listIntakes: async () => (await all(F.collection(db, "intakes"))).map((x) => ({ ...x, created: x.created?.toMillis ? x.created.toMillis() : x.created || 0 })).sort((a, b) => b.created - a.created),
+    updateIntake: (id, data) => F.updateDoc(F.doc(db, "intakes", id), data),
+    // Coach-only library (saved workouts, demo videos). Lives beside the private notes.
+    async getLibrary() { const s = await F.getDoc(F.doc(db, "private", "_library")); return s.exists() ? s.data() : {}; },
+    saveLibrary: (data) => F.setDoc(F.doc(db, "private", "_library"), data),
 
     notify,
   };
@@ -83,6 +102,8 @@ function demoStore() {
   let db;
   try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   if (!db) db = { clients: {}, logs: {}, checkins: {}, private: {}, seeded: false };
+  for (const b of ["workouts", "messages", "intakes"]) db[b] ||= {};
+  let watchers = [];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
   const uid = () => Math.random().toString(36).slice(2, 10);
   let listeners = [], current = null;
@@ -106,7 +127,7 @@ function demoStore() {
     async getClient(email) { const c = db.clients[norm(email)]; return c ? { id: norm(email), ...c } : null; },
     async listClients() { return Object.entries(db.clients).map(([id, v]) => ({ id, ...v })); },
     async saveClient(email, data) { db.clients[norm(email)] = { ...(db.clients[norm(email)] || {}), ...data }; save(); },
-    async deleteClient(email) { for (const b of ["clients", "logs", "checkins", "private"]) delete db[b][norm(email)]; save(); },
+    async deleteClient(email) { for (const b of ["clients", "logs", "checkins", "private", "workouts", "messages"]) delete db[b][norm(email)]; save(); },
     async getPrivate(email) { return db.private[norm(email)] || {}; },
     async savePrivate(email, data) { db.private[norm(email)] = { ...(db.private[norm(email)] || {}), ...data }; save(); },
 
@@ -118,6 +139,20 @@ function demoStore() {
     async listCheckins(email) { return list("checkins", email); },
     async addCheckin(email, data) { return put("checkins", email, uid(), { ...data, created: Date.now() }); },
     async updateCheckin(email, id, data) { put("checkins", email, id, data); },
+
+    async listWorkouts(email, asClient = false) { return list("workouts", email).filter((w) => !asClient || w.sent).sort(byDateAsc); },
+    async getWorkout(email, id) { const w = (db.workouts[norm(email)] || {})[id]; return w ? { id, ...w } : null; },
+    async saveWorkout(email, id, data) { return put("workouts", email, id || uid(), id ? data : { ...data, created: Date.now() }); },
+    async deleteWorkout(email, id) { delete (db.workouts[norm(email)] || {})[id]; save(); },
+
+    async listMessages(email) { return list("messages", email).sort(byCreated); },
+    watchMessages(email, cb) { const f = () => cb(list("messages", email).sort(byCreated)); watchers.push(f); f(); return () => (watchers = watchers.filter((x) => x !== f)); },
+    async addMessage(email, from, text) { put("messages", email, uid(), { from, text, created: Date.now() }); watchers.forEach((f) => f()); },
+
+    async listIntakes() { return Object.entries(db.intakes).map(([id, v]) => ({ id, ...v })).sort((a, b) => b.created - a.created); },
+    async updateIntake(id, data) { db.intakes[id] = { ...(db.intakes[id] || {}), ...data }; save(); },
+    async getLibrary() { return JSON.parse(JSON.stringify(db.private._library || {})); },
+    async saveLibrary(data) { db.private._library = JSON.parse(JSON.stringify(data)); save(); },
 
     async notify() {},
   };
