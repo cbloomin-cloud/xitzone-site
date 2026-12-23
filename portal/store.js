@@ -63,7 +63,7 @@ async function firebaseStore() {
     saveClient: (email, data) => F.setDoc(F.doc(db, "clients", norm(email)), data, { merge: true }),
     async deleteClient(email) {
       for (const d of (await F.getDocs(sub(email, "sessions")).catch(() => ({ docs: [] }))).docs) { if (d.data().slot && d.data().status === "booked") await F.deleteDoc(F.doc(db, "busy", d.data().slot)); await F.deleteDoc(d.ref); }
-      for (const name of ["logs", "checkins", "workouts", "messages"]) for (const d of (await F.getDocs(sub(email, name))).docs) await F.deleteDoc(d.ref);
+      for (const name of ["photos", "logs", "checkins", "workouts", "messages"]) for (const d of (await F.getDocs(sub(email, name))).docs) await F.deleteDoc(d.ref);
       await F.deleteDoc(F.doc(db, "private", norm(email))).catch(() => {});
       await F.deleteDoc(F.doc(db, "clients", norm(email)));
     },
@@ -73,7 +73,10 @@ async function firebaseStore() {
     listLogs: async (email) => (await all(sub(email, "logs"))).sort(byDateDesc),
     addLog: (email, data) => F.addDoc(sub(email, "logs"), { ...data, created: Date.now() }),
     updateLog: (email, id, data) => F.setDoc(F.doc(sub(email, "logs"), id), data, { merge: true }),
-    deleteLog: (email, id) => F.deleteDoc(F.doc(sub(email, "logs"), id)),
+    async deleteLog(email, id) { await F.deleteDoc(F.doc(sub(email, "photos"), id)); await F.deleteDoc(F.doc(sub(email, "logs"), id)); },
+    // Lift photos: one document per logged workout, same id as the log, so lists stay quick.
+    async getPhotos(email, id) { const s = await F.getDoc(F.doc(sub(email, "photos"), id)); return s.exists() ? s.data().imgs || [] : []; },
+    savePhotos: (email, id, imgs) => { const d = F.doc(sub(email, "photos"), id); return imgs.length ? F.setDoc(d, { imgs, created: Date.now() }) : F.deleteDoc(d); },
 
     listCheckins: async (email) => (await all(sub(email, "checkins"))).sort(byDateDesc),
     addCheckin: (email, data) => F.addDoc(sub(email, "checkins"), { ...data, created: Date.now() }),
@@ -140,7 +143,7 @@ function demoStore() {
   let db;
   try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   if (!db) db = { clients: {}, logs: {}, checkins: {}, private: {}, seeded: false };
-  for (const b of ["workouts", "messages", "intakes", "sessions", "busy"]) db[b] ||= {};
+  for (const b of ["workouts", "messages", "intakes", "sessions", "busy", "photos"]) db[b] ||= {};
   let watchers = [];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
   const uid = () => Math.random().toString(36).slice(2, 10);
@@ -167,14 +170,16 @@ function demoStore() {
     async getClient(email) { const c = db.clients[norm(email)]; return c ? { id: norm(email), ...c } : null; },
     async listClients() { return Object.entries(db.clients).map(([id, v]) => ({ id, ...v })); },
     async saveClient(email, data) { db.clients[norm(email)] = { ...(db.clients[norm(email)] || {}), ...data }; save(); },
-    async deleteClient(email) { for (const s of Object.values(db.sessions[norm(email)] || {})) if (s.status === "booked") delete db.busy[s.slot]; for (const b of ["sessions", "clients", "logs", "checkins", "private", "workouts", "messages"]) delete db[b][norm(email)]; save(); },
+    async deleteClient(email) { for (const s of Object.values(db.sessions[norm(email)] || {})) if (s.status === "booked") delete db.busy[s.slot]; for (const b of ["photos", "sessions", "clients", "logs", "checkins", "private", "workouts", "messages"]) delete db[b][norm(email)]; save(); },
     async getPrivate(email) { return db.private[norm(email)] || {}; },
     async savePrivate(email, data) { db.private[norm(email)] = { ...(db.private[norm(email)] || {}), ...data }; save(); },
 
     async listLogs(email) { return list("logs", email); },
     async addLog(email, data) { return put("logs", email, uid(), { ...data, created: Date.now() }); },
     async updateLog(email, id, data) { put("logs", email, id, data); },
-    async deleteLog(email, id) { delete (db.logs[norm(email)] || {})[id]; save(); },
+    async deleteLog(email, id) { delete (db.logs[norm(email)] || {})[id]; delete (db.photos[norm(email)] || {})[id]; save(); },
+    async getPhotos(email, id) { return [...((db.photos[norm(email)] || {})[id]?.imgs || [])]; },
+    async savePhotos(email, id, imgs) { const b = (db.photos[norm(email)] ||= {}); if (imgs.length) b[id] = { imgs: [...imgs], created: Date.now() }; else delete b[id]; save(); },
 
     async listCheckins(email) { return list("checkins", email); },
     async addCheckin(email, data) { return put("checkins", email, uid(), { ...data, created: Date.now() }); },

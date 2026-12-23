@@ -1,5 +1,5 @@
 // Xitzone coaching portal: one coach (Cayd), a handful of online clients.
-import { createStore } from "./store.js?v=4";
+import { createStore } from "./store.js?v=5";
 import { TEMPLATES, WARMUP, COOLDOWN } from "./templates.js";
 import { COACH_EMAIL, SITE_URL } from "./config.js";
 
@@ -20,7 +20,8 @@ const fmtLong = (s) => fmt(s, { weekday: "short", month: "short", day: "numeric"
 const nextMonday = () => { const d = new Date(); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); return iso(d); };
 const firstName = (n) => String(n || "").trim().split(/\s+/)[0] || "there";
 const num = (v) => { const n = parseFloat(String(v).replace(/[^\d.\-]/g, "")); return Number.isFinite(n) ? n : null; };
-const safeImg = (src) => (typeof src === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(src) ? src : "");
+// The whole value is checked, not just the start: anything after the picture data could carry code into Cayd's login.
+const safeImg = (src) => (typeof src === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(src) ? src : "");
 
 function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
@@ -54,6 +55,9 @@ function weekInfo(c) {
 }
 const programWeeks = (c) => c?.program?.weeks || [];
 
+// Emails go through an outside service, so they only say who did what. The details stay behind the login.
+const ping = (what) => store.notify(`${me?.name ? firstName(me.name) : "A client"} ${what}`, ["Open the portal to see it:", SITE_URL]);
+
 /* ------------------------------------------------------------------ state + boot */
 let bk = null;                      // booking hours and policy, when Cayd has set them
 let store, user = null, me = null; // me = signed-in client's doc
@@ -68,6 +72,7 @@ window.addEventListener("hashchange", () => {
 window.addEventListener("beforeunload", (e) => { if (guard && guard()) { e.preventDefault(); e.returnValue = ""; } });
 
 (async function boot() {
+  if (window.top !== window.self) { app.innerHTML = `<div class="empty"><a href="${SITE_URL}" target="_blank" rel="noopener">Open the portal</a></div>`; return; } // never run inside someone else's page
   try { store = await createStore(); }
   catch (e) { app.innerHTML = `<div class="empty">Couldn't load the portal. Check your connection and refresh.</div>`; return; }
   if (store.mode === "demo") {
@@ -134,9 +139,18 @@ const ICONS = {
   Library: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h5v16H4zM9 4h5v16H9zM15 5l4-1 3 15-4 1z"/></svg>',
   Progress: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M5 16l5-5 4 3 6-7"/></svg>',
 };
+// Signing out wipes half-finished workouts from this device, so nothing is left on a shared phone.
+function leaveNoTrace() {
+  try {
+    const keys = Object.keys(localStorage), drafts = keys.filter((k) => k.startsWith("xz_draft_"));
+    if (drafts.length && !confirm("You have a workout that isn't saved yet. Sign out and lose it?")) return false;
+    [...drafts, ...keys.filter((k) => k.startsWith("xz_seen_"))].forEach((k) => localStorage.removeItem(k));
+  } catch (e) {}
+  return true;
+}
 function nav(items, withTabs = false) {
   $("#topnav").innerHTML = items.map(([h, t, on]) => `<a class="tablink${on ? " on" : ""}" href="${h}">${t}</a>`).join("") + `<button id="signout">Sign out</button>`;
-  $("#signout").onclick = async () => { if (guard && guard() && !confirm(guard())) return; guard = null; location.hash = ""; await store.signOut(); };
+  $("#signout").onclick = async () => { if (guard && guard() && !confirm(guard())) return; if (!leaveNoTrace()) return; guard = null; location.hash = ""; await store.signOut(); };
   const tb = $("#tabbar");
   tb.hidden = !withTabs;
   tb.innerHTML = withTabs ? items.map(([h, t, on]) => `<a class="${on ? "on" : ""}" href="${h}">${ICONS[t] || ""}${t}</a>`).join("") : "";
@@ -285,7 +299,7 @@ function installCard() {
 }
 
 function showVerify() {
-  $("#topnav").innerHTML = `<button id="signout">Sign out</button>`; $("#signout").onclick = () => store.signOut();
+  $("#topnav").innerHTML = `<button id="signout">Sign out</button>`; $("#signout").onclick = () => { if (leaveNoTrace()) store.signOut(); };
   app.innerHTML = `
   <div class="auth">
     <div class="eyebrow">One more step</div>
@@ -439,7 +453,10 @@ function logger({ client, day, logs, existing, logId, key, meta, eyebrow, back }
         <label class="f"><span>Date</span><input class="in" type="date" name="date" value="${esc(src?.date || today())}" max="${today()}"></label>
         <label class="f"><span>How did it feel overall? (1 easy, 10 max)</span><input class="in" type="number" name="feel" min="1" max="10" inputmode="numeric" value="${esc(src?.feel || "")}"></label>
       </div>
-      <label class="f" style="margin:0"><span>Notes for Cayd</span><textarea class="in" name="notes" placeholder="Anything hurt, felt great, or got skipped?">${esc(src?.notes || "")}</textarea></label>
+      <label class="f" style="margin:0"><span>Notes for Cayd</span><textarea class="in" name="notes" maxlength="4000" placeholder="Anything hurt, felt great, or got skipped?">${esc(src?.notes || "")}</textarea></label>
+      <div class="photos" id="pics"></div>
+      <label class="btn btn-quiet btn-sm addpic" id="addpic"><span>+ Add a photo</span><input type="file" accept="image/*" multiple></label>
+      <p class="small muted" style="margin-top:6px">Up to ${MAX_PICS}. Only you and Cayd can see them.</p>
     </div>
     <p class="small muted" style="margin-top:12px"><b>Cool-down:</b> ${esc(COOLDOWN)}</p>
     <div class="savebar">
@@ -448,8 +465,26 @@ function logger({ client, day, logs, existing, logId, key, meta, eyebrow, back }
     </div>
   </form>`;
 
-  let dirty = false;
+  let dirty = false, pics = [], picsNew = false;
   const form = $("#sf");
+  const drawPics = () => {
+    $("#pics").innerHTML = pics.map((p, k) => `<div class="pic"><img alt="Lift photo ${k + 1}" src="${safeImg(p)}"><button type="button" data-k="${k}" aria-label="Remove photo ${k + 1}">×</button></div>`).join("");
+    $("#addpic").hidden = pics.length >= MAX_PICS; bindLightbox();
+    $$("#pics button").forEach((b) => (b.onclick = () => { pics.splice(+b.dataset.k, 1); picsNew = true; drawPics(); }));
+  };
+  if (existing?.photos) {
+    $("#addpic").hidden = true;
+    store.getPhotos(email, existing.id).then((p) => { if (form.isConnected) { pics = p.filter(safeImg); drawPics(); } }).catch(() => toast("Couldn't load your photos."));
+  }
+  $("#addpic input").onchange = async (e) => {
+    const files = [...e.target.files]; e.target.value = "";
+    if (files.length > MAX_PICS - pics.length) toast(`You can add up to ${MAX_PICS} photos.`);
+    for (const f of files) {
+      if (pics.length >= MAX_PICS) break;
+      try { const p = safeImg(await shrink(f)); if (!p) throw 0; if (pics.length < MAX_PICS) { pics.push(p); picsNew = true; } } catch (x) { toast("Couldn't read that photo. Try another one."); }
+    }
+    if (form.isConnected) drawPics();
+  };
   const collect = () => $$(".ex", form).map((el) => {
     const ex = day.exercises[+el.dataset.i];
     const sets = $$("tbody tr", el).map((tr) => ({ load: tr.querySelector("[name=load]").value.trim(), reps: tr.querySelector("[name=reps]").value.trim() || (tr.querySelector("[name=load]").value.trim() ? tr.querySelector("[name=reps]").placeholder.replace("–", "") : ""), rpe: tr.querySelector("[name=rpe]").value.trim() })).filter((s) => s.load || s.reps || s.rpe);
@@ -458,7 +493,7 @@ function logger({ client, day, logs, existing, logId, key, meta, eyebrow, back }
   // Every keystroke is kept on this device, so a locked phone or closed tab never loses a session.
   const stash = () => { try { localStorage.setItem(draftKey, JSON.stringify({ date: form.date.value, feel: form.feel.value, notes: form.notes.value, entries: collect() })); dirty = false; } catch (e) { dirty = true; } }; // the draft survives leaving, so only warn if it could not be stored
   form.addEventListener("input", stash);
-  guard = () => (dirty ? "You have unsaved sets. Leave without saving?" : "");
+  guard = () => (dirty || picsNew ? "You have unsaved sets or photos. Leave without saving?" : "");
   guard.hash = location.hash;
   form.addEventListener("click", (e) => {
     if (e.target.closest(".add-set")) {
@@ -476,7 +511,7 @@ function logger({ client, day, logs, existing, logId, key, meta, eyebrow, back }
   });
   if (existing) $("#dellog").onclick = async () => {
     if (!confirm("Delete this logged session?")) return;
-    await store.deleteLog(email, existing.id); dirty = false; localStorage.removeItem(draftKey); toast("Session deleted"); location.hash = back[0];
+    await store.deleteLog(email, existing.id); dirty = picsNew = false; localStorage.removeItem(draftKey); toast("Session deleted"); location.hash = back[0];
   };
   form.onsubmit = async (e) => {
     e.preventDefault();
@@ -484,15 +519,20 @@ function logger({ client, day, logs, existing, logId, key, meta, eyebrow, back }
     const data = { ...meta, dayName: day.name, date: form.date.value || today(), feel: form.feel.value, notes: form.notes.value.trim(), entries, done: true };
     const btn = form.querySelector("[type=submit]"); btn.disabled = true;
     try {
-      if (existing) await store.updateLog(email, existing.id, data); else if (logId) await store.updateLog(email, logId, { ...data, created: Date.now() }); else await store.addLog(email, data);
-      dirty = false; localStorage.removeItem(draftKey); stopRest();
-      if (existing) { toast("Session updated"); location.hash = "#/"; return; }
+      let key = existing?.id || logId;
+      if (existing) await store.updateLog(email, key, data); else if (logId) await store.updateLog(email, key, { ...data, created: Date.now() }); else key = (await store.addLog(email, data)).id;
+      let picFail = false;
+      if (picsNew) try { await store.savePhotos(email, key, pics); await store.updateLog(email, key, { photos: pics.length }); } catch (x) { picFail = true; }
+      dirty = picsNew = false; localStorage.removeItem(draftKey); stopRest();
+      const sorry = "Workout saved, but the photos didn't go through. Open it again to retry.";
+      if (existing) { toast(picFail ? sorry : "Session updated"); location.hash = "#/"; return; }
       const prs = entries.filter((x) => { const b = bestLoad(x.sets), old = Math.max(0, ...logs.flatMap((l) => (l.entries || []).filter((q) => q.name === x.name).map((q) => bestLoad(q.sets)))); return old > 0 && b > old; }).map((x) => `${x.name}: ${bestLoad(x.sets)} lb`);
-      store.notify(`${me?.name || email} finished ${day.name}`, [`${me?.name || email} logged ${day.name} (${data.date}).`, data.feel ? `Felt ${data.feel}/10` : "", ...entries.map((x) => `${x.name}: ${x.sets.length ? x.sets.map((s) => `${s.load || "-"}x${s.reps || "-"}`).join(", ") : "skipped"}`), prs.length ? `NEW BEST: ${prs.join("; ")}` : "", data.notes ? `Note: ${data.notes}` : "", "", `Reply: ${SITE_URL}#/c/${encodeURIComponent(email)}/sessions`].filter((x, k) => x || k > 2));
-      guard = null; victory(day, entries, prs, [...logs, data]);
+      ping(`finished ${day.name}`);
+      guard = null; victory(day, entries, prs, [...logs, data]); if (picFail) toast(sorry);
     } catch (ex) { toast(authError(ex)); btn.disabled = false; }
   };
 }
+const MAX_PICS = 3;
 function setRow(k, s, repsHint) {
   return `<tr><td>${k + 1}</td><td><input name="load" inputmode="decimal" value="${esc(s.load || "")}" placeholder="–"></td><td><input name="reps" value="${esc(s.reps || "")}" placeholder="${esc(repsHint || "–")}"></td><td><input name="rpe" inputmode="decimal" value="${esc(s.rpe || "")}" placeholder="–"></td><td><button type="button" class="x" aria-label="Remove set">×</button></td></tr>`;
 }
@@ -615,7 +655,7 @@ async function chatPage(email, root, side, name, id) {
   f.onsubmit = async (e) => {
     e.preventDefault(); const text = f.t.value.trim(); if (!text) return;
     const b = $("button", f); b.disabled = true;
-    try { await store.addMessage(email, side, text); f.t.value = ""; if (side === "client") store.notify(`Message from ${name || email}`, [text, "", `Reply: ${SITE_URL}#/c/${encodeURIComponent(email)}/messages`]); }
+    try { await store.addMessage(email, side, text); f.t.value = ""; if (side === "client") ping("sent you a message"); }
     catch (ex) { toast(authError(ex)); }
     b.disabled = false; f.t.focus();
   };
@@ -812,44 +852,24 @@ async function checkinPage(id) {
       <label class="f"><span>What was hard?</span><textarea class="in" name="struggles" placeholder="Schedule, pain, motivation, equipment"></textarea></label>
       <label class="f" style="margin:0"><span>Questions for Cayd</span><textarea class="in" name="questions"></textarea></label>
     </div>
-    <div class="card">
-      <h2>Progress photos <span class="muted small">(optional, only you and Cayd can see them)</span></h2>
-      <div class="photo-pick">${["Front", "Side", "Back"].map((p) => `<label>${p}<input type="file" accept="image/*" data-p="${p}"></label>`).join("")}</div>
-    </div>
     <div class="err" id="cerr"></div>
     <button class="btn btn-primary btn-block" type="submit">Send check-in</button>
   </form>
   <h2 class="display" style="font-size:1.6rem;margin:34px 0 12px">Past check-ins</h2>
   ${list.length ? list.map((c) => checkinCard(c)).join("") : `<div class="empty">Your check-ins will show up here.</div>`}`;
-  bindLightbox();
 
-  const photos = {};
-  $$(".photo-pick input").forEach((inp) => (inp.onchange = async () => {
-    const f = inp.files[0]; if (!f) return;
-    try {
-      photos[inp.dataset.p] = await shrink(f);
-      const lab = inp.parentElement; lab.querySelector("img")?.remove();
-      lab.insertAdjacentHTML("beforeend", `<img alt="" src="${photos[inp.dataset.p]}">`);
-    } catch (e) { toast("Couldn't read that photo. Try a JPG or PNG."); }
-  }));
   let dirty = false;
   $("#cf").addEventListener("input", () => (dirty = true));
   guard = () => (dirty ? "Your check-in isn't sent yet. Leave anyway?" : ""); guard.hash = location.hash;
   $("#cf").onsubmit = async (e) => {
     e.preventDefault();
     const f = e.target, v = (n) => (f[n]?.value ?? "").trim();
-    const data = { date: v("date") || today(), weight: v("weight"), sleep: v("sleep"), energy: v("energy"), stress: v("stress"), adherence: v("adherence"), wins: v("wins"), struggles: v("struggles"), questions: v("questions"), photos: ["Front", "Side", "Back"].map((p) => photos[p]).filter(Boolean) };
+    const data = { date: v("date") || today(), weight: v("weight"), sleep: v("sleep"), energy: v("energy"), stress: v("stress"), adherence: v("adherence"), wins: v("wins"), struggles: v("struggles"), questions: v("questions") };
     if (!data.energy || !data.stress || !data.adherence) return ($("#cerr").textContent = "Pick a number for energy, stress and how well you followed the plan.");
     const btn = f.querySelector("[type=submit]"); btn.disabled = true;
     try {
       await store.addCheckin(user.email, data);
-      store.notify(`Xitzone check-in: ${me.name || user.email}`, [
-        `${me.name || ""} <${user.email}> sent a check-in (${data.date}).`, "",
-        `Bodyweight: ${data.weight || "-"}   Sleep: ${data.sleep || "-"} h`,
-        `Energy ${data.energy}/10 · Stress ${data.stress}/10 · Followed plan ${data.adherence}/10`, "",
-        `Wins: ${data.wins || "-"}`, `Hard: ${data.struggles || "-"}`, `Questions: ${data.questions || "-"}`,
-        `Photos: ${data.photos.length}`, "", `Review it: ${SITE_URL}#/c/${encodeURIComponent(user.email)}/checkins`,
-      ]);
+      ping("sent a check-in");
       dirty = false; toast("Check-in sent to Cayd"); render();
     } catch (ex) { $("#cerr").textContent = authError(ex); btn.disabled = false; }
   };
@@ -862,7 +882,6 @@ function checkinCard(c, coach = false) {
     ${c.wins ? `<p class="small" style="margin-top:10px"><b>Wins:</b> ${esc(c.wins)}</p>` : ""}
     ${c.struggles ? `<p class="small" style="margin-top:6px"><b>Hard:</b> ${esc(c.struggles)}</p>` : ""}
     ${c.questions ? `<p class="small" style="margin-top:6px"><b>Questions:</b> ${esc(c.questions)}</p>` : ""}
-    ${c.photos?.length ? `<div class="photos">${c.photos.map(safeImg).filter(Boolean).map((s) => `<img alt="Progress photo" src="${s}">`).join("")}</div>` : ""}
     ${coach
       ? `<label class="f" style="margin:14px 0 8px"><span>Your reply (the client sees this)</span><textarea class="in" name="reply">${esc(c.coachReply || "")}</textarea></label><button class="btn btn-dark btn-sm save-reply" type="button">${c.coachReply ? "Update reply" : "Send reply"}</button>`
       : c.coachReply ? `<div class="reply"><b>Cayd:</b> <span style="white-space:pre-wrap">${esc(c.coachReply)}</span></div>` : `<p class="small muted" style="margin-top:10px">Cayd will reply here.</p>`}
@@ -874,7 +893,7 @@ function bindLightbox() {
     lb.innerHTML = `<img alt="" src="${img.src}">`; lb.onclick = () => lb.remove(); document.body.appendChild(lb);
   }));
 }
-// Resize a photo in the browser so it fits in the database (no paid file storage needed).
+// Shrink a photo on the phone so it fits in the database. Redrawing it also strips hidden data like GPS location.
 function shrink(file) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), img = new Image();
@@ -1159,8 +1178,14 @@ async function coachSessions(c, pane, id) {
       <div class="spread"><div><b>${esc(l.dayName || `Day ${l.day + 1}`)}</b> ${l.week ? `<span class="muted small">· week ${esc(l.week)}</span>` : ""}</div><div class="row" style="gap:6px">${l.feel ? `<span class="chip">Felt ${esc(l.feel)}/10</span>` : ""}<span class="chip dark">${esc(fmtLong(l.date))}</span></div></div>
       <table class="tbl" style="margin-top:8px"><tbody>${(l.entries || []).map((e) => `<tr><td style="width:45%"><b>${esc(e.name)}</b><div class="small muted">${esc(e.rx)}</div></td><td class="small">${e.sets?.length ? e.sets.map((s) => `${esc(s.load || "–")} × ${esc(s.reps || "–")}${s.rpe ? ` <span class="muted">@${esc(s.rpe)}</span>` : ""}`).join("<br>") : '<span class="muted">Skipped</span>'}</td></tr>`).join("")}</tbody></table>
       ${l.notes ? `<div class="reply"><b>Note:</b> ${esc(l.notes)}</div>` : ""}
+      ${num(l.photos) > 0 ? `<div class="photos"><button class="btn btn-quiet btn-sm" type="button" data-pics="${esc(l.id)}">See ${num(l.photos) === 1 ? "photo" : `${num(l.photos)} photos`}</button></div>` : ""}
       <label class="f" style="margin:12px 0 8px"><span>Your reply</span><textarea class="in" data-lr="${esc(l.id)}" style="min-height:52px" placeholder="Bar speed looked great. Add 5 lb next week.">${esc(l.coachReply || "")}</textarea></label><button class="btn btn-dark btn-sm" type="button" data-ls="${esc(l.id)}">${l.coachReply ? "Update reply" : "Send reply"}</button>
     </div>`).join("") : `<div class="card empty">No sessions logged yet.</div>`;
+  $$("[data-pics]", pane).forEach((b) => (b.onclick = async () => {
+    b.disabled = true;
+    try { const p = (await store.getPhotos(c.id, b.dataset.pics)).map(safeImg).filter(Boolean); b.parentElement.innerHTML = p.map((s, k) => `<img alt="Lift photo ${k + 1}" src="${s}">`).join("") || `<span class="small muted">No photos here anymore.</span>`; bindLightbox(); }
+    catch (e) { toast(authError(e)); b.disabled = false; }
+  }));
   $$("[data-ls]", pane).forEach((b) => (b.onclick = async () => { b.disabled = true; try { await store.updateLog(c.id, b.dataset.ls, { coachReply: $(`[data-lr="${b.dataset.ls}"]`, pane).value.trim() }); toast("Reply saved"); b.textContent = "Update reply"; } catch (e) { toast(authError(e)); } b.disabled = false; }));
   logs.filter((l) => !l.seen).slice(0, 20).forEach((l) => store.updateLog(c.id, l.id, { seen: true }).catch(() => {}));
 }
@@ -1169,7 +1194,6 @@ async function coachCheckins(c, pane, id) {
   const list = await store.listCheckins(c.id);
   if (id !== renderId) return;
   pane.innerHTML = list.length ? list.map((x) => checkinCard(x, true)).join("") : `<div class="card empty">No check-ins yet. Clients are asked once a month.</div>`;
-  bindLightbox();
   $$(".save-reply", pane).forEach((b) => (b.onclick = async () => {
     const card = b.closest("[data-ci]"), reply = card.querySelector("[name=reply]").value.trim();
     b.disabled = true;
@@ -1224,10 +1248,15 @@ async function coachProfile(c, pane) {
   };
 }
 
+// The browser refuses this file if a single byte differs from the version checked here.
+const loadQr = () => window.qrcode ? Promise.resolve() : new Promise((ok, no) => {
+  const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"; s.crossOrigin = "anonymous";
+  s.integrity = "sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k"; s.onload = ok; s.onerror = no; document.head.append(s);
+});
 // In person: the client points their camera at Cayd's screen and lands on their own sign-in page.
 async function showQr(link, name) {
   let svg = "";
-  try { const { default: qrcode } = await import("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/+esm"); const q = qrcode(0, "M"); q.addData(link); q.make(); svg = q.createSvgTag({ cellSize: 8, margin: 16, scalable: true }); }
+  try { await loadQr(); const q = window.qrcode(0, "M"); q.addData(link); q.make(); svg = q.createSvgTag({ cellSize: 8, margin: 16, scalable: true }); }
   catch (e) { return toast("Couldn't make the code. Text the link instead."); }
   const el = document.createElement("div"); el.className = "lightbox"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Sign-up code");
   el.innerHTML = `<div class="qr"><div class="display">${esc(name)}, scan to join</div>${svg}<button class="btn btn-dark btn-block" type="button">Done</button></div>`;
@@ -1309,7 +1338,7 @@ async function bookPage(id) {
       const taken = (await store.listBusy(Date.now() - 24 * HOUR).catch(() => [])).some((x) => x.id === p.slot);
       if (id === renderId) { await render(); toast(taken ? "Someone just took that time. Pick another." : "That time can't be booked. Pick another or message Cayd."); } return;
     }
-    store.notify(`New booking: ${me.name}`, [`${me.name} booked ${atDay(p.at, bk.tz)} at ${atTime(p.at, bk.tz)}.`, `Schedule: ${SITE_URL}#/schedule`]);
+    ping("booked a session");
     if (id !== renderId) return;
     app.innerHTML = `<div class="victory"><div class="eyebrow">You're booked</div><h1 class="display">${esc(atDay(p.at))}<br>${esc(atTime(p.at))}</h1><p class="muted">${sessLine(bk)}${tzNote(p.at)}</p><div class="stack" style="margin-top:22px"><button class="btn btn-primary btn-block" id="ics" type="button">Add to calendar</button><button class="btn btn-ghost btn-block" id="more" type="button">Done</button></div></div>`;
     window.scrollTo(0, 0); $("#ics").onclick = () => addToCalendar({ id: key, ...data }); $("#more").onclick = () => render();
@@ -1323,7 +1352,7 @@ async function bookPage(id) {
     else if (d.cancel) {
       const s = up.find((x) => x.id === d.cancel); if (!confirm(`Cancel ${atDay(s.at)} at ${atTime(s.at)}? The time opens up for someone else.`)) return;
       b.disabled = true;
-      try { await store.cancelSession(user.email, s); store.notify(`Cancelled: ${me.name}`, [`${me.name} cancelled ${atDay(s.at, bk.tz)} at ${atTime(s.at, bk.tz)}.`]); await render(); toast("Session cancelled"); }
+      try { await store.cancelSession(user.email, s); ping("cancelled a session"); await render(); toast("Session cancelled"); }
       catch (ex) { b.disabled = false; toast(String(ex?.code).includes("permission-denied") ? "It's too late to cancel here. Message Cayd." : authError(ex)); }
     }
   };
@@ -1475,8 +1504,8 @@ async function seedDemo() {
       await store.addLog("jordan@example.com", { week: w, day: d, dayName: days[d].name, date, feel: String(6 + (w % 3)), notes: w === 2 && d === 0 ? "Left knee a little cranky on the lunges. Fine after warm-up." : "", entries, done: true });
     }
   }
-  await store.addCheckin("jordan@example.com", { date: addDays(jStart, 13), weight: "188", sleep: "6.5", energy: "6", stress: "7", adherence: "9", wins: "Hit every session. Leg press up 15 lb.", struggles: "Sleep during a big work deadline.", questions: "Should I do cardio on rest days?", photos: [], coachReply: "Great first two weeks. Yes: 20-30 min easy walk or bike on rest days. Keep it conversational. Protect sleep this month: lights out by 10:30 on training nights." });
-  await store.addCheckin("jordan@example.com", { date: addDays(today(), -2), weight: "186", sleep: "7.2", energy: "8", stress: "5", adherence: "8", wins: "Bench felt fast this week.", struggles: "", questions: "", photos: [] });
+  await store.addCheckin("jordan@example.com", { date: addDays(jStart, 13), weight: "188", sleep: "6.5", energy: "6", stress: "7", adherence: "9", wins: "Hit every session. Leg press up 15 lb.", struggles: "Sleep during a big work deadline.", questions: "Should I do cardio on rest days?", coachReply: "Great first two weeks. Yes: 20-30 min easy walk or bike on rest days. Keep it conversational. Protect sleep this month: lights out by 10:30 on training nights." });
+  await store.addCheckin("jordan@example.com", { date: addDays(today(), -2), weight: "186", sleep: "7.2", energy: "8", stress: "5", adherence: "8", wins: "Bench felt fast this week.", struggles: "", questions: "" });
   const sd = hybrid.weeks[0].days;
   await store.addLog("sam@example.com", { week: 1, day: 0, dayName: sd[0].name, date: sStart, feel: "7", notes: "", entries: sd[0].exercises.map((e) => ({ name: e.name, rx: e.rx, sets: [{ load: "95", reps: "6", rpe: "7" }] })), done: true });
   const mk = (d, title, note, sent, exercises) => store.saveWorkout("jordan@example.com", null, { date: d, title, note, sent, exercises });
