@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Xitzone website — V.19 "XZ/OS" + online kart, live wallpaper, themes -->
+<!-- Xitzone website — V.20 "XZ/OS" + online kart that connects on any network -->
 <title>Xitzone | Caydrick Bloomquist, Performance Coach</title>
 <meta name="description" content="Performance coach Caydrick Bloomquist. Free 8-week training programs matched to the gym you train in: hybrid, strength, EMOM and Tabata, threshold running, triphasic and tactical. Plus WARP neuro performance coaching and a gym design journal.">
 <meta property="og:title" content="Xitzone | Caydrick Bloomquist, Performance Coach">
@@ -561,7 +561,7 @@ details.warm li{margin:3px 0 3px 18px}
             <div class="ring">&#9668; <button data-ring="-1">prev</button> | Performance Webring | <button data-ring="1">next</button> &#9658;</div>
             <span class="badge88"><b>8</b>WEEKS<br>FREE</span>
           </div>
-          <p>Xitzone LLC provides general fitness education and coaching, not medical advice. Free programs are for healthy adults of all fitness levels; check with a healthcare provider before starting a new program. Individual results vary. Opinions are my own and do not represent Johnson Commercial Fitness, lululemon or any other brand. &copy; 2026 Xitzone LLC &middot; V.19</p>
+          <p>Xitzone LLC provides general fitness education and coaching, not medical advice. Free programs are for healthy adults of all fitness levels; check with a healthcare provider before starting a new program. Individual results vary. Opinions are my own and do not represent Johnson Commercial Fitness, lululemon or any other brand. &copy; 2026 Xitzone LLC &middot; V.20</p>
         </div>
       </div>
     </div>
@@ -2471,9 +2471,11 @@ document.addEventListener("click", (e) => { if (e.target.closest("[data-race]"))
 /* ============================================================ XZ Kart menu + online play
    Friends connect browser to browser (WebRTC). Firestore only carries the connection handshake
    for a room code (collection "kartrooms"), and the host deletes it as people connect.
+   When a network blocks direct connections, that player goes through the Realtime Database instead
+   ("kart/{code}/{player}", see tools/database.rules.json). ?kartblock turns direct connections off for testing.
    The host runs the bots; every browser runs its own kart. ?kartlocal does the handshake between
    two tabs of the same browser, for testing. */
-const NET = { on: false, host: false, me: "", code: "", peers: {}, players: [], acc: 0, sig: null };
+const NET = { on: false, host: false, me: "", code: "", peers: {}, players: [], acc: 0, sig: null, relay: null, waits: [] };
 const KBIO = { Cayd: "Balanced. Headband included.", "Master Kettle": "Heavy. Strong finish.", "XZ-1": "Precise. Beeps politely.", Rob: "Steady soldier. Hooah.", Cale: "Quick off the line.", Longhorndown: "Fastest. Corners like corn.", "Inner Critic": "Launches hard. Talks more." };
 const TAUNTS = ["Eat my chalk!", "Light weight, baby!", "On your left.", "Good reps, everyone."];
 const kLS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) { return ""; } };
@@ -2491,7 +2493,7 @@ function kCards(taken, on) {
   });
   return box;
 }
-function kMenu(screen, msg = "") {
+function kMenu(screen, msg = "", sub = "Hang tight. This takes a few seconds.") {
   const m = $("#kmenu"), top = m.scrollTop; m.hidden = false; m.textContent = "";
   if (screen === "pick") {
     m.append(el("h2", "", "Choose your racer"), kCards(new Set(), () => kMenu("pick")));
@@ -2505,7 +2507,7 @@ function kMenu(screen, msg = "") {
     const join = kbtn("Join room", go(() => netJoin(c.value.toUpperCase().trim())), !!KT.join), host = kbtn("Make a room", go(netHost), !KT.join); c.onkeydown = (e) => { if (e.key === "Enter") join.click(); };
     b.append(host, el("span", "", "or"), c, join); m.append(a, b, err, kbtn("Back", () => { KT.join = ""; kMenu("pick"); })); m.lastChild.style.alignSelf = "flex-start"; if (!phone()) n.focus();
   } else if (screen === "wait") {
-    m.append(el("h2", "", msg), el("p", "", "Hang tight. This takes a few seconds."), kbtn("Cancel", () => { netLeave(); kMenu("online"); })); m.lastChild.style.alignSelf = "flex-start";
+    m.append(el("h2", "", msg), el("p", "", sub), kbtn("Cancel", () => { netLeave(); kMenu("online"); })); m.lastChild.style.alignSelf = "flex-start";
   } else {
     const link = `${location.protocol === "https:" ? location.origin : "https://www.xitzone.com"}/#race-${NET.code}`;
     m.append(el("h2", "", "Lobby")); const r = el("div", "krow"); r.append(el("span", "kcode", NET.code), kbtn("Invite buddies", async () => { const text = `Race me on XZ Kart. Room ${NET.code}`; try { if (navigator.share && phone()) await navigator.share({ text, url: link }); else { await navigator.clipboard.writeText(`${text}: ${link}`); note.textContent = "Invite copied. Paste it in your group chat."; } } catch (e) { if (e.name !== "AbortError") note.textContent = link; } })); m.append(r);
@@ -2513,18 +2515,20 @@ function kMenu(screen, msg = "") {
     m.append(kCards(new Set(NET.players.filter((p) => p.id !== NET.me).map((p) => p.i)), (i) => { if (NET.host) netPick("host", i); else netSend({ t: "pick", i }); kMenu("lobby"); }));
     const b = el("div", "krow"), note = el("p", "kerr", msg);
     if (NET.host) b.append(kbtn("Start race", netGo, true), kbtn(`Track: ${KT.grid ? "Neon Grid" : "Sunset"}`, () => $("#ktrack").click())); else b.append(el("p", "", `Waiting for the host to start. Track: ${KT.grid ? "Neon Grid" : "Sunset"}.`));
-    b.append(kbtn("Leave", () => { netLeave(); kMenu("pick"); })); m.append(b, note, el("p", "", "In the race, press 1 to 4 to talk trash. Players connect directly to each other."));
+    b.append(kbtn("Leave", () => { netLeave(); kMenu("pick"); })); m.append(b, note, el("p", "", "In the race, press 1 to 4 to talk trash." + (NET.host ? " Keep this screen open while buddies join. If you leave to text the code, come right back." : "") + ""));
   }
   m.scrollTop = top;
 }
 /* ---- handshake ---- */
 const ROOM_ABC = "ACDEFHJKLMNPQRTUVWXY3479" /* no lookalikes */, RTC = { iceServers: [{ urls: ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"] }] };
+if (location.search.includes("kartblock")) RTC.iceTransportPolicy = "relay"; // no relay server is listed, so this never connects directly
 const rid = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => ROOM_ABC[b % ROOM_ABC.length]).join("");
 async function netSignal() {
   if (location.search.includes("kartlocal")) {
     const bc = new BroadcastChannel("xzkart");
     return {
       async host(code, onOffer) { bc.onmessage = ({ data: d }) => { if (d.code === code && d.offer) onOffer(d.id, d.offer, (answer) => bc.postMessage({ code, id: d.id, answer })); }; },
+      async check() {},
       async join(code, id, offer, onAnswer) { bc.onmessage = ({ data: d }) => { if (d.code === code && d.id === id && d.answer) onAnswer(d.answer); }; bc.postMessage({ code, id, offer }); },
       async open() {}, async drop() {}, async close() { bc.close(); },
     };
@@ -2538,8 +2542,10 @@ async function netSignal() {
       await F.setDoc(room(code), { created: F.serverTimestamp(), open: true }); mine = room(code);
       stop = F.onSnapshot(F.collection(db, "kartrooms", code, "peers"), (s) => s.docChanges().forEach((ch) => { if (ch.type === "added" && ch.doc.data().offer && !ch.doc.data().answer) onOffer(ch.doc.id, ch.doc.data().offer, (answer) => F.updateDoc(peer(code, ch.doc.id), { answer })); }));
     },
-    async join(code, id, offer, onAnswer) {
+    async check(code) {
       const r = await F.getDoc(room(code)); if (!r.exists()) throw new Error("No room with that code. Check it with the host."); if (!r.data().open) throw new Error("That race already started. Ask the host to go back to the lobby.");
+    },
+    async join(code, id, offer, onAnswer) {
       await F.setDoc(peer(code, id), { offer }); stop = F.onSnapshot(peer(code, id), (s) => { if (s.data()?.answer) onAnswer(s.data().answer); });
     },
     async open(v) { if (mine) await F.updateDoc(mine, { open: v }); },
@@ -2549,42 +2555,114 @@ async function netSignal() {
 }
 const iceDone = (pc) => new Promise((res) => { if (pc.iceGatheringState === "complete") return res(); const t = setTimeout(res, 3000); pc.addEventListener("icegatheringstatechange", () => { if (pc.iceGatheringState === "complete") { clearTimeout(t); res(); } }); });
 const netErr = (e) => (/permission/i.test(e?.code + e?.message) ? "Online play isn't switched on yet. Try again later." : e?.message?.length < 90 ? e.message : "Couldn't connect. Try again.");
+/* ---- backup route. Looks like a data channel to the rest of the game. ---- */
+const RTDB_URL = "https://xitzone-portal-default-rtdb.firebaseio.com";
+function relayCh(send, shut) {
+  const c = { readyState: "connecting", bufferedAmount: 0, relay: true, last: 0, onopen: null, onmessage: null, onclose: null,
+    send(s) { if (c.readyState !== "open") return; const pos = s.startsWith('{"t":"S"'); if (pos) { const n = performance.now(); if (n - c.last < 90) return; c.last = n; } send(s, pos); },
+    close() { if (c.readyState === "closed") return; c.readyState = "closed"; shut(); },
+    opened() { if (c.readyState === "connecting") { c.readyState = "open"; c.onopen?.(); } },
+    lost() { if (c.readyState === "closed") return; c.close(); c.onclose?.(); },
+    got(s) { if (typeof s === "string" && c.readyState !== "closed") c.onmessage?.({ data: s }); } };
+  return c;
+}
+async function netRelay() {
+  if (location.search.includes("kartlocal")) {
+    const bc = new BroadcastChannel("xzkart-relay"), chs = {}; let code = "", onGuest = null, hosting = false;
+    const mk = (id) => (chs[id] = relayCh((s) => bc.postMessage({ code, id, up: !hosting, s }), () => { bc.postMessage({ code, id, up: !hosting, bye: 1 }); delete chs[id]; }));
+    bc.onmessage = ({ data: d }) => {
+      if (d.code !== code || d.up !== hosting) return; let c = chs[d.id];
+      if (d.ask) { if (!c) { c = mk(d.id); onGuest(d.id, c); bc.postMessage({ code, id: d.id, up: false, ack: 1 }); c.opened(); } return; }
+      if (!c) return; if (d.ack) c.opened(); else if (d.bye) c.lost(); else c.got(d.s);
+    };
+    return { host(k, fn) { code = k; hosting = true; onGuest = fn; }, join(k, id) { code = k; const c = mk(id), ask = () => { if (c.readyState !== "connecting") return; bc.postMessage({ code, id, up: true, ask: 1 }); setTimeout(ask, 1000); }; ask(); return c; }, close() { Object.values(chs).forEach((c) => c.close()); setTimeout(() => bc.close(), 100); } };
+  }
+  const { FIREBASE } = await import("./portal/config.js"), V = "10.12.2";
+  const [{ initializeApp, getApps }, D] = await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`), import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`)]);
+  const db = D.getDatabase(getApps()[0] || initializeApp(FIREBASE), RTDB_URL), oops = (e) => console.warn("kart relay", e?.code || e), chs = new Set(), subs = [];
+  // node: g = guest is here, h = host is here, us/ds = latest positions up/down, um/dm = everything else, in order
+  const mk = (code, id, hosting) => {
+    const at = (k) => D.ref(db, `kart/${code}/${id}${k ? "/" + k : ""}`), out = hosting ? "d" : "u", inn = hosting ? "u" : "d", off = [];
+    const c = relayCh((s, pos) => (pos ? D.set(at(out + "s"), s) : D.push(at(out + "m"), s)).catch(oops), () => { off.forEach((f) => f()); chs.delete(c); D.remove(at()).catch(oops); });
+    chs.add(c); D.onDisconnect(at()).remove().catch(oops);
+    D.set(at(hosting ? "h" : "g"), true).catch((e) => { oops(e); c.lost(); });
+    off.push(D.onValue(at(hosting ? "g" : "h"), (s) => { if (s.val()) c.opened(); else if (c.readyState === "open") c.lost(); }, oops));
+    off.push(D.onValue(at(inn + "s"), (s) => c.got(s.val()), oops));
+    off.push(D.onChildAdded(at(inn + "m"), (s) => { c.got(s.val()); D.remove(s.ref).catch(oops); }, oops));
+    return c;
+  };
+  return {
+    host(code, fn) { subs.push(D.onChildAdded(D.ref(db, `kart/${code}`), (s) => { if (s.child("g").exists()) { const c = mk(code, s.key, true); fn(s.key, c); } }, oops)); },
+    join: (code, id) => mk(code, id, false),
+    close() { subs.forEach((f) => f()); [...chs].forEach((c) => c.close()); },
+  };
+}
+// phones: don't let the screen lock while waiting in a room or racing
+async function netAwake() { try { if (NET.on && !document.hidden && (!NET.lock || NET.lock.released)) NET.lock = await navigator.wakeLock?.request("screen"); } catch (e) {} }
+document.addEventListener("visibilitychange", netAwake);
 async function netHost() {
   netLeave(); const run = (NET.run = {}); kMenu("wait", "Making your room");
   try {
     const sig = await netSignal(); if (NET.run !== run) return; NET.sig = sig;
-    const code = rid(5);
+    const code = rid(5), full = () => Object.keys(NET.peers).length >= RACERS.length - 1;
+    // A guest may reach us directly and through the backup. Whichever one says "hi" is the one we use.
+    const wire = (id, P, ch) => {
+      ch.onmessage = (m) => { if (NET.run !== run || NET.peers[id] !== P) return; if (P.ch !== ch) { if (P.ch || netParse(m.data)?.t !== "hi") return; P.ch = ch; clearTimeout(P.kill); sig.drop(code, id).catch(() => {}); } netFromGuest(id, m.data); };
+      ch.onclose = () => { if (NET.peers[id] === P && P.ch === ch) netGone(id); };
+    };
     await sig.host(code, async (id, offer, answer) => {
-      if (NET.run !== run || NET.peers[id] || Object.keys(NET.peers).length >= RACERS.length - 1) return;
-      const pc = new RTCPeerConnection(RTC), P = (NET.peers[id] = { pc, ch: null });
-      const kill = setTimeout(() => { if (P.ch?.readyState !== "open") netGone(id); }, 25000);
-      pc.ondatachannel = (e) => { P.ch = e.channel; P.ch.onopen = () => { clearTimeout(kill); sig.drop(code, id).catch(() => {}); }; P.ch.onmessage = (m) => netFromGuest(id, m.data); P.ch.onclose = () => netGone(id); };
-      pc.onconnectionstatechange = () => { if (pc.connectionState === "failed") netGone(id); };
-      try { await pc.setRemoteDescription(JSON.parse(offer)); await pc.setLocalDescription(await pc.createAnswer()); await iceDone(pc); await answer(JSON.stringify(pc.localDescription)); } catch (e) { netGone(id); }
+      if (NET.run !== run || NET.peers[id] || full()) return;
+      let P;
+      try {
+        const pc = new RTCPeerConnection(RTC); P = NET.peers[id] = { pc, ch: null };
+        P.kill = setTimeout(() => { if (!P.ch) netGone(id); }, 30000);
+        pc.ondatachannel = (e) => wire(id, P, e.channel);
+        pc.onconnectionstatechange = () => { if (pc.connectionState === "failed" && NET.peers[id] === P && (!P.ch || !P.ch.relay)) netGone(id); };
+        await pc.setRemoteDescription(JSON.parse(offer)); await pc.setLocalDescription(await pc.createAnswer()); await iceDone(pc); await answer(JSON.stringify(pc.localDescription));
+      } catch (e) { console.warn("kart answer", e); if (P && !P.ch && NET.peers[id] === P) netGone(id); }
     });
     if (NET.run !== run) { sig.close().catch(() => {}); return; }
-    Object.assign(NET, { on: true, host: true, me: "host", code, players: [{ id: "host", name: cleanName(kLS("xz_kart_name")), i: KT.pick }] }); kMenu("lobby");
+    Object.assign(NET, { on: true, host: true, me: "host", code, players: [{ id: "host", name: cleanName(kLS("xz_kart_name")), i: KT.pick }] }); kMenu("lobby"); netAwake();
+    netRelay().then((r) => { if (NET.run !== run) return r.close(); NET.relay = r; r.host(code, (id, ch) => { if (!NET.peers[id] && full()) return ch.close(); wire(id, (NET.peers[id] ||= { pc: null, ch: null }), ch); }); }).catch((e) => console.warn("kart relay", e));
   } catch (e) { console.warn("kart host", e); if (NET.run === run) { netLeave(); kMenu("online", netErr(e)); } }
 }
-async function netJoin(code) {
+async function netJoin(code, was = "") {
   if (!/^[A-HJ-NP-Z2-9]{5}$/.test(code)) return kMenu("online", "Room codes are 5 letters and numbers.");
-  netLeave(); KT.join = code; const run = (NET.run = {}), id = rid(12); kMenu("wait", `Joining ${code}`);
-  const fail = (m) => { if (NET.run === run) { netLeave(); kMenu("online", m); } };
+  netLeave(); KT.join = code; const run = (NET.run = {}), id = rid(12), live = () => NET.run === run; kMenu("wait", was ? "Reconnecting" : `Joining ${code}`);
+  const fail = (m) => { if (live()) { netLeave(); kMenu("online", m); } };
+  let won = null, relaying = false;
+  const wire = (ch) => {
+    ch.onopen = () => {
+      if (!live() || won) return ch.close(); won = ch; NET.waits.forEach(clearTimeout);
+      if (ch.relay) { try { NET.peers.host?.pc?.close(); } catch (e) {} } else { NET.relay?.close(); NET.relay = null; }
+      NET.peers.host = { pc: ch.relay ? null : NET.peers.host.pc, ch }; Object.assign(NET, { on: true, host: false, me: id, code }); netAwake();
+      ch.send(JSON.stringify({ t: "hi", name: cleanName(kLS("xz_kart_name")), i: KT.pick, was }));
+    };
+    ch.onmessage = (m) => live() && won === ch && netFromHost(m.data);
+    ch.onclose = () => {
+      if (!live() || won !== ch) return; const racing = KT.on && KT.state !== "finish"; netLeave();
+      if (racing) { KT.cars.forEach((c) => { if (c.remote) c.remote = false; if (!c.me) c.human = false; }); kSay("", "Lost the host. Bots took over."); return; }
+      // the host's phone may just be asleep: try to get back in
+      kStop(); const wait = (NET.run = {}); kMenu("wait", "Reconnecting", "Lost the host for a second."); setTimeout(() => { if (NET.run === wait) netJoin(code, id); }, 1500);
+    };
+  };
+  const relay = async () => { if (relaying || won || !live()) return; relaying = true; try { const r = await netRelay(); if (!live() || won) return r.close(); NET.relay = r; wire(r.join(code, id)); } catch (e) { console.warn("kart relay", e); relaying = false; } };
   try {
-    const sig = await netSignal(); if (NET.run !== run) return; NET.sig = sig;
-    const pc = new RTCPeerConnection(RTC), ch = pc.createDataChannel("kart", { ordered: true }); NET.peers.host = { pc, ch };
-    ch.onopen = () => { if (NET.run !== run) return; clearTimeout(NET.wait); Object.assign(NET, { on: true, host: false, me: id, code }); netSend({ t: "hi", name: cleanName(kLS("xz_kart_name")), i: KT.pick }); };
-    ch.onmessage = (m) => NET.run === run && netFromHost(m.data);
-    ch.onclose = () => { if (NET.run !== run) return; const racing = KT.on && KT.state === "race"; netLeave(); if (racing) { KT.cars.forEach((c) => { if (c.remote) c.remote = false; if (!c.me) c.human = false; }); kSay("", "The host left. Bots took over."); } else { kStop(); kMenu("pick", "The host closed the room."); } };
-    NET.wait = setTimeout(() => fail("Couldn't reach the host. Some work, school or cell networks block this. Try home Wi-Fi."), 25000);
-    await pc.setLocalDescription(await pc.createOffer()); await iceDone(pc); if (NET.run !== run) return;
-    let got = false; await sig.join(code, id, JSON.stringify(pc.localDescription), (a) => { if (!got && NET.run === run) { got = true; pc.setRemoteDescription(JSON.parse(a)).catch(() => fail("Couldn't connect. Try again.")); } });
-  } catch (e) { console.warn("kart join", e); fail(netErr(e)); }
+    const sig = await netSignal(); if (!live()) return; NET.sig = sig;
+    await sig.check(code); if (!live()) return;
+    NET.waits = [setTimeout(relay, 6000), setTimeout(() => live() && kMenu("wait", `Joining ${code}`, "Waiting for the host. If they switched apps to text you, ask them to open the game again."), 12000), setTimeout(() => fail("The host isn't answering. Ask them to keep the game open on their screen, then try again."), 120000)];
+    try {
+      const pc = new RTCPeerConnection(RTC), ch = pc.createDataChannel("kart", { ordered: true }); NET.peers.host = { pc, ch }; wire(ch);
+      pc.onconnectionstatechange = () => { if (pc.connectionState === "failed") relay(); };
+      await pc.setLocalDescription(await pc.createOffer()); await iceDone(pc); if (!live() || won) return;
+      let got = false; await sig.join(code, id, JSON.stringify(pc.localDescription), (a) => { if (!got && live() && !won) { got = true; pc.setRemoteDescription(JSON.parse(a)).catch(relay); } });
+    } catch (e) { console.warn("kart direct", e); relay(); }
+  } catch (e) { console.warn("kart join", e); fail(was && /^No room/.test(e?.message) ? "The host closed the room." : netErr(e)); }
 }
 function netLeave() {
-  NET.run = null; clearTimeout(NET.wait); const s = NET.sig, P = NET.peers;
-  Object.assign(NET, { on: false, host: false, peers: {}, players: [], sig: null, code: "" });
-  Object.values(P).forEach((p) => { try { p.ch?.close(); p.pc.close(); } catch (e) {} }); s?.close().catch(() => {});
+  NET.run = null; NET.waits.forEach(clearTimeout); const s = NET.sig, P = NET.peers, R = NET.relay;
+  Object.assign(NET, { on: false, host: false, peers: {}, players: [], sig: null, relay: null, waits: [], code: "" });
+  Object.values(P).forEach((p) => { clearTimeout(p.kill); try { p.ch?.close(); p.pc?.close(); } catch (e) {} }); R?.close(); NET.lock?.release?.().catch(() => {}); NET.lock = null; s?.close().catch(() => {});
 }
 addEventListener("pagehide", () => NET.on && netLeave());
 /* ---- messages. Everything from another browser is checked before it is used. ---- */
@@ -2596,7 +2674,7 @@ function netShare(msg) { if (!NET.host) return; NET.players.forEach((p) => p.id 
 function netPick(id, i) { const p = NET.players.find((q) => q.id === id); if (p && okI(i) && !NET.players.some((q) => q.id !== id && q.i === i)) p.i = i; netShare(); }
 function netLobby() { kStop(); NET.sig?.open(true).catch(() => {}); kMenu("lobby"); netShare(); }
 function netGone(id) {
-  const P = NET.peers[id]; if (!P) return; delete NET.peers[id]; try { P.pc.close(); } catch (e) {}
+  const P = NET.peers[id]; if (!P) return; delete NET.peers[id]; clearTimeout(P.kill); try { P.ch?.close(); P.pc?.close(); } catch (e) {}
   const p = NET.players.find((q) => q.id === id); if (!p) return; NET.players = NET.players.filter((q) => q !== p);
   const c = KT.on && KT.cars.find((q) => q.i === p.i && q.remote); if (c) { c.remote = c.human = false; c.tag = ""; kSay("", `${p.name} left. A bot took the wheel.`); }
   netShare(`${p.name} left.`);
@@ -2626,6 +2704,7 @@ const netParse = (s) => { try { const d = typeof s === "string" && s.length < 60
 function netFromGuest(id, raw) {
   const d = netParse(raw); if (!d || !NET.host) return; const p = NET.players.find((q) => q.id === id);
   if (d.t === "hi" && !p) {
+    if (typeof d.was === "string" && d.was !== id && d.was !== "host" && NET.players.some((q) => q.id === d.was)) netGone(d.was); // same player coming back
     if (KT.on) { netGone(id); return; } const free = RACERS.map((_, i) => i).filter((i) => !NET.players.some((q) => q.i === i)); if (!free.length) return netGone(id);
     NET.players.push({ id, name: cleanName(d.name), i: free.includes(d.i) ? d.i : free[0] }); netShare(); return;
   }
