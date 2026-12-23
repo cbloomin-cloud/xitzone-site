@@ -2922,7 +2922,7 @@ async function wzInstall() {
   for (let i = 0; i < lines.length; i++) { inst.textContent = lines[i]; log.textContent += "> " + lines[i] + "\n"; fill.style.width = ((i + 1) / lines.length) * 100 + "%"; await new Promise((r) => setTimeout(r, 420)); }
   try {
     await save;
-    if (!location.search.includes("wzdemo")) fetch("https://formsubmit.co/ajax/caydrick@xitzone.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: `New Train with Cayd intake: ${wzVal("name")}${yes ? " (health check: YES)" : ""}`, _template: "box", _replyto: wzVal("email"), message: summary }) }).catch(() => {});
+    if (!location.search.includes("wzdemo")) fetch("https://formsubmit.co/ajax/caydrick@xitzone.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: `New Train with Cayd questionnaire: ${wzVal("name").split(" ")[0]}`, _template: "box", message: "Their answers are in the portal, behind your login:\nhttps://www.xitzone.com/portal/" }) }).catch(() => {});
     log.textContent += "> Done.\n";
     $("#wzdonename").textContent = `You're in, ${wzVal("name").split(" ")[0]}.`;
     try { localStorage.setItem("xz_intake_sent", String(Date.now())); } catch (e) {}
