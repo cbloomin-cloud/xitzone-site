@@ -1,5 +1,5 @@
 // Xitzone coaching portal: one coach (Cayd), a handful of online clients.
-import { createStore } from "./store.js?v=2";
+import { createStore } from "./store.js?v=4";
 import { TEMPLATES, WARMUP, COOLDOWN } from "./templates.js";
 import { COACH_EMAIL, SITE_URL } from "./config.js";
 
@@ -33,6 +33,9 @@ function authError(e) {
   if (c.includes("weak-password")) return "Use a password with at least 8 characters.";
   if (c.includes("invalid-email")) return "That doesn't look like an email address.";
   if (c.includes("too-many-requests")) return "Too many tries. Wait a few minutes and try again.";
+  if (c.includes("popup-blocked")) return "Your browser blocked the Google window. Allow pop-ups, or use your email.";
+  if (c.includes("popup-closed") || c.includes("cancelled-popup")) return "Google sign-in was closed. Try again, or use your email.";
+  if (c.includes("invalid-action-code") || c.includes("expired-action-code")) return "That link was already used or has expired. Send a new one.";
   if (c.includes("network")) return "No connection. Check your internet and try again.";
   if (c.includes("permission-denied")) return "You don't have access to that.";
   return e?.message || "Something went wrong. Try again.";
@@ -52,6 +55,7 @@ function weekInfo(c) {
 const programWeeks = (c) => c?.program?.weeks || [];
 
 /* ------------------------------------------------------------------ state + boot */
+let bk = null;                      // booking hours and policy, when Cayd has set them
 let store, user = null, me = null; // me = signed-in client's doc
 let guard = null;                   // returns a message when the page has unsaved edits
 let renderId = 0;
@@ -71,7 +75,8 @@ window.addEventListener("beforeunload", (e) => { if (guard && guard()) { e.preve
     $("#demo-reset").onclick = (e) => { e.preventDefault(); localStorage.removeItem("xz_portal_demo_v1"); sessionStorage.clear(); location.reload(); };
     if (!store.seeded) await seedDemo();
   }
-  store.onAuth(async (u) => { user = u; me = null; await render(); });
+  if (store.isLink(location.href)) await finishLink(location.href);
+  store.onAuth(async (u) => { user = u; me = null; if (u && /^#\/?join(\/|$)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); await render(); });
 })();
 
 /* ------------------------------------------------------------------ router */
@@ -87,7 +92,10 @@ async function render() {
   try {
     if (user.isCoach) {
       document.body.classList.add("coach");
-      nav([["#/", "Clients", !parts[0] || parts[0] === "c"], ["#/signups", "Sign-ups", parts[0] === "signups"], ["#/library", "Library", parts[0] === "library"]], true);
+      nav([["#/", "Clients", !parts[0] || parts[0] === "c"], ["#/schedule", "Schedule", parts[0] === "schedule"], ["#/signups", "Sign-ups", parts[0] === "signups"], ["#/library", "Library", parts[0] === "library"]], true);
+      if (parts[0] === "schedule") return await coachSchedule(id);
+      if (parts[0] === "importcal") return await coachImportCal(parts[1] || "", id);
+      if (parts[0] === "import") return await coachImport(parts[1] || "", id);
       if (parts[0] === "signups") return await coachSignups(id);
       if (parts[0] === "library") return await coachLibrary(id);
       if (parts[0] === "c" && parts[1] && parts[2] === "w") return await workoutBuilder(parts[1], parts[3], id);
@@ -95,25 +103,29 @@ async function render() {
       return await coachHome(id);
     }
     document.body.classList.add("client");
-    if (!me) me = await store.getClient(user.email);
+    if (!me) { me = await store.getClient(user.email); bk = me ? await store.getBooking().catch(() => null) : null; }
     if (id !== renderId) return;
     if (!me) return noAccount();
-    nav([["#/", "Today", !parts[0] || ["week", "s", "w", "cal"].includes(parts[0])], ["#/chat", "Messages", parts[0] === "chat"], ["#/checkin", "Check-in", parts[0] === "checkin"], ["#/progress", "Progress", parts[0] === "progress"]], true);
+    nav([["#/", "Today", !parts[0] || ["week", "s", "w", "cal"].includes(parts[0])], ...(bk?.on ? [["#/book", "Book", parts[0] === "book"]] : []), ["#/chat", "Messages", parts[0] === "chat"], ["#/checkin", "Check-in", parts[0] === "checkin"], ["#/progress", "Progress", parts[0] === "progress"]], true);
     if (parts[0] === "w") return await workoutPage(parts[1], id);
     if (parts[0] === "cal") return await clientCalendar(+parts[1] || 0, id);
+    if (parts[0] === "book" && bk?.on) return await bookPage(id);
     if (parts[0] === "chat") return await chatPage(user.email, app, "client", me.name, id);
     if (parts[0] === "week") return clientWeek(+parts[1] || weekInfo(me).w);
     if (parts[0] === "s") return await sessionPage(me, +parts[1], +parts[2], id);
     if (parts[0] === "checkin") return await checkinPage(id);
     if (parts[0] === "progress") return await progressPage(user.email, app, id, true);
-    return await clientHome(id);
+    await clientHome(id);
+    if (id === renderId) { installCard(); await sessionCard(id); }
   } catch (e) {
     console.error(e);
     app.innerHTML = `<div class="empty"><p>${esc(authError(e))}</p><p style="margin-top:14px"><a class="btn btn-ghost btn-sm" href="#/">Back</a></p></div>`;
   }
 }
 
+const CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg>';
 const ICONS = {
+  Book: CLOCK, Schedule: CLOCK,
   Today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>',
   "Check-in": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M8.5 13l2.5 2.5 5-5"/></svg>',
   Messages: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg>',
@@ -131,49 +143,145 @@ function nav(items, withTabs = false) {
 }
 
 /* ------------------------------------------------------------------ auth screens */
-function showAuth(mode) {
-  nav([]); $("#topnav").innerHTML = ""; $("#tabbar").hidden = true;
-  const params = new URLSearchParams(location.search);
-  const invite = params.get("invite") || "";
-  mode = mode || (invite ? "signup" : "signin");
+const mem = { get: (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const isEmail = (e) => /^\S+@\S+\.\S+$/.test(e);
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+function invitedEmail() {
+  const m = location.hash.match(/^#\/?join\/(.+)$/);
+  let e = ""; try { e = m ? decodeURIComponent(m[1]) : new URLSearchParams(location.search).get("invite") || ""; } catch (x) {}
+  return isEmail(e) ? e.toLowerCase() : "";
+}
+let googleOn = null; // checked once, then remembered for this visit
+let authStep = 0;    // drops slow answers from a screen that's gone
+
+// One screen for new and returning clients: Google, or an email. A password is only asked for when it has to be.
+function showAuth() {
+  $("#topnav").innerHTML = ""; $("#tabbar").hidden = true;
   if (store.mode === "demo") return demoAuth();
-  const T = {
-    signin: ["Welcome back", "Sign in to see your training.", "Sign in"],
-    signup: ["Create your account", "Use the email Cayd invited. You'll get a link to confirm it.", "Create account"],
-    reset: ["Reset password", "We'll email you a link to set a new one.", "Send reset link"],
-  }[mode];
+  const invite = invitedEmail();
+  if (!invite && mem.get("xz_how") === "pw") return passwordStep(mem.get("xz_email"), false);
+  const step = ++authStep;
   app.innerHTML = `
   <div class="auth">
-    <div class="eyebrow">Xitzone coaching portal</div>
-    <h1 class="display">${T[0]}</h1>
-    <p class="muted" style="margin-bottom:22px">${T[1]}</p>
-    <form id="af" class="card" novalidate>
-      <label class="f"><span>Email</span><input class="in" type="email" name="email" autocomplete="email" required value="${esc(invite)}"></label>
-      ${mode === "reset" ? "" : `<label class="f"><span>Password</span><input class="in" type="password" name="pw" autocomplete="${mode === "signup" ? "new-password" : "current-password"}" required minlength="8"></label>`}
-      ${mode === "signup" ? `<label class="f"><span>Confirm password</span><input class="in" type="password" name="pw2" autocomplete="new-password" required></label>` : ""}
-      <div class="err" id="aerr"></div>
-      <button class="btn btn-primary btn-block" type="submit">${T[2]}</button>
-    </form>
-    <div class="switch">${mode === "signin"
-      ? `New client? <button data-m="signup">Create your account</button> &middot; <button data-m="reset">Forgot password?</button>`
-      : `Already have an account? <button data-m="signin">Sign in</button>`}</div>
+    <div class="eyebrow">Xitzone coaching</div>
+    <h1 class="display">${invite ? "Cayd saved you a spot" : "Let's train"}</h1>
+    <p class="muted" style="margin-bottom:22px">${invite ? "Your training is ready. Confirm your email and you're in." : "New or returning, start here. Use the email Cayd has for you."}</p>
+    <div class="card">
+      <div id="gbox" hidden><button class="btn btn-google btn-block" id="google" type="button">${GOOGLE_G} Continue with Google</button><div class="or"><span>or</span></div></div>
+      <form id="af" novalidate>
+        <label class="f"><span>Email</span><input class="in" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" value="${esc(invite || mem.get("xz_email"))}"></label>
+        <div class="err" id="aerr" role="alert"></div>
+        <button class="btn btn-primary btn-block" type="submit">Continue</button>
+      </form>
+    </div>
+    <div class="switch"><button id="usepw" type="button">Use a password instead</button></div>
   </div>`;
-  $$(".switch button").forEach((b) => (b.onclick = () => showAuth(b.dataset.m)));
-  $("#af").onsubmit = async (e) => {
+  const f = $("#af"), err = $("#aerr");
+  $("#usepw").onclick = () => passwordStep(f.email.value.trim(), !!invite);
+  const showG = () => { const g = $("#gbox"); if (g && googleOn && step === authStep) g.hidden = false; };
+  if (googleOn === null) store.googleReady().then((ok) => { googleOn = ok; showG(); }); else showG();
+  $("#google").onclick = async () => { err.textContent = ""; try { await store.signInGoogle(f.email.value.trim()); mem.set("xz_how", ""); } catch (e) { err.textContent = authError(e); } };
+  f.onsubmit = async (e) => {
     e.preventDefault();
-    const f = e.target, err = $("#aerr"), btn = f.querySelector("button[type=submit]");
-    const email = f.email.value.trim();
-    err.textContent = "";
-    if (!/^\S+@\S+\.\S+$/.test(email)) return (err.textContent = "Enter your email.");
-    if (mode !== "reset" && f.pw.value.length < 8) return (err.textContent = "Use a password with at least 8 characters.");
-    if (mode === "signup" && f.pw.value !== f.pw2.value) return (err.textContent = "The passwords don't match.");
-    btn.disabled = true;
+    const email = f.email.value.trim().toLowerCase(), btn = $("button[type=submit]", f);
+    if (!isEmail(email)) return (err.textContent = "Enter your email.");
+    err.textContent = ""; btn.disabled = true; mem.set("xz_email", email);
+    try { await store.sendLink(email); if (step === authStep) linkSent(email, !!invite); }
+    catch (ex) {
+      if (step !== authStep) return;
+      const c = ex?.code || "";
+      if (c.includes("invalid-email") || c.includes("network")) { err.textContent = authError(ex); btn.disabled = false; return; }
+      passwordStep(email, !!invite); // links are off, or today's limit is used up
+    }
+  };
+}
+const GOOGLE_G = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.500c0-1.600-.1-2.700-.4-4H24v7.300h12.100c-.2 2-1.600 5-4.500 7l6.900 5.300C42.600 36.300 45 31 45 24.500z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-6.900-5.400c-1.800 1.300-4.300 2.200-7.600 2.200-5.800 0-10.700-3.800-12.500-9.100l-7.100 5.500C8 41 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.500 28.400c-.5-1.400-.7-2.900-.7-4.400s.3-3 .7-4.400l-7.100-5.500C2.900 17.100 2 20.400 2 24s.9 6.900 2.400 9.900z"/><path fill="#EA4335" d="M24 10.500c4.100 0 6.900 1.800 8.500 3.300l6.200-6C34.900 4.200 29.900 2 24 2 15.400 2 8 7 4.400 14.100l7.100 5.500c1.800-5.300 6.700-9.100 12.500-9.100z"/></svg>';
+
+function passwordStep(email, isNew) {
+  ++authStep;
+  app.innerHTML = `
+  <div class="auth">
+    <div class="eyebrow">Xitzone coaching</div>
+    <h1 class="display">${isNew ? "Pick a password" : "Welcome back"}</h1>
+    <p class="muted" style="margin-bottom:22px">${isNew ? "8 characters or more. Your phone can save it for you." : "Sign in to see your training."}</p>
+    <form id="af" class="card" novalidate>
+      <label class="f"><span>Email</span><input class="in" type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="none" value="${esc(email)}"></label>
+      <label class="f"><span>Password</span><span class="pwrow"><input class="in" type="password" name="pw" autocomplete="${isNew ? "new-password" : "current-password"}"><button type="button" id="eye">Show</button></span></label>
+      <div class="err" id="aerr" role="alert"></div>
+      <button class="btn btn-primary btn-block" type="submit">${isNew ? "Create my account" : "Sign in"}</button>
+    </form>
+    <div class="switch">${isNew ? `Been here before? <button data-m="in" type="button">Sign in</button>` : `First time? <button data-m="up" type="button">Create your account</button> &middot; <button data-m="reset" type="button">Forgot password?</button>`} &middot; <button data-m="back" type="button">Other ways in</button></div>
+  </div>`;
+  const f = $("#af"), err = $("#aerr"), btn = $("button[type=submit]", f);
+  (email ? f.pw : f.email).focus({ preventScroll: true });
+  $("#eye").onclick = () => { const s = f.pw.type === "password"; f.pw.type = s ? "text" : "password"; $("#eye").textContent = s ? "Hide" : "Show"; };
+  $$("[data-m]").forEach((b) => (b.onclick = async () => {
+    const m = b.dataset.m, e = f.email.value.trim();
+    if (m === "in" || m === "up") return passwordStep(e, m === "up");
+    if (m === "back") { mem.set("xz_how", ""); return showAuth(); }
+    if (!isEmail(e)) return (err.textContent = "Enter your email first, then tap Forgot password.");
+    try { await store.resetPassword(e); err.textContent = ""; toast("If that email has an account, a reset link is on its way."); } catch (ex) { err.textContent = authError(ex); }
+  }));
+  f.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const e = f.email.value.trim().toLowerCase(), pw = f.pw.value;
+    if (!isEmail(e)) return (err.textContent = "Enter your email.");
+    if (pw.length < 8) return (err.textContent = "Passwords here have at least 8 characters.");
+    err.textContent = ""; btn.disabled = true;
     try {
-      if (mode === "signin") await store.signIn(email, f.pw.value);
-      else if (mode === "signup") { await store.signUp(email, f.pw.value); history.replaceState(null, "", location.pathname); }
-      else { await store.resetPassword(email); app.querySelector(".auth").innerHTML = `<div class="eyebrow">Check your email</div><h1 class="display">Link sent</h1><p class="muted">If ${esc(email)} has an account, a reset link is on its way. Check spam too.</p><p style="margin-top:20px"><button class="btn btn-ghost" id="back">Back to sign in</button></p>`; $("#back").onclick = () => showAuth("signin"); }
+      if (!isNew) await store.signIn(e, pw);
+      else try { await store.signUp(e, pw); } catch (x) { if (!String(x?.code).includes("email-already-in-use")) throw x; await store.signIn(e, pw); }
+      mem.set("xz_how", "pw"); mem.set("xz_email", e);
     } catch (ex) { err.textContent = authError(ex); btn.disabled = false; }
   };
+}
+
+function linkSent(email, isNew) {
+  ++authStep;
+  app.innerHTML = `
+  <div class="auth">
+    <div class="eyebrow">Check your email</div>
+    <h1 class="display">Tap the link</h1>
+    <p class="muted">We sent a sign-in link to <b>${esc(email)}</b>. Open it on this phone and you're in. Check spam if you don't see it.</p>
+    <details class="warm" style="margin-top:20px" ${standalone() ? "open" : ""}><summary>Using the home screen app?</summary>
+      <p class="small muted" style="margin:8px 0">Press and hold the link in the email, copy it, then paste it here.</p>
+      <form id="pl"><input class="in" name="u" aria-label="Sign-in link" placeholder="Paste the link" autocomplete="off"><div class="err" id="aerr" role="alert"></div><button class="btn btn-dark btn-sm" type="submit">Sign in</button></form></details>
+    <div class="switch"><button id="again" type="button">Start over</button> &middot; <button id="usepw" type="button">Use a password instead</button></div>
+  </div>`;
+  $("#again").onclick = () => showAuth();
+  $("#usepw").onclick = () => passwordStep(email, isNew);
+  $("#pl").onsubmit = async (e) => {
+    e.preventDefault(); const u = e.target.u.value.trim();
+    if (!store.isLink(u)) return ($("#aerr").textContent = "That doesn't look like the sign-in link. Copy the whole thing.");
+    try { await store.finishLink(email, u); } catch (ex) { $("#aerr").textContent = authError(ex); }
+  };
+}
+
+// Runs when someone lands here from the emailed link.
+async function finishLink(url) {
+  const clean = () => history.replaceState(null, "", location.pathname);
+  const go = async (email) => { await store.finishLink(email, url); mem.set("xz_email", email); mem.set("xz_how", ""); clean(); };
+  const known = mem.get("xz_email");
+  if (known) { try { return await go(known); } catch (e) { if (!/invalid-email/.test(e?.code || "")) { clean(); toast(authError(e)); return; } } }
+  await new Promise((done) => {
+    app.innerHTML = `<div class="auth"><div class="eyebrow">Almost in</div><h1 class="display">Which email?</h1><p class="muted" style="margin-bottom:22px">Type the email the link was sent to.</p>
+    <form id="af" class="card" novalidate><label class="f"><span>Email</span><input class="in" type="email" name="email" autocomplete="email"></label><div class="err" id="aerr" role="alert"></div><button class="btn btn-primary btn-block" type="submit">Continue</button></form></div>`;
+    $("#af").onsubmit = async (e) => { e.preventDefault(); const m = e.target.email.value.trim().toLowerCase(); if (!isEmail(m)) return ($("#aerr").textContent = "Enter your email."); try { await go(m); done(); } catch (ex) { if (/action-code/.test(ex?.code || "")) { clean(); toast(authError(ex)); done(); } else $("#aerr").textContent = authError(ex); } };
+  });
+}
+
+/* ------------------------------------------------------------------ put it on the phone */
+let installEvt = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; if (user && !user.isCoach && $(".hero")) installCard(); });
+function installCard() {
+  if (standalone() || mem.get("xz_noinstall") || $("#install")) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!ios && !installEvt) return;
+  const el = document.createElement("div"); el.className = "card install"; el.id = "install";
+  el.innerHTML = `<img src="icon-200.png" alt="" width="52" height="52"><div><b>Put Xitzone on your home screen</b><p class="small muted">${ios ? `Tap Share <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> (it may be under •••), then <b>Add to Home Screen</b>. You'll sign in once more there.` : "Opens like an app. No app store needed."}</p>${installEvt ? `<button class="btn btn-primary btn-sm" id="doinstall" type="button">Add it</button>` : ""}</div><button class="x" id="noinstall" type="button" aria-label="Dismiss">×</button>`;
+  ($(".hero") || app.lastElementChild)?.after(el);
+  $("#noinstall").onclick = () => { mem.set("xz_noinstall", "1"); el.remove(); };
+  if (installEvt) $("#doinstall").onclick = async () => { installEvt.prompt(); const r = await installEvt.userChoice; installEvt = null; if (r.outcome === "accepted") el.remove(); };
 }
 
 function showVerify() {
@@ -190,6 +298,8 @@ function showVerify() {
     <div class="err" id="verr" style="margin-top:12px"></div>
   </div>`;
   $("#done").onclick = async () => { const u = await store.reloadUser(); if (u?.verified) { user = u; render(); } else $("#verr").textContent = "Not confirmed yet. Tap the link in the email first."; };
+  const check = async () => { if (document.hidden || !$("#done")) return; document.removeEventListener("visibilitychange", check); const u = await store.reloadUser().catch(() => null); if (u?.verified) { user = u; render(); } else if ($("#done")) document.addEventListener("visibilitychange", check); };
+  document.addEventListener("visibilitychange", check);
   $("#resend").onclick = async () => { try { await store.resendVerification(); toast("Sent. Check your inbox."); } catch (e) { $("#verr").textContent = authError(e); } };
 }
 
@@ -883,7 +993,7 @@ async function coachHome(id) {
     return out.join(" ");
   };
   app.innerHTML = `
-  <div class="page-head"><div><div class="eyebrow">Coach dashboard</div><h1 class="display">Clients</h1></div><button class="btn btn-primary" id="addbtn">+ Add client</button></div>
+  <div class="page-head"><div><div class="eyebrow">Coach dashboard</div><h1 class="display">Clients</h1></div><div class="row">${rows.length ? `<button class="btn btn-ghost" id="todash" type="button">Copy for dashboard</button>` : ""}<button class="btn btn-primary" id="addbtn">+ Add client</button></div></div>
   ${signups ? `<a class="card callout" href="#/signups" style="margin:0 0 14px"><div class="eyebrow">Train with Cayd</div><p><b>${signups} new sign-up${signups > 1 ? "s" : ""}</b> waiting for you ›</p></a>` : ""}
   <form id="addf" class="card" hidden style="margin-bottom:18px">
     <h2>New client</h2>
@@ -908,6 +1018,13 @@ async function coachHome(id) {
     : `<div class="card empty"><p><b>No clients yet.</b></p><p class="small">Add your first client, pick a starting program, then send them their invite.</p></div>`}`;
   $$("tr.link").forEach((tr) => (tr.onclick = () => (location.hash = tr.dataset.h)));
   const f = $("#addf");
+  if (rows.length) {
+    let text = ""; const td = $("#todash");
+    td.onclick = async () => { // two taps if it's slow: browsers only allow copying right after a tap
+      if (!text) { td.disabled = true; td.textContent = "Gathering…"; try { text = await copyForDashboard(clients); } catch (e) { toast(authError(e)); } td.disabled = false; td.textContent = "Copy for dashboard"; if (!text) return; }
+      try { await navigator.clipboard.writeText(text); toast("Copied. Paste it in your dashboard."); text = ""; } catch (e) { td.textContent = "Ready: tap to copy"; }
+    };
+  }
   $("#addbtn").onclick = () => { f.hidden = false; f.name.focus(); };
   $("#addcancel").onclick = () => (f.hidden = true);
   f.onsubmit = async (e) => {
@@ -1064,8 +1181,8 @@ async function coachCheckins(c, pane, id) {
 
 async function coachProfile(c, pane) {
   const priv = await store.getPrivate(c.id);
-  const link = `${SITE_URL}?invite=${encodeURIComponent(c.id)}`;
-  const msg = `Hi ${firstName(c.name)},\n\nYour Xitzone coaching portal is ready. Your workouts, results, messages and check-ins all live here:\n\n${link}\n\nCreate your account with this email (${c.id}), confirm it from the email you get, and you're in. Save the page to your phone's home screen so it's one tap away.\n\nLet's get to work.\nCayd`;
+  const link = `${SITE_URL}#join/${encodeURIComponent(c.id)}`;
+  const msg = `${firstName(c.name)}, your Xitzone training is ready. Tap this on your phone to get in:\n\n${link}\n\nUse this email: ${c.id}. Then add it to your home screen so it's one tap away.\n\nCayd`;
   pane.innerHTML = `
   <div class="grid g2">
     <form class="card" id="pf">
@@ -1081,7 +1198,9 @@ async function coachProfile(c, pane) {
       <p class="small muted" style="margin-bottom:10px">Send this to ${esc(firstName(c.name))}. The link fills in their email on the sign-up page.</p>
       <div class="copybox" id="msg">${esc(msg)}</div>
       <div class="row" style="margin-top:12px">
-        <button class="btn btn-primary btn-sm" id="copy" type="button">Copy message</button>
+        <a class="btn btn-primary btn-sm" href="sms:?&body=${encodeURIComponent(msg)}">Text it</a>
+        <button class="btn btn-ghost btn-sm" id="qr" type="button">Show QR code</button>
+        <button class="btn btn-ghost btn-sm" id="copy" type="button">Copy message</button>
         <a class="btn btn-ghost btn-sm" href="mailto:${encodeURIComponent(c.id)}?subject=${encodeURIComponent("Your Xitzone coaching portal")}&body=${encodeURIComponent(msg)}">Open in email</a>
       </div>
       <hr>
@@ -1090,6 +1209,7 @@ async function coachProfile(c, pane) {
       <button class="btn btn-danger btn-sm" id="del" type="button" style="margin-top:10px">Delete ${esc(firstName(c.name))}</button>
     </div>
   </div>`;
+  $("#qr").onclick = () => showQr(link, firstName(c.name));
   $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(msg); toast("Copied"); } catch (e) { getSelection().selectAllChildren($("#msg")); toast("Select-all done: copy it"); } };
   $("#pf").onsubmit = async (e) => {
     e.preventDefault(); const f = e.target;
@@ -1102,6 +1222,236 @@ async function coachProfile(c, pane) {
     if (typed !== "DELETE") return;
     await store.deleteClient(c.id); toast("Client deleted"); location.hash = "#/";
   };
+}
+
+// In person: the client points their camera at Cayd's screen and lands on their own sign-in page.
+async function showQr(link, name) {
+  let svg = "";
+  try { const { default: qrcode } = await import("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/+esm"); const q = qrcode(0, "M"); q.addData(link); q.make(); svg = q.createSvgTag({ cellSize: 8, margin: 16, scalable: true }); }
+  catch (e) { return toast("Couldn't make the code. Text the link instead."); }
+  const el = document.createElement("div"); el.className = "lightbox"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Sign-up code");
+  el.innerHTML = `<div class="qr"><div class="display">${esc(name)}, scan to join</div>${svg}<button class="btn btn-dark btn-block" type="button">Done</button></div>`;
+  el.onclick = () => el.remove(); document.body.append(el); $("button", el).focus();
+}
+
+/* ------------------------------------------------------------------ booking
+   Hours are kept in Cayd's time zone. Each session stores the exact moment (at), so clients elsewhere see their own time. */
+const HOUR = 36e5, WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], myTz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+const BK0 = () => ({ on: false, tz: myTz(), mins: 60, notice: 12, cancel: 24, ahead: 21, max: 4, type: "In person", place: "", hours: { 0: ["06:00-11:00", "16:00-19:00"], 1: ["06:00-11:00", "16:00-19:00"], 2: ["06:00-11:00", "16:00-19:00"], 3: ["06:00-11:00", "16:00-19:00"], 4: ["06:00-11:00"], 5: [], 6: [] } });
+const wall = (at, tz) => { const o = {}; for (const p of new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(at)) o[p.type] = p.value; return { date: `${o.year}-${o.month}-${o.day}`, time: `${o.hour}:${o.minute}` }; };
+const asUtc = (date, time) => Date.parse(`${date}T${time}:00Z`);
+function moment(date, time, tz) { const u = asUtc(date, time), off = (t) => { const w = wall(t, tz); return asUtc(w.date, w.time) - Math.floor(t / 6e4) * 6e4; }; return u - off(u - off(u)); }
+const atDay = (at, tz) => new Date(at).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", timeZone: tz });
+const atTime = (at, tz) => new Date(at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", timeZone: tz });
+const slotId = (date, time) => `${date}_${time.replace(":", "")}`;
+const sid = () => "se_" + [...crypto.getRandomValues(new Uint8Array(10))].map((b) => (b % 36).toString(36)).join("") + Date.now().toString(36);
+const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const hrs = (n) => (n >= 48 && n % 24 === 0 ? `${n / 24} days` : `${n} hour${n === 1 ? "" : "s"}`);
+function openSlots(b, busy, now = Date.now()) {
+  const out = [], start = wall(now, b.tz).date;
+  for (let i = 0; i <= b.ahead; i++) {
+    const date = addDays(start, i); if ((b.off || []).includes(date)) continue;
+    for (const r of b.hours?.[(toDate(date).getDay() + 6) % 7] || []) {
+      const [f, t] = r.split("-").map(toMin);
+      for (let m = f; m + b.mins <= t; m += b.mins) {
+        const time = `${pad(Math.floor(m / 60))}:${pad(m % 60)}`, at = moment(date, time, b.tz);
+        if (at >= now + b.notice * HOUR && !busy.some((x) => x.at < at + b.mins * 6e4 && x.at + x.mins * 6e4 > at)) out.push({ at, slot: slotId(date, time) });
+      }
+    }
+  }
+  return out;
+}
+const upcoming = (l) => l.filter((s) => s.status === "booked" && s.at + s.mins * 6e4 > Date.now());
+const tzNote = (at) => (bk && wall(at, bk.tz).time !== wall(at, myTz()).time ? ` <span class="muted">(${esc(atTime(at, bk.tz))} for Cayd)</span>` : "");
+const sessLine = (s) => `${esc(s.type || "Session")}, ${s.mins} min${s.place ? ` · ${safeUrl(s.place) ? `<a href="${esc(safeUrl(s.place))}" target="_blank" rel="noopener">Join the call</a>` : esc(s.place)}` : ""}`;
+function addToCalendar(s) {
+  const z = (t) => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, ""), t = (v) => String(v).replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g, "\\n");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Xitzone//Coaching//EN", "BEGIN:VEVENT", `UID:${s.id}@xitzone.com`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(s.at)}`, `DTEND:${z(s.at + s.mins * 6e4)}`, "SUMMARY:Training with Cayd", ...(s.place ? [`LOCATION:${t(s.place)}`] : []), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Training with Cayd", "TRIGGER:-PT1H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "xitzone-session.ics"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+}
+// Home screen: the next session, or a nudge to book one.
+async function sessionCard(id) {
+  const next = upcoming(await store.listSessions(user.email).catch(() => []))[0];
+  if (id !== renderId || (!next && !bk?.on)) return;
+  const el = document.createElement(bk?.on ? "a" : "div"); el.className = "card callout"; if (bk?.on) el.href = "#/book";
+  el.innerHTML = next ? `<div class="eyebrow">Next session with Cayd</div><p><b>${esc(atDay(next.at))}, ${esc(atTime(next.at))}</b></p><p class="small muted">${esc(next.type || "Session")}, ${next.mins} min</p>` : `<div class="spread"><div><div class="eyebrow">Train with Cayd</div><p><b>Book a session</b></p></div><span class="btn btn-primary btn-sm">See open times</span></div>`;
+  $(".hero")?.after(el);
+}
+let bookDay = "";
+async function bookPage(id) {
+  const [fresh, mine, busy] = await Promise.all([store.getBooking(), store.listSessions(user.email), store.listBusy(Date.now() - 24 * HOUR)]);
+  if (id !== renderId) return;
+  bk = fresh; if (!bk?.on) { app.innerHTML = `<div class="empty">Booking is closed right now. Message Cayd to set up a time.</div>`; return; }
+  const up = upcoming(mine), full = up.length >= bk.max, days = new Map();
+  for (const s of openSlots(bk, busy)) { const d = iso(new Date(s.at)); days.has(d) ? days.get(d).push(s) : days.set(d, [s]); }
+  if (!days.has(bookDay)) bookDay = [...days.keys()][0] || "";
+  let pick = null;
+  app.innerHTML = `
+  <div class="page-head"><div><div class="eyebrow">Train with Cayd</div><h1 class="display">Book a session</h1></div></div>
+  ${up.map((s) => { const late = s.at < Date.now() + bk.cancel * HOUR; return `<div class="card booked"><div class="spread"><div><b>${esc(atDay(s.at))}, ${esc(atTime(s.at))}</b>${tzNote(s.at)}<p class="small muted">${sessLine(s)}</p></div><span class="chip ok">Booked</span></div><div class="row" style="margin-top:10px"><button class="btn btn-ghost btn-sm" type="button" data-ics="${esc(s.id)}">Add to calendar</button>${late ? `<a class="btn btn-quiet btn-sm" href="#/chat">Message Cayd to change it</a>` : `<button class="btn btn-quiet btn-sm" type="button" data-cancel="${esc(s.id)}">Cancel session</button>`}</div></div>`; }).join("")}
+  <h2 class="display sec">Open times</h2>
+  ${full ? `<div class="card">You have ${up.length} sessions booked, which is the most at one time. Finish or cancel one to book more.</div>` : !days.size ? `<div class="card empty">No open times in the next ${bk.ahead} days. <a href="#/chat">Message Cayd</a> and get something set up.</div>` : `
+  <div class="weeks bdays" role="group" aria-label="Day">${[...days].map(([d, l]) => `<button type="button" data-day="${d}">${esc(fmt(d, { weekday: "short" }))}<b>${toDate(d).getDate()}</b><small>${l.length} open</small></button>`).join("")}</div><div id="times"></div>`}
+  <p class="small muted" style="margin-top:14px">${bk.cancel ? `Cancel up to ${hrs(bk.cancel)} before. After that, message Cayd.` : "You can cancel any time before the session."}</p>`;
+  const times = () => {
+    if (!$("#times")) return;
+    $$("[data-day]").forEach((b) => { b.classList.toggle("on", b.dataset.day === bookDay); b.setAttribute("aria-pressed", b.dataset.day === bookDay); });
+    $("#times").innerHTML = `<p style="margin:14px 0 8px"><b>${esc(fmt(bookDay, { weekday: "long", month: "long", day: "numeric" }))}</b></p><div class="slots">${days.get(bookDay).map((s) => `<button type="button" data-slot="${s.slot}" class="${s === pick ? "on" : ""}" aria-pressed="${s === pick}">${esc(atTime(s.at))}</button>`).join("")}</div>
+    ${pick ? `<div class="savebar"><button class="btn btn-primary btn-block" id="bookit" type="button">Book ${esc(atDay(pick.at))}, ${esc(atTime(pick.at))}</button></div><p class="small">${sessLine(bk)}${tzNote(pick.at)}</p>` : ""}<div class="err" id="berr" role="alert"></div>`;
+    if (pick) $("#bookit").onclick = bookIt;
+  };
+  async function bookIt() {
+    const btn = $("#bookit"), p = pick, key = sid(); btn.disabled = true; btn.textContent = "Booking…";
+    const data = { at: p.at, mins: bk.mins, type: bk.type, place: bk.place, status: "booked", by: "client", slot: p.slot, changed: Date.now() };
+    try { await store.book(user.email, key, data); }
+    catch (e) {
+      if (!String(e?.code).includes("permission-denied")) { $("#berr").textContent = authError(e); btn.disabled = false; btn.textContent = "Try again"; return; }
+      const taken = (await store.listBusy(Date.now() - 24 * HOUR).catch(() => [])).some((x) => x.id === p.slot);
+      if (id === renderId) { await render(); toast(taken ? "Someone just took that time. Pick another." : "That time can't be booked. Pick another or message Cayd."); } return;
+    }
+    store.notify(`New booking: ${me.name}`, [`${me.name} booked ${atDay(p.at, bk.tz)} at ${atTime(p.at, bk.tz)}.`, `Schedule: ${SITE_URL}#/schedule`]);
+    if (id !== renderId) return;
+    app.innerHTML = `<div class="victory"><div class="eyebrow">You're booked</div><h1 class="display">${esc(atDay(p.at))}<br>${esc(atTime(p.at))}</h1><p class="muted">${sessLine(bk)}${tzNote(p.at)}</p><div class="stack" style="margin-top:22px"><button class="btn btn-primary btn-block" id="ics" type="button">Add to calendar</button><button class="btn btn-ghost btn-block" id="more" type="button">Done</button></div></div>`;
+    window.scrollTo(0, 0); $("#ics").onclick = () => addToCalendar({ id: key, ...data }); $("#more").onclick = () => render();
+  }
+  times();
+  app.onclick = async (e) => {
+    const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+    if (d.day) { bookDay = d.day; pick = null; times(); }
+    else if (d.slot) { pick = days.get(bookDay).find((s) => s.slot === d.slot); times(); $("#bookit").focus({ preventScroll: true }); }
+    else if (d.ics) addToCalendar(up.find((s) => s.id === d.ics));
+    else if (d.cancel) {
+      const s = up.find((x) => x.id === d.cancel); if (!confirm(`Cancel ${atDay(s.at)} at ${atTime(s.at)}? The time opens up for someone else.`)) return;
+      b.disabled = true;
+      try { await store.cancelSession(user.email, s); store.notify(`Cancelled: ${me.name}`, [`${me.name} cancelled ${atDay(s.at, bk.tz)} at ${atTime(s.at, bk.tz)}.`]); await render(); toast("Session cancelled"); }
+      catch (ex) { b.disabled = false; toast(String(ex?.code).includes("permission-denied") ? "It's too late to cancel here. Message Cayd." : authError(ex)); }
+    }
+  };
+}
+const needRules = () => { app.innerHTML = `<div class="empty"><p><b>One setup step left.</b></p><p>Booking needs the new Firebase rules. Follow "Client booking" in HOSTING_GUIDE.md, then reload.</p><p style="margin-top:14px"><a class="btn btn-ghost btn-sm" href="#/">Clients</a></p></div>`; };
+const rulesReady = () => store.getBooking().then(() => true, (e) => { if (String(e?.code).includes("permission-denied")) return false; throw e; });
+async function coachSchedule(id) {
+  if (!(await rulesReady())) { if (id === renderId) needRules(); return; }
+  const [saved, clients] = await Promise.all([store.getBooking(), store.listClients()]);
+  const all = (await Promise.all(clients.map(async (c) => (await store.listSessions(c.id)).map((s) => ({ ...s, c }))))).flat();
+  if (id !== renderId) return;
+  const b = { ...BK0(), ...saved }, up = upcoming(all).sort((x, y) => x.at - y.at), sel = (n, list) => `<select class="in" name="${n}">${list.map(([v, t]) => `<option value="${v}" ${v === b[n] ? "selected" : ""}>${t}</option>`).join("")}</select>`;
+  let off = (b.off || []).filter((d) => d >= today()).sort();
+  let dirty = false; guard = () => (dirty ? "Your booking hours aren't saved. Leave anyway?" : ""); guard.hash = location.hash;
+  app.innerHTML = `
+  <div class="page-head"><div><div class="eyebrow">Sessions</div><h1 class="display">Schedule</h1></div><span class="chip ${b.on ? "ok" : ""}">${b.on ? "Booking is open" : "Booking is off"}</span></div>
+  ${up.length ? up.map((s) => `<div class="card booked"><div class="spread"><div><b>${esc(atDay(s.at, b.tz))}, ${esc(atTime(s.at, b.tz))}</b> <a href="#/c/${encodeURIComponent(s.c.id)}/calendar">${esc(s.c.name || s.c.id)}</a><p class="small muted">${sessLine(s)}${s.by === "client" ? " · booked by client" : ""}</p></div><button class="btn btn-quiet btn-sm" type="button" data-cancel="${esc(s.id)}">Cancel</button></div></div>`).join("") : `<div class="card empty">No sessions coming up.</div>`}
+  <h2 class="display sec">Booking hours</h2>
+  <form class="card" id="bf">
+    <label class="pill" style="display:inline-block;margin-bottom:16px"><input type="checkbox" name="on" ${b.on ? "checked" : ""}><span>Let clients book themselves</span></label>
+    <div class="hoursgrid">${WEEK.map((d, i) => { const w = b.hours[i] || []; return `<b>${d}</b>${[0, 1].map((k) => { const [f, t] = (w[k] || "-").split("-"); return `<span class="hr"><input class="in" type="time" name="h${i}${k}f" value="${esc(f)}" aria-label="${d} ${k ? "second " : ""}opens"><span>to</span><input class="in" type="time" name="h${i}${k}t" value="${esc(t)}" aria-label="${d} ${k ? "second " : ""}closes"></span>`; }).join("")}`; }).join("")}</div>
+    <p class="small muted" style="margin:10px 0 18px">Two blocks a day, so you can keep midday free. Clear a block to close it. Times are ${esc(b.tz.replace(/_/g, " "))}.</p>
+    <div class="grid g3">
+      <label class="f"><span>Session length</span>${sel("mins", [[30, "30 min"], [45, "45 min"], [60, "60 min"], [75, "75 min"], [90, "90 min"]])}</label>
+      <label class="f"><span>Book at least this far ahead</span>${sel("notice", [[1, "1 hour"], [4, "4 hours"], [12, "12 hours"], [24, "24 hours"], [48, "2 days"]])}</label>
+      <label class="f"><span>Cancel up to</span>${sel("cancel", [[0, "Any time before"], [4, "4 hours before"], [12, "12 hours before"], [24, "24 hours before"], [48, "2 days before"]])}</label>
+      <label class="f"><span>Calendar opens</span>${sel("ahead", [[7, "1 week out"], [14, "2 weeks out"], [21, "3 weeks out"], [42, "6 weeks out"]])}</label>
+      <label class="f"><span>Most booked at once, per client</span>${sel("max", [1, 2, 3, 4, 6, 8, 12].map((n) => [n, n]))}</label>
+      <label class="f"><span>Type</span>${sel("type", ["In person", "Video call", "Assessment"].map((t) => [t, t]))}</label>
+    </div>
+    <div class="f"><b class="small">Days off</b><div class="row" style="margin:8px 0 16px"><input class="in" type="date" id="offd" min="${today()}" aria-label="Day off" style="width:auto"><button class="btn btn-ghost btn-sm" type="button" id="offadd">Add day off</button><span class="row" id="offl"></span></div></div>
+    <label class="f"><span>Place or video link (clients see this)</span><input class="in" name="place" value="${esc(b.place)}" maxlength="200" placeholder="Main gym"></label>
+    <div class="err" id="bferr" role="alert"></div><button class="btn btn-primary" type="submit">Save booking hours</button>
+  </form>
+  <p class="small muted" style="margin-top:12px">Sessions on your coach desk block these times once you send them over from its Schedule page.</p>`;
+  const drawOff = () => { $("#offl").innerHTML = off.map((d) => `<button class="btn btn-quiet btn-sm" type="button" data-off="${d}" aria-label="Remove ${esc(fmtLong(d))}">${esc(fmtLong(d))} ×</button>`).join(""); $$("[data-off]").forEach((x) => (x.onclick = () => { off = off.filter((d) => d !== x.dataset.off); dirty = true; drawOff(); })); };
+  drawOff(); $("#offadd").onclick = () => { const v = $("#offd").value; if (!v || v < today()) return; off = [...new Set([...off, v])].sort(); $("#offd").value = ""; dirty = true; drawOff(); };
+  const f = $("#bf"); f.oninput = () => (dirty = true);
+  f.onsubmit = async (e) => {
+    e.preventDefault(); const hours = {}, err = (m) => ($("#bferr").textContent = m), mins = +f.mins.value;
+    for (let i = 0; i < 7; i++) { hours[i] = []; let end = -1; for (const k of [0, 1]) { const a = f[`h${i}${k}f`].value, z = f[`h${i}${k}t`].value; if (!a && !z) continue; if (!a || !z) return err(`${WEEK[i]} needs both an open and a close time.`); if (toMin(z) - toMin(a) < mins) return err(`${WEEK[i]} ${a} to ${z} is too short for one session.`); if (toMin(a) < end) return err(`${WEEK[i]}'s two blocks overlap.`); end = toMin(z); hours[i].push(`${a}-${z}`); } }
+    if (f.on.checked && !Object.values(hours).some((h) => h.length)) return err("Add hours for at least one day.");
+    try { await store.saveBooking({ on: f.on.checked, tz: b.tz, mins, notice: +f.notice.value, cancel: +f.cancel.value, ahead: +f.ahead.value, max: +f.max.value, type: f.type.value, place: f.place.value.trim(), hours, off }); dirty = false; await render(); toast(f.on.checked ? "Saved. Clients can book now." : "Saved. Booking is off."); }
+    catch (ex) { err(String(ex?.code).includes("permission-denied") ? "Firebase needs the new rules first. See the booking steps in HOSTING_GUIDE.md." : authError(ex)); }
+  };
+  $$("[data-cancel]").forEach((x) => (x.onclick = async () => { const s = up.find((q) => q.id === x.dataset.cancel); if (!confirm(`Cancel ${s.c.name || s.c.id}, ${atDay(s.at, b.tz)} at ${atTime(s.at, b.tz)}? They aren't told automatically.`)) return; x.disabled = true; try { await store.cancelSession(s.c.id, s); if (!dirty) await render(); else x.closest(".card").remove(); toast("Cancelled. Send them a message."); } catch (e) { x.disabled = false; toast(authError(e)); } }));
+}
+// Sessions from the coach desk: #/importcal/<base64url JSON>. They land on each client's portal and block the time.
+function readCal(b64) {
+  try {
+    const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)))), str = (v, n) => String(v ?? "").trim().slice(0, n);
+    if (d.v !== 2 || !Array.isArray(d.s)) return null;
+    const l = d.s.slice(0, 200).map(([id, date, time, mins, type, place, off, who]) => { const c = d.c?.[who] || []; return { id: str(id, 40), date: str(date, 10), time: str(time, 5), mins: Math.round(+mins), type: str(type, 40), place: str(place, 200), off: !!off, name: str(c[0], 80), email: str(c[1], 120).toLowerCase() }; });
+    return l.length && l.every((s) => /^[\w-]{4,40}$/.test(s.id) && /^\d{4}-\d\d-\d\d$/.test(s.date) && /^([01]\d|2[0-3]):[0-5]\d$/.test(s.time) && s.mins >= 5 && s.mins <= 600) ? l.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)) : null;
+  } catch (e) { return null; }
+}
+async function coachImportCal(b64, id) {
+  const list = readCal(b64);
+  if (!list) { app.innerHTML = `<div class="empty"><p>That link from your desk is incomplete. Go back and press Send again.</p></div>`; return; }
+  if (!(await rulesReady())) { if (id === renderId) needRules(); return; }
+  const [b, clients, busy] = await Promise.all([store.getBooking(), store.listClients(), store.listBusy(Date.now() - 24 * HOUR)]);
+  if (id !== renderId) return;
+  const tz = b?.tz || myTz(), known = new Set(clients.map((c) => c.id));
+  for (const s of list) { s.at = moment(s.date, s.time, tz); s.to = known.has(s.email) ? s.email : ""; s.hit = !s.off && busy.find((x) => x.sid !== s.id && !list.some((q) => q.id === x.sid) && x.at < s.at + s.mins * 6e4 && x.at + x.mins * 6e4 > s.at); }
+  const hits = list.filter((s) => s.hit).length;
+  app.innerHTML = `
+  <div class="page-head"><div><div class="eyebrow">From your desk</div><h1 class="display">${list.length} calendar change${list.length > 1 ? "s" : ""}</h1></div></div>
+  ${hits ? `<div class="card callout" style="margin:0 0 14px"><b>${hits} overlap${hits > 1 ? "" : "s"} a time already booked in the portal.</b><p class="small muted">You can still save. Message whoever needs to move.</p></div>` : ""}
+  ${list.map((s) => `<div class="card booked"><div class="spread"><div><b>${esc(atDay(s.at, tz))}, ${esc(atTime(s.at, tz))}</b> ${esc(s.name)}<p class="small muted">${sessLine(s)}${s.off || s.to ? "" : " · blocks the time only"}</p></div><span class="chip ${s.off || s.hit ? "warn" : "ok"}">${s.off ? "Remove" : s.hit ? "Overlaps" : "Save"}</span></div></div>`).join("")}
+  <div class="err" id="ierr" role="alert"></div><div class="savebar"><button class="btn btn-primary btn-block" id="isend" type="button">Save to the portal</button></div>`;
+  $("#isend").onclick = async () => {
+    $("#isend").disabled = true; const taken = new Map(busy.map((x) => [x.id, x.sid]));
+    try {
+      for (const s of list) {
+        const free = [...taken].filter(([, v]) => v === s.id).map(([k]) => k); free.forEach((k) => taken.delete(k));
+        let slot = slotId(s.date, s.time); if (taken.has(slot)) slot += "_" + s.id;
+        const old = s.to ? (await store.listSessions(s.to)).find((x) => x.id === s.id) : null;
+        if (!s.off) taken.set(slot, s.id); else if (s.to && !old && !free.length) continue;
+        await store.putSession(s.to, s.id, { at: s.at, mins: s.mins, type: s.type, place: s.place, status: s.off ? "cancelled" : "booked", by: old?.by || "coach", slot, changed: Date.now() }, free);
+      }
+      toast("Calendar saved"); location.replace("#/schedule");
+    } catch (e) { $("#ierr").textContent = authError(e); $("#isend").disabled = false; }
+  };
+}
+
+/* ------------------------------------------------------------------ coach: desktop dashboard hand-off
+   The dashboard opens #/import/<base64url JSON>. Nothing is saved until Cayd presses a button here. Workouts
+   keep their dashboard ids, so sending the same week twice updates it instead of doubling it. */
+function readHandoff(b64) {
+  try {
+    const bin = atob(b64.replace(/-/g, "+").replace(/_/g, "/")), d = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+    const str = (v, n) => String(v ?? "").trim().slice(0, n), email = str(d.c?.[1], 120).toLowerCase();
+    if (d.v !== 1 || !/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(email) || !Array.isArray(d.w)) return null;
+    const list = d.w.slice(0, 60).map(([id, date, title, note, ex]) => ({ id: str(id, 40), date: str(date, 10), title: str(title, 120), note: str(note, 600), exercises: (Array.isArray(ex) ? ex : []).slice(0, 40).map(([group, name, rx, rest, notes, video]) => ({ group: str(group, 1).toUpperCase().replace(/[^A-Z]/g, ""), name: str(name, 120), rx: str(rx, 120), rest: String(num(rest) || ""), notes: str(notes, 300), video: safeUrl(video) })).filter((x) => x.name) }));
+    if (!list.length || list.some((w) => !/^[\w-]{6,40}$/.test(w.id) || !/^\d{4}-\d\d-\d\d$/.test(w.date) || !w.title || !w.exercises.length)) return null;
+    return { name: str(d.c[0], 80) || email, email, goal: str(d.c[2], 400), list: list.sort((a, b) => a.date.localeCompare(b.date)) };
+  } catch (e) { return null; }
+}
+async function coachImport(b64, id) {
+  const h = readHandoff(b64);
+  if (!h) { app.innerHTML = `<div class="empty"><p>That dashboard link is incomplete. Go back to the dashboard and press Send again.</p><p style="margin-top:14px"><a class="btn btn-ghost btn-sm" href="#/">Clients</a></p></div>`; return; }
+  const c = await store.getClient(h.email), old = c ? await store.listWorkouts(h.email) : [];
+  if (id !== renderId) return;
+  const has = new Map(old.map((w) => [w.id, w])), n = h.list.length, who = esc(firstName(c?.name || h.name)), s = n > 1 ? "s" : "";
+  app.innerHTML = `
+  <div class="page-head"><div><div class="eyebrow">From your dashboard</div><h1 class="display">${n} workout${s} for ${who}</h1><p class="muted">${esc(h.email)}</p></div></div>
+  ${c ? "" : `<div class="card callout" style="margin:0 0 14px"><b>${who} isn't in the portal yet.</b><p class="small muted">Sending creates the client too. You'll get the invite to text next.</p></div>`}
+  ${h.list.map((w) => `<div class="card"><div class="spread"><b>${esc(w.title)}</b><span class="row" style="gap:6px">${has.has(w.id) ? `<span class="chip">Updates existing</span>` : ""}<span class="chip dark">${esc(fmtLong(w.date))}</span></span></div>${w.note ? `<p class="small" style="margin-top:6px">${esc(w.note)}</p>` : ""}<p class="small muted" style="margin-top:6px">${w.exercises.map((e) => esc(`${e.name} ${e.rx}`.trim())).join(" · ")}</p></div>`).join("")}
+  <div class="err" id="ierr" role="alert" style="margin-top:12px"></div>
+  <div class="savebar"><button class="btn btn-primary" style="flex:1" id="isend" type="button">Send to ${who}</button><button class="btn btn-ghost" id="idraft" type="button">Save as drafts</button></div>`;
+  const go = async (sent) => {
+    $("#isend").disabled = $("#idraft").disabled = true;
+    try {
+      if (!c) await store.saveClient(h.email, { name: h.name, email: h.email, goal: h.goal, startDate: h.list[0].date, created: Date.now(), program: { title: "", notes: [], weeks: blankWeeks() } });
+      for (const { id: wid, ...w } of h.list) await store.saveWorkout(h.email, wid, { ...w, sent: sent || !!has.get(wid)?.sent, created: has.get(wid)?.created || Date.now() });
+      toast(sent ? "Sent" : "Saved as drafts"); location.replace(`#/c/${encodeURIComponent(h.email)}/${c ? "calendar" : "profile"}`);
+    } catch (e) { $("#ierr").textContent = authError(e); $("#isend").disabled = $("#idraft").disabled = false; }
+  };
+  $("#isend").onclick = () => go(true); $("#idraft").onclick = () => go(false);
+}
+// The other direction: clients, workouts and what got done, as text to paste into the dashboard.
+async function copyForDashboard(clients) {
+  const from = addDays(today(), -60), tz = (await store.getBooking().catch(() => null))?.tz || myTz();
+  return JSON.stringify({ xz: 1, at: Date.now(), clients: await Promise.all(clients.map(async (c) => {
+    const [wos, logs, ses] = await Promise.all([store.listWorkouts(c.id), store.listLogs(c.id), store.listSessions(c.id).catch(() => [])]);
+    return { name: c.name || c.id, email: c.id, goal: c.goal || "", sessions: ses.map((s) => { const w = wall(s.at, tz); return { id: s.id, date: w.date, start: w.time, mins: s.mins, type: s.type || "", place: s.place || "", status: s.status, by: s.by || "" }; }).filter((s) => s.date >= from), workouts: wos.filter((w) => w.date >= from).map((w) => ({ id: w.id, date: w.date, title: w.title, note: w.note || "", exercises: w.exercises, sent: !!w.sent })),
+      results: logs.filter((l) => l.date >= from).map((l) => ({ wid: l.wid || "", date: l.date, title: l.dayName || "", feel: l.feel || "", notes: l.notes || "", entries: (l.entries || []).map((e) => ({ name: e.name, sets: (e.sets || []).map((x) => ({ load: x.load || "", reps: x.reps || "", rpe: x.rpe || "" })) })) })) };
+  })) });
 }
 
 /* ------------------------------------------------------------------ demo data */
@@ -1140,5 +1490,6 @@ async function seedDemo() {
   await store.addMessage("jordan@example.com", "client", "Knee felt way better on the lunges this week.");
   await store.addMessage("jordan@example.com", "coach", "Love it. We'll add a little load Thursday. Keep the shin vertical.");
   await store.updateIntake("demo1", { name: "Riley Test", email: "riley@example.com", phone: "", goals: "Build strength, Run faster or farther", parqYes: false, status: "new", created: Date.now(), summary: "Name: Riley Test\nEmail: riley@example.com\nGoals: Build strength, Run faster or farther\n12-week win: Run a 5K without walking.\nDays per week: 4\nTrains at: Commercial gym" });
+  await store.saveBooking({ ...BK0(), on: true, place: "Main gym" });
   store.markSeeded();
 }

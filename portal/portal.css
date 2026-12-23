@@ -230,3 +230,19 @@ body{background:linear-gradient(rgba(0,229,255,.045) 1px,transparent 1px) 0 0/10
 @media (max-width:620px){.bxf{grid-template-columns:1.5fr 1fr;grid-template-areas:"n n" "r t" "o o" "v v"}}
 input[type=date]{color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* sign-in, home screen card, QR */
+.btn-google{background:#fff;color:#1f1f1f}.btn-google:hover{background:#ececec}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--muted);font-size:.82rem}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.auth .btn-block,.auth .in{min-height:50px}.auth .switch{line-height:2.2}
+.pwrow{display:flex!important;position:relative;margin:0!important}.pwrow .in{padding-right:68px}.pwrow button{position:absolute;right:4px;top:3px;height:44px;padding:0 14px;background:none;border:0;color:var(--cy);font-weight:700;cursor:pointer}
+.install{display:flex;gap:14px;align-items:flex-start;margin-top:14px;border-color:var(--cy)}.install img{border-radius:12px;flex:none}.install>div{flex:1;min-width:0}.install svg{vertical-align:-2px}.install .btn{margin-top:10px}
+.qr{background:#fff;color:#0A0B12;padding:20px;border-radius:var(--r);width:min(92vw,400px);text-align:center;cursor:default}.qr svg{display:block;width:100%;height:auto}.qr .btn{background:#0A0B12;color:#fff}
+
+/* booking */
+.booked{border-left:4px solid var(--cy)}.booked a{color:var(--cy)}
+.bdays button{min-width:68px;min-height:72px;color:var(--ink-2);line-height:1.25}.bdays b{display:block;font-size:1.25rem}.bdays small{font-size:.72rem;font-weight:600;color:var(--muted)}.bdays .on small{color:inherit}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.slots button{min-height:48px;background:var(--paper);border:1px solid var(--line);border-radius:4px;font-weight:700;cursor:pointer}.slots button:hover{border-color:var(--cy)}.slots .on{background:var(--cy);color:#00161A;border-color:transparent}
+.hoursgrid{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:8px 16px;align-items:center}.hr{display:flex;align-items:center;gap:8px;font-size:.84rem;color:var(--muted)}.hr .in{color:var(--ink);min-width:0;padding:9px 8px}
+@media (max-width:700px){.hoursgrid{grid-template-columns:minmax(0,1fr)}.hoursgrid b{margin-top:8px}}
+@media (max-width:400px){#tabbar a{font-size:.66rem;letter-spacing:.02em}}
