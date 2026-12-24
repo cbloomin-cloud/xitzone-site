@@ -1,6 +1,6 @@
 // Xitzone coaching portal: one coach (Cayd), a handful of online clients.
-import { createStore } from "./store.js?v=6";
-import { TEMPLATES, WARMUP, COOLDOWN } from "./templates.js";
+import { createStore } from "./store.js?v=8";
+import { TEMPLATES, WARMUP, COOLDOWN } from "./templates.js?v=2";
 import { COACH_EMAIL, SITE_URL } from "./config.js";
 import { VERSION, fullText } from "../waiver/text.js";
 import { printCopy, signedAt } from "../waiver/copy.js";
@@ -54,9 +54,11 @@ function weekInfo(c) {
   if (!c?.startDate) return { w: 1, before: false, done: false, day: 0 };
   const d = daysBetween(c.startDate, today());
   if (d < 0) return { w: 1, before: true, until: -d, done: false, day: 0 };
-  return { w: Math.min(8, Math.floor(d / 7) + 1), before: false, done: d >= 56, day: d };
+  const n = weekCount(c);
+  return { w: Math.min(n, Math.floor(d / 7) + 1), before: false, done: d >= n * 7, day: d };
 }
 const programWeeks = (c) => c?.program?.weeks || [];
+const weekCount = (c) => programWeeks(c).length || 8;
 
 // Emails go through an outside service, so they only say who did what. The details stay behind the login.
 const ping = (what) => store.notify(`${me?.name ? firstName(me.name) : "A client"} ${what}`, ["Open the portal to see it:", SITE_URL]);
@@ -81,11 +83,18 @@ window.addEventListener("beforeunload", (e) => { if (guard && guard()) { e.preve
   if (store.mode === "demo") {
     $("#demo-band").hidden = false;
     $("#demo-reset").onclick = (e) => { e.preventDefault(); localStorage.removeItem("xz_portal_demo_v1"); sessionStorage.clear(); location.reload(); };
-    if (!store.seeded) await seedDemo();
+    await loadTemplates(); if (!store.seeded) await seedDemo();
   }
   if (store.isLink(location.href)) await finishLink(location.href);
   store.onAuth(async (u) => { user = u; me = null; if (u && /^#\/?join(\/|$)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); await render(); });
 })();
+
+// The full programs live in the database, not in the site's public files.
+async function loadTemplates() {
+  if (TEMPLATES.length) return;
+  const seen = new Set(); for (const { id, slug, ...t } of await store.listTemplates()) { const k = slug || id; if (!seen.has(k)) { seen.add(k); TEMPLATES.push({ ...t, id: k }); } }
+  TEMPLATES.sort((a, b) => a.title.localeCompare(b.title));
+}
 
 /* ------------------------------------------------------------------ router */
 async function render() {
@@ -100,6 +109,7 @@ async function render() {
   try {
     if (user.isCoach) {
       document.body.classList.add("coach");
+      await loadTemplates().catch((e) => console.warn("programs", e)); if (id !== renderId) return;
       nav([["#/", "Clients", !parts[0] || parts[0] === "c"], ["#/schedule", "Schedule", parts[0] === "schedule"], ["#/signups", "Sign-ups", parts[0] === "signups"], ["#/library", "Library", parts[0] === "library"]], true);
       if (parts[0] === "schedule") return await coachSchedule(id);
       if (parts[0] === "importcal") return await coachImportCal(parts[1] || "", id);
@@ -358,16 +368,16 @@ async function clientHome(id) {
   const nextCiDate = lastCi ? addDays(lastCi.date, 30) : today();
 
   let heroBody;
-  if (!weeks.length) heroBody = `<h2>Your program is on the way</h2><p>Cayd is building your 8 weeks. You'll see it here as soon as it's ready.</p>`;
+  if (!weeks.length) heroBody = `<h2>Your program is on the way</h2><p>Cayd is building it. You'll see it here as soon as it's ready.</p>`;
   else if (wi.before) heroBody = `<h2>Starts ${esc(fmtLong(me.startDate))}</h2><p>${wi.until} day${wi.until === 1 ? "" : "s"} to go. Look over week 1 so you know what's coming.</p><a class="btn btn-primary" href="#/week/1">Preview week 1</a>`;
-  else if (wi.done) heroBody = `<h2>8 weeks complete</h2><p>You finished the block. Do your check-in so Cayd can plan what's next.</p><a class="btn btn-primary" href="#/checkin">Do your check-in</a>`;
-  else if (nextIdx === -1) heroBody = `<h2>Week ${wi.w} done</h2><p>Every session this week is logged. Recover well; week ${Math.min(8, wi.w + 1)} is next.</p><a class="btn btn-primary" href="#/week/${wi.w}">Review the week</a>`;
+  else if (wi.done) heroBody = `<h2>${weeks.length} weeks complete</h2><p>You finished the block. Do your check-in so Cayd can plan what's next.</p><a class="btn btn-primary" href="#/checkin">Do your check-in</a>`;
+  else if (nextIdx === -1) heroBody = `<h2>Week ${wi.w} done</h2><p>Every session this week is logged. Recover well${wi.w < weeks.length ? `; week ${wi.w + 1} is next` : ""}.</p><a class="btn btn-primary" href="#/week/${wi.w}">Review the week</a>`;
   else heroBody = `<h2>${esc(wk.days[nextIdx].name)}</h2><p>${esc(wk.days[nextIdx].exercises.length)} exercises${wk.days[nextIdx].note ? " · " + esc(wk.days[nextIdx].note) : ""}</p><a class="btn btn-primary" href="#/s/${wi.w}/${nextIdx}">Start session</a>`;
 
   app.innerHTML = `
   <div class="page-head"><div><div class="eyebrow">${esc(me.program?.title || "Your program")}</div><h1 class="display">Hey ${esc(firstName(me.name))}</h1></div></div>
   <div class="hero">
-    <div class="eyebrow">${wi.before ? "Coming up" : `Week ${wi.w} of 8 · next session`}</div>
+    <div class="eyebrow">${wi.before ? "Coming up" : `Week ${wi.w} of ${weeks.length || 8} · next session`}</div>
     ${heroBody}
     ${weeks.length ? `<div class="meter" title="${totalDone} of ${totalPlanned} sessions"><i style="width:${totalPlanned ? Math.round((totalDone / totalPlanned) * 100) : 0}%"></i></div><p class="small" style="margin-top:8px">${totalDone} of ${totalPlanned} sessions logged</p>` : ""}
   </div>
@@ -375,13 +385,13 @@ async function clientHome(id) {
   ${weeks.length ? `
   <div class="spread" style="margin:26px 0 10px"><h2 class="display" style="font-size:1.6rem">This week</h2><span class="chip">${weekDone} / ${wk.days.length} done</span></div>
   ${sessionList(wi.w, wk, doneSet)}
-  <div style="margin-top:22px"><div class="eyebrow" style="margin-bottom:8px">All weeks</div>${weekStrip(wi.w, wi.w, (n) => `#/week/${n}`)}</div>` : ""}
+  <div style="margin-top:22px"><div class="eyebrow" style="margin-bottom:8px">All weeks</div>${weekStrip(wi.w, wi.w, (n) => `#/week/${n}`, weeks.length)}</div>` : ""}
   ${me.goal ? `<div class="card" style="margin-top:22px"><div class="eyebrow">Your goal</div><p style="margin-top:6px">${esc(me.goal)}</p></div>` : ""}
   ${lastCi?.coachReply ? `<div class="card"><div class="eyebrow">Latest from Cayd</div><p style="margin-top:6px;white-space:pre-wrap">${esc(lastCi.coachReply)}</p></div>` : !ciDue && lastCi ? `<p class="small muted" style="margin-top:18px">Next check-in around ${esc(fmt(nextCiDate))}.</p>` : ""}`;
 }
 
-function weekStrip(active, now, href) {
-  return `<div class="weeks">${Array.from({ length: 8 }, (_, i) => i + 1).map((n) => `<a href="${href(n)}" class="${n === active ? "on" : ""} ${n === now ? "now" : ""}">W${n}</a>`).join("")}</div>`;
+function weekStrip(active, now, href, n = 8) {
+  return `<div class="weeks">${Array.from({ length: n }, (_, i) => i + 1).map((n) => `<a href="${href(n)}" class="${n === active ? "on" : ""} ${n === now ? "now" : ""}">W${n}</a>`).join("")}</div>`;
 }
 function sessionList(w, wk, doneSet) {
   if (!wk.days.length) return `<div class="empty">No sessions set for this week.</div>`;
@@ -398,7 +408,7 @@ async function clientWeek(w) {
   const doneSet = new Set(logs.filter((l) => l.done !== false && !l.wid).map((l) => `${l.week}-${l.day}`));
   app.innerHTML = `
   <div class="page-head"><div><div class="eyebrow">${esc(me.program?.title || "")}</div><h1 class="display">Week ${w}</h1></div><a class="btn btn-quiet" href="#/">‹ Today</a></div>
-  ${weekStrip(w, weekInfo(me).w, (n) => `#/week/${n}`)}
+  ${weekStrip(w, weekInfo(me).w, (n) => `#/week/${n}`, weekCount(me))}
   ${wk.note ? `<div class="card" style="margin-top:14px"><div class="eyebrow">This week</div><p class="small" style="margin-top:6px">${esc(wk.note)}</p></div>` : ""}
   <div style="margin-top:14px">${sessionList(w, wk, doneSet)}</div>
   ${me.program?.notes?.length ? `<div class="card" style="margin-top:22px"><div class="eyebrow">Coach's notes</div><ul style="margin:8px 0 0 18px">${me.program.notes.map((n) => `<li class="small" style="margin:4px 0">${esc(n)}</li>`).join("")}</ul></div>` : ""}`;
@@ -622,7 +632,7 @@ function trainingHome(logs, checkins, workouts, msgs) {
   <div class="spread sec"><h2 class="display">This week</h2><a class="btn btn-quiet btn-sm" href="#/cal">Full calendar ›</a></div>
   ${week.length ? week.map((w) => woRow(w, logFor(logs, w), `#/w/${w.id}`)).join("") : `<div class="card empty">Nothing on the calendar this week.</div>`}
   ${me.goal ? `<div class="card" style="margin-top:22px"><div class="eyebrow">Your goal</div><p style="margin-top:6px">${esc(me.goal)}</p></div>` : ""}
-  ${programWeeks(me).some((w) => w.days.length) ? `<p class="small" style="margin-top:18px"><a href="#/week/${weekInfo(me).w}">See your 8-week plan ›</a></p>` : ""}`;
+  ${programWeeks(me).some((w) => w.days.length) ? `<p class="small" style="margin-top:18px"><a href="#/week/${weekInfo(me).w}">See your full plan ›</a></p>` : ""}`;
 }
 async function clientCalendar(off, id) {
   const [logs, workouts] = await Promise.all([store.listLogs(user.email), store.listWorkouts(user.email, true)]);
@@ -677,7 +687,7 @@ async function coachCalendar(c, pane, id, offArg) {
   <form class="card" id="planf" hidden style="margin-bottom:14px"><h2>Put a whole program on the calendar</h2><div class="grid g3">
     <label class="f"><span>Program</span><select class="in" name="src">${programWeeks(c).some((w) => w.days.length) ? `<option value="mine">${esc(c.program.title || "This client's plan")} (their plan)</option>` : ""}${TEMPLATES.map((t) => `<option value="${t.id}">${esc(t.title)}</option>`).join("")}</select></label>
     <label class="f"><span>Week 1 starts (Monday)</span><input class="in" type="date" name="start" value="${mondayOf(today()) >= today() ? today() : nextMonday()}"></label>
-    <label class="f"><span>Weeks to schedule</span><select class="in" name="n">${[1, 2, 4, 8].map((n) => `<option ${n === 2 ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+    <label class="f"><span>Weeks to schedule</span><select class="in" name="n">${[1, 2, 4, 8, 12].map((n) => `<option ${n === 2 ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
     <div class="f"><b class="small">Training days</b><div class="row dow" style="margin:8px 0 14px">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d, i) => `<label class="pill"><input type="checkbox" name="d" value="${i}" ${[0, 1, 3, 4].includes(i) ? "checked" : ""}><span>${d}</span></label>`).join("")}</div></div>
     <div class="err" id="planerr"></div><div class="row"><button class="btn btn-dark" type="submit">Add as drafts</button><span class="small muted">They stay hidden until you send them.</span></div></form>
   <div class="cal"><div class="calh">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => `<span>${d}</span>`).join("")}</div>
@@ -801,13 +811,17 @@ function sentScreen(c, w, more) {
 
 /* ------------------------------------------------------------------ coach: sign-ups from the homepage wizard */
 async function coachSignups(id) {
-  const [list, clients, waivers] = await Promise.all([store.listIntakes(), store.listClients(), store.listWaivers().catch(() => null)]);
+  const [list, clients, waivers, leads] = await Promise.all([store.listIntakes(), store.listClients(), store.listWaivers().catch(() => null), store.listLeads().catch(() => null)]);
   if (id !== renderId) return;
   const has = new Set(clients.map((c) => c.id)), open = list.filter((x) => x.status !== "archived");
   app.innerHTML = `<div class="page-head"><div><div class="eyebrow">Train with Cayd</div><h1 class="display">Sign-ups</h1></div></div>
   ${open.length ? open.map((x) => { const mail = String(x.email || "").toLowerCase(), isC = has.has(mail); return `<div class="card" data-in="${esc(x.id)}"><div class="spread"><div><b>${esc(x.name)}</b> <span class="small muted">${esc(mail)}${x.phone ? " · " + esc(x.phone) : ""}</span></div><div class="row" style="gap:6px">${x.parqYes ? `<span class="chip warn">Health check: yes</span>` : ""}${isC ? `<span class="chip ok">Client</span>` : `<span class="chip">New</span>`}${x.created ? `<span class="chip dark">${esc(fmt(iso(new Date(x.created))))}</span>` : ""}</div></div>
     <p class="small" style="margin-top:8px"><b>Goals:</b> ${esc(x.goals)}</p><details style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:700">Read all answers</summary><p class="small" style="white-space:pre-wrap;margin-top:8px">${esc(x.summary)}</p></details>
     <div class="row" style="margin-top:12px">${isC ? `<a class="btn btn-dark btn-sm" href="#/c/${encodeURIComponent(mail)}/calendar">Open client</a>` : `<button class="btn btn-primary btn-sm" data-mk="${esc(x.id)}" type="button">Make client</button>`}<button class="btn btn-quiet btn-sm" data-ar="${esc(x.id)}" type="button">Archive</button></div></div>`; }).join("") : `<div class="card empty"><p><b>No sign-ups waiting.</b></p><p class="small">When someone finishes Train with Cayd on your homepage, they show up here.</p></div>`}`;
+  // People who opened a free week 1.
+  const pname = (s) => TEMPLATES.find((t) => t.id === s)?.title || s, mails = [...new Set((leads || []).map((x) => x.email))];
+  app.insertAdjacentHTML("beforeend", `<h2 class="display sec">Free week downloads</h2>${!leads ? `<div class="card empty"><p>Couldn't load these. Refresh to try again.</p></div>` : leads.length ? `<div class="card"><div class="spread"><p class="small"><b>${mails.length}</b> ${mails.length === 1 ? "person" : "people"} so far. All agreed to the waiver.</p><button class="btn btn-primary btn-sm" id="lmails" type="button">Copy all emails</button></div><table class="tbl"><tbody>${leads.map((x) => `<tr><td><b>${esc(x.name)}</b><div class="small muted">${esc(x.email)}${x.phone ? " · " + esc(x.phone) : ""}</div></td><td class="small">${esc(pname(x.program))}<div class="muted">${esc(fmt(iso(new Date(x.created))))}</div></td></tr>`).join("")}</tbody></table></div>` : `<div class="card empty"><p>No downloads yet.</p></div>`}`);
+  if ($("#lmails")) $("#lmails").onclick = async () => { try { await navigator.clipboard.writeText(mails.join(", ")); toast("Emails copied. Paste them in BCC."); } catch (e) { toast("Couldn't copy. Select the text instead."); } };
   // Signed waivers. They can't be edited, and one whose wording was changed before sending gets flagged.
   app.insertAdjacentHTML("beforeend", `<h2 class="display sec">Signed waivers</h2><div class="card"><p class="small">Text this link to a client. They read it, sign with a finger and it shows up here.</p><div class="row" style="margin-top:12px"><button class="btn btn-primary btn-sm" id="wcopy" type="button">Copy text and link</button><a class="btn btn-quiet btn-sm" href="${WAIVER_URL}" target="_blank" rel="noopener">Open the page</a></div></div>
   ${!waivers ? `<div class="card empty"><p>Couldn't load the signed waivers. Refresh to try again.</p></div>` : waivers.length ? waivers.map((w, i) => `<div class="card"><div class="spread"><div><b>${esc(w.name)}</b> <span class="small muted">${esc(w.email)}</span>${w.child ? `<div class="small">For ${esc(w.child)} (under 18)</div>` : ""}<div class="small muted">Signed ${esc(signedAt(w.created))}</div></div><div class="row" style="gap:6px">${w.version !== VERSION ? `<span class="chip">Version ${esc(w.version)}</span>` : w.text !== fullText() ? `<span class="chip warn">Wording was changed</span>` : ""}<button class="btn btn-dark btn-sm" data-wv="${i}" type="button">Open or print</button></div></div></div>`).join("") : `<div class="card empty"><p>No signed waivers yet.</p></div>`}`);
@@ -1078,7 +1092,7 @@ async function coachClient(email, tab, id, arg) {
   if (id !== renderId) return;
   if (!c) { app.innerHTML = `<div class="empty">Client not found. <a href="#/">Back to clients</a></div>`; return; }
   const wi = weekInfo(c);
-  const T = [["calendar", "Calendar"], ["messages", "Messages"], ["sessions", "Results"], ["program", "8-week plan"], ["checkins", "Check-ins"], ["progress", "Progress"], ["profile", "Profile & invite"]];
+  const T = [["calendar", "Calendar"], ["messages", "Messages"], ["sessions", "Results"], ["program", "Full plan"], ["checkins", "Check-ins"], ["progress", "Progress"], ["profile", "Profile & invite"]];
   app.innerHTML = `
   <div class="page-head"><div><a class="btn btn-quiet btn-sm" href="#/" style="margin-left:-12px">‹ Clients</a><h1 class="display">${esc(c.name || c.id)}</h1>
     <div class="small muted">${esc(c.id)} · ${wi.before ? `starts ${esc(fmtLong(c.startDate))}` : `since ${esc(fmt(c.startDate))}`}${c.goal ? ` · ${esc(c.goal)}` : ""}</div></div></div>
@@ -1110,10 +1124,10 @@ function programEditor(c, pane) {
       </div>
       <label class="f" style="margin:0"><span>Coach's notes (one per line, shown to the client)</span><textarea class="in" data-p="notes">${esc((prog.notes || []).join("\n"))}</textarea></label>
     </div>
-    <div class="spread" style="margin:20px 0 10px">${weekStrip(w + 1, weekInfo(c).w, () => "#").replace(/href="#"/g, 'href="#" data-a="wk"')}</div>
+    <div class="spread" style="margin:20px 0 10px">${weekStrip(w + 1, weekInfo(c).w, () => "#", prog.weeks.length).replace(/href="#"/g, 'href="#" data-a="wk"')}</div>
     <div class="card">
       <div class="spread"><h2 style="margin:0">Week ${w + 1}</h2><div class="row" style="gap:6px">
-        ${w < 7 ? `<button class="btn btn-quiet btn-sm" type="button" data-a="copy">Copy to weeks ${w + 2}-8</button>` : ""}
+        ${w < prog.weeks.length - 1 ? `<button class="btn btn-quiet btn-sm" type="button" data-a="copy">Copy to weeks ${w + 2}-${prog.weeks.length}</button>` : ""}
         ${w > 0 ? `<button class="btn btn-quiet btn-sm" type="button" data-a="pull">Copy from week ${w}</button>` : ""}
       </div></div>
       <label class="f" style="margin:10px 0 0"><span>Week focus (shown to the client)</span><input class="in" data-p="note" value="${esc(wk.note || "")}"></label>
@@ -1163,10 +1177,11 @@ function programEditor(c, pane) {
     dirty = true;
     if (a === "tpl") {
       const t = TEMPLATES.find((x) => x.id === $("#tplsel", pane).value); if (!t) return;
-      if (!confirm(`Replace all 8 weeks with ${t.title}? Save afterwards to keep it.`)) return;
+      if (!confirm(`Replace the whole plan with ${t.title}? Save afterwards to keep it.`)) return;
       Object.assign(prog, { title: t.title, templateId: t.id, notes: clone(t.notes), weeks: clone(t.weeks) });
+      w = Math.min(w, prog.weeks.length - 1);
     }
-    if (a === "copy" && confirm(`Copy week ${w + 1}'s sessions over weeks ${w + 2}-8?`)) for (let k = w + 1; k < 8; k++) prog.weeks[k].days = clone(wk.days);
+    if (a === "copy" && confirm(`Copy week ${w + 1}'s sessions over weeks ${w + 2}-${prog.weeks.length}?`)) for (let k = w + 1; k < prog.weeks.length; k++) prog.weeks[k].days = clone(wk.days);
     if (a === "pull") wk.days = clone(prog.weeks[w - 1].days);
     if (a === "addd") wk.days.push({ name: `Day ${wk.days.length + 1}`, note: "", exercises: [{ name: "", rx: "", notes: "" }] });
     if (a === "deld" && confirm(`Delete ${wk.days[i].name || "this day"}?`)) wk.days.splice(i, 1);

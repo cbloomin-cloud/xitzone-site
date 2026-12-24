@@ -119,6 +119,9 @@ async function firebaseStore() {
     listIntakes: async () => (await all(F.collection(db, "intakes"))).map((x) => ({ ...x, created: x.created?.toMillis ? x.created.toMillis() : x.created || 0 })).sort((a, b) => b.created - a.created),
     updateIntake: (id, data) => F.updateDoc(F.doc(db, "intakes", id), data),
     listWaivers: async () => (await all(F.collection(db, "waivers"))).map((x) => ({ ...x, created: x.created?.toMillis ? x.created.toMillis() : 0 })).sort((a, b) => b.created - a.created),
+    listLeads: async () => (await all(F.collection(db, "leads"))).map((x) => ({ ...x, created: x.created?.toMillis ? x.created.toMillis() : 0 })).sort((a, b) => b.created - a.created),
+    // The full 12-week programs. Only Cayd can list them.
+    listTemplates: () => all(F.collection(db, "fullprograms")),
     // Coach-only library (saved workouts, demo videos). Lives beside the private notes.
     async getLibrary() { const s = await F.getDoc(F.doc(db, "private", "_library")); return s.exists() ? s.data() : {}; },
     saveLibrary: (data) => F.setDoc(F.doc(db, "private", "_library"), data),
@@ -144,7 +147,7 @@ function demoStore() {
   let db;
   try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   if (!db) db = { clients: {}, logs: {}, checkins: {}, private: {}, seeded: false };
-  for (const b of ["workouts", "messages", "intakes", "sessions", "busy", "photos", "waivers"]) db[b] ||= {};
+  for (const b of ["workouts", "messages", "intakes", "sessions", "busy", "photos", "waivers", "leads"]) db[b] ||= {};
   let watchers = [];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
   const uid = () => Math.random().toString(36).slice(2, 10);
@@ -205,6 +208,8 @@ function demoStore() {
 
     async listIntakes() { return Object.entries(db.intakes).map(([id, v]) => ({ id, ...v })).sort((a, b) => b.created - a.created); },
     async updateIntake(id, data) { db.intakes[id] = { ...(db.intakes[id] || {}), ...data }; save(); },
+    async listLeads() { return Object.entries(db.leads).map(([id, v]) => ({ ...v, id })).sort((a, b) => b.created - a.created); },
+    async listTemplates() { const { TEASERS } = await import("../programs/teasers.js?v=2"); return TEASERS.map((t) => ({ ...t, weeks: Array.from({ length: 12 }, () => t.weeks[0]) })); }, // demo repeats week 1
     async listWaivers() { return Object.entries(db.waivers).map(([id, v]) => ({ ...v, id })).sort((a, b) => b.created - a.created); },
     async getLibrary() { return JSON.parse(JSON.stringify(db.private._library || {})); },
     async saveLibrary(data) { db.private._library = JSON.parse(JSON.stringify(data)); save(); },
