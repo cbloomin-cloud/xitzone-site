@@ -1,0 +1,14 @@
+/* The 32-second program video. Nothing loads or plays until someone taps it. */
+.film{position:relative;margin:34px 0 0;aspect-ratio:16/9;background:#150B2E;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(27,25,23,.2)}
+.film video,.film .fposter,.film img{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;padding:0;object-fit:cover}
+.film .fposter{background:none;cursor:pointer;font-family:inherit}
+.film .fgo{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;background:#B8432A;color:#fff;font-weight:700;font-size:16px;line-height:1;padding:13px 20px;border-radius:999px}
+.film .fgo::before{content:"";border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#fff}
+.film .fposter:hover .fgo{background:#141414}
+.film .fposter:focus-visible{outline:4px solid #F2C14E;outline-offset:-6px;border-radius:14px}
+.film [hidden]{display:none}
+@media (min-width:960px){
+  .p-hero .has-film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 48px;align-items:center}
+  .has-film .film{margin:0}
+}
+@media (max-width:480px){.film .fgo{font-size:14px;padding:10px 15px;left:10px;bottom:10px}}
