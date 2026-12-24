@@ -506,6 +506,7 @@ details.warm li{margin:3px 0 3px 18px}
 .cobar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 24px;background:#1B1917;color:#fff}.cobar p{display:flex;align-items:baseline;gap:10px;font-size:16px;line-height:1.25}.cobar b{font-size:36px;line-height:1}
 @container (max-width:700px){.cohero img{height:520px;object-position:58% 0}.cohero:after{background:linear-gradient(0deg,rgba(12,10,9,.94) 20%,rgba(12,10,9,.55) 52%,rgba(12,10,9,0) 78%)}.cohero>div{left:20px;right:20px;bottom:24px}.cohero h2{font-size:46px}.co h3{padding:30px 20px 14px;font-size:30px}.coget{grid-template-columns:1fr;padding:0 20px}.pic{height:210px}.cohow{grid-template-columns:1fr 1fr;padding:0 20px}.cofaq{grid-template-columns:1fr;padding:32px 20px 0;gap:18px}.cofaq img{height:220px}.cofound{margin:20px 20px 28px}.coref{padding:12px 20px;font-size:16px}}
 @media (max-width:720px){.cobar{padding:10px 14px}.cobar p{display:block;font-size:13.5px}.cobar b{display:block;font-size:28px}.cobar .cogo{padding:16px 22px;font-size:17px}}
+@media (max-width:640px){body:has(.win[data-id=agent].active:not([hidden])) :is(#clip,#clipbub){display:none!important}}
 body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[data-id=macro],[data-id=lab],[data-id=score],[data-id=build],[data-id=engine],[data-id=race],[data-id=kitchen],[data-id=gyms],[data-id=fix],[data-id=reset],[data-id=gear]):not([hidden])) #clip:not(.talk){display:none}
 .journey{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);background:#1B1917;color:#CFC8BC;font-size:13px}.journey li{padding:9px 6px;text-align:center}.journey li.on{background:#C2451F;color:#fff;font-weight:700}
 /* sign-up questions, bigger */
@@ -1825,16 +1826,18 @@ function reply(a, via = asker) {
 const guideP = import("./lab/guide.js?v=3").then((m) => (guide = m.init({ openWin: (id) => openWin(id, { quiet: true }), openProgram, go: openLabApp, gear: (k) => { openWin("gear", { quiet: true }); loadGear().then((x) => x.pick(k)).catch(() => {}); }, pickProgram, reply: (a) => reply(a), coach: COACH_PRICE, warp: WARP.PRICE }))).catch((e) => { console.warn("guide", e); return null; });
 /* Web search for questions the site can't answer itself. Off until ASK_URL holds the address of tools/ask-worker.js. Only the typed question is sent. */
 const ASK_URL = "";
+/* Opens a normal Google search in a new tab. Nothing is sent until the person taps it. */
+const googleIt = (q) => ["Search Google", () => window.open("https://www.google.com/search?q=" + encodeURIComponent(q.trim().slice(0, 200)), "_blank", "noopener")];
 async function webAsk(q) {
   say("Let me look that up...");
   try {
     const r = await fetch(ASK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: q.slice(0, 300) }) }), a = await r.json();
-    if (r.status === 429) return say("I've hit my search limit for today. Try again tomorrow, or ask Cayd.", [["Message Cayd", () => openWin("contact")]]);
+    if (r.status === 429) return say("I've hit my search limit for today. Google can take this one, or ask Cayd.", [googleIt(q), ["Message Cayd", () => openWin("contact")]]);
     if (!r.ok) throw new Error(a.error);
     await say(a.text); const d = add("task", "Sources: ");
     (a.sources || []).forEach((x) => { const l = document.createElement("a"); l.href = x.url; l.target = "_blank"; l.rel = "noopener nofollow"; l.textContent = x.title; l.style.cssText = "color:inherit;display:block;text-decoration:underline;margin-top:4px"; d.append(l); });
-    add("task", "AI answer from the web. It can be wrong, and it isn't medical advice.");
-  } catch (e) { console.warn("ask", e); say("Search isn't working right now. Cayd can answer that one.", [["Message Cayd", () => openWin("contact")]]); }
+    add("task", "AI answer from the web. It can be wrong, and it isn't medical advice."); say("Want to dig deeper?", [googleIt(q)]);
+  } catch (e) { console.warn("ask", e); say("I couldn't look that up. Try Google, or ask Cayd.", [googleIt(q), ["Message Cayd", () => openWin("contact")]]); }
 }
 const gymChips = () => Object.entries(GYMS).filter(([k]) => k !== "all").map(([k, v]) => [v, () => runMatch(k)]);
 function greet() {
@@ -1878,7 +1881,7 @@ const INTENTS = [
   [/warp|neuro|brain|nervous|vestibular/, () => { openWin("warp"); say(`WARP is open. It is 6 weeks of private training with a check-in every 2 weeks, for one payment of ${WARP.PRICE}.`); }],
   [/journal|blog|read|post|article|design/, () => { openWin("journal"); say("Journal's open."); }],
   [/youtube|video|watch|weekly rep|channel/, () => { openWin("watch"); say("Now playing The Weekly Rep."); }],
-  [/about|who|cayd|caydrick|bio|coach\b|photo|picture/, () => { openWin("about"); say("Here's Cayd. Photos are in the viewer on the left."); }],
+  [/^about( (you|me|us|cayd))?$|about (cayd|the coach|xitzone)|who('s| is| are| made| runs| built) (cayd|caydrick|you|this|the coach|behind)|\bcayd|\bbio\b|coach\b|photo|picture/, () => { openWin("about"); say("Here's Cayd. Photos are in the viewer on the left."); }],
   [/price|pricing|cost|how much|coaching|personal train|train with|coach me|work with cayd|sign me up/, () => { openWin("coach"); say(`Online coaching with Cayd is ${COACH_PRICE} a month, cancel anytime. I opened the sign-up so you can see what you get. The 12-week programs are ${PRICE} each.`); }],
   [/contact|email|hire|talk|message|reach/, () => { openWin("contact"); say("Message window's open. Pricing and coaching questions go straight to Cayd."); }],
   [/\b(theme|themes|wallpaper|dark mode|display settings)\b/, () => { openWin("display"); say("Display Properties is open. Pick your vibe."); }],
@@ -1892,14 +1895,16 @@ const INTENTS = [
   [/login|portal|client|sign in/, () => { say("Taking you to the client portal..."); setTimeout(() => (location.href = "portal/"), 700); }],
   [/comfort/, () => { openWin("trash"); say("Your comfort zone is in the bin. Empty it."); }],
   [/^(hi|hey|hello|yo|sup)\b/, () => say("Hey. Where do you train?", gymChips())],
-  [/help|what can|menu|\?$/, menu],
+  [/^help|help me$|what can (you|i)|\bmenu\b/, menu],
 ];
 function handle(raw) {
   const t = raw.toLowerCase().trim();
   if (!t) return;
+  const g = raw.trim().match(/^(?:search google for|search google|google)\s+(.+)/i);
+  if (g) return say("Tap below and I'll take it to Google.", [googleIt(g[1])]);
   const smart = guide?.answer(raw);
   if (smart) return reply(smart, "agent");
-  if (/program|workout|plan|free|train|lift|run/.test(t) || GYM_WORDS.some(([r]) => r.test(t))) {
+  if (/program|workout|free/.test(t) || (/plan|train|lift|run/.test(t) && !/^(what|why|how|who|when|where|which|is|are|does|do|did|can|should|will)\b/.test(t)) || GYM_WORDS.some(([r]) => r.test(t))) {
     const hit = GYM_WORDS.find(([r]) => r.test(t));
     if (hit) return runMatch(hit[1]);
     return say("Sure. Where do you train?", gymChips());
@@ -1907,7 +1912,7 @@ function handle(raw) {
   const it = INTENTS.find(([r]) => r.test(t));
   if (it) return it[1]();
   if (ASK_URL && t.split(" ").length > 1) return webAsk(raw);
-  say("I don't have a good answer for that one. Cayd might, or try one of these:", [["What should I do first?", () => reply(guide?.next(), "agent")], ["Message Cayd", () => openWin("contact")], ["Show everything", menu]]);
+  say("I don't have a good answer for that one. Google might, or you can ask Cayd.", [googleIt(raw), ["What should I do first?", () => reply(guide?.next(), "agent")], ["Message Cayd", () => openWin("contact")], ["Show everything", menu]]);
 }
 $("#agent-form").onsubmit = (e) => { e.preventDefault(); const v = $("#agent-in").value; $("#agent-in").value = ""; if (!v.trim()) return; add("you", v); handle(v); };
 onOpen.agent = greet;
