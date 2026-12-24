@@ -789,11 +789,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
 
   <!-- ===== Contact (mail) ===== -->
   <section class="win" data-id="contact" data-icon="i-mail" data-title="New Message - Contact Caydrick" data-w="560" data-h="520" data-x="c" data-y="c" aria-label="Contact">
-    <form class="wb mail" action="https://formsubmit.co/caydrick@xitzone.com" method="POST" id="mailform">
-      <input type="hidden" name="_subject" value="New message from xitzone.com">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://www.xitzone.com/thanks.html">
+    <form class="wb mail" id="mailform">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <div class="bar"><button class="btn primary" type="submit">&#9993; Send</button><span class="fine">Your message goes straight to Caydrick and is never shared.</span></div>
       <div class="hdrs">
@@ -820,14 +816,10 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
         <div class="pwrap in"><canvas id="pc" width="720" height="460" aria-label="Drawing canvas"></canvas></div>
       </div>
       <div class="psend" id="psend" hidden>
-        <form class="out" id="psendform" action="https://formsubmit.co/caydrick@xitzone.com" method="POST" enctype="multipart/form-data" target="psink">
+        <form class="out" id="psendform">
           <div class="tb" style="cursor:default"><span class="tt">Send to Cayd</span></div>
           <div class="in2">
-            <input type="hidden" name="_subject" value="Someone made you art on xitzone.com">
-            <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_next" value="https://www.xitzone.com/thanks.html">
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-            <input type="file" name="attachment" id="pfile" accept="image/png" style="display:none">
             <label>Your name <input class="field" name="name" required autocomplete="name"></label>
             <label>Your email <input class="field" name="email" type="email" required autocomplete="email"></label>
             <label>Title or a note <input class="field" name="message" placeholder="e.g. 'Master Kettle, oil on pixels'"></label>
@@ -836,7 +828,6 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
           </div>
         </form>
       </div>
-      <iframe name="psink" title="send status" style="display:none"></iframe>
     </div>
     <div class="pbottom">
       <div class="pcur" title="Left click color / right click color"><i id="pfg"></i><i id="pbg"></i></div>
@@ -1336,12 +1327,28 @@ function openProgram(id) {
 
 /* ============================================================ Health Lab apps (lab/lab.js, loaded the first time one opens) */
 let labApp = null;
-const loadLab = () => (labApp ||= import("./lab/lab.js?v=2").then((m) => m.init({ esc, openWin, openProgram, PROGS, reduced, send: (x) => intake(x, "Someone sent you their Xitzone Score", "Their score and answers are in the portal, behind your login:") })).catch((e) => { labApp = null; throw e; }));
+const loadLab = () => (labApp ||= import("./lab/lab.js?v=2").then((m) => m.init({ esc, openWin, openProgram, PROGS, reduced, send: (x) => intake(x, "score") })).catch((e) => { labApp = null; throw e; }));
 // Saves to portal Sign-ups, then emails an alert with no personal details in it.
-async function intake(x, subject, text) {
-  await wzSave(x);
-  if (!location.search.includes("wzdemo")) fetch("https://formsubmit.co/ajax/caydrick@xitzone.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: subject, _template: "box", message: text + "\nhttps://www.xitzone.com/portal/#/signups" }) }).catch(() => {});
-}
+const loadMail = () => import("./mail.js?v=1");
+const alertCayd = (kind) => { if (!location.search.includes("wzdemo")) loadMail().then((m) => m.alertCayd(kind)).catch(() => {}); };
+async function intake(x, kind) { await wzSave(x); alertCayd(kind); }
+// Contact form: emails Cayd. If email is down, the message is saved to portal Sign-ups instead.
+$("#mailform").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.currentTarget, d = f.elements, b = f.querySelector("[type=submit]"), st = f.querySelector(".fine"), was = b.innerHTML, v = (k) => d[k].value.trim();
+  if (d._honey.value) return;
+  b.disabled = true; b.textContent = "Sending..."; st.textContent = "This takes a few seconds.";
+  const rows = [["Name", v("name")], ["Email", v("email")], ["Subject", v("interest")], ["For", v("who") || "Not given"], ["Message", v("message")]];
+  try {
+    try { if (!location.search.includes("wzdemo")) await (await loadMail()).mail("contact", { email: v("email"), rows }); else if (location.search.includes("mailfail")) throw new Error("demo"); }
+    catch (err) {
+      console.warn("contact email", err);
+      await wzSave({ name: v("name").slice(0, 80), email: v("email").toLowerCase().slice(0, 120), phone: "", goals: `Website message: ${v("interest")}`.slice(0, 300), parqYes: false, summary: ["Plan: Website message (not a coaching sign-up)", ...rows.map(([k, x]) => `${k}: ${x}`)].join("\n").slice(0, 8000), status: "new" });
+    }
+    f.reset(); st.textContent = "Sent! Cayd will get back to you by email.";
+  } catch (err) { console.warn("contact", err); st.innerHTML = 'That didn\'t send. Try again, or email <a href="mailto:caydrick@xitzone.com">caydrick@xitzone.com</a>.'; }
+  b.disabled = false; b.innerHTML = was;
+});
 for (const id of ["lab", "score", "build", "engine", "fix", "reset"]) {
   onOpen[id] = () => loadLab().then((x) => x.open(id)).catch((e) => { console.warn("lab", e); $("#lb-" + id).innerHTML = '<div class="pad"><h2>This didn\'t load</h2><p>Check your connection, then close this window and open it again.</p></div>'; });
   onClose[id] = () => labApp?.then((x) => x.close(id)).catch(() => {});
@@ -1349,7 +1356,7 @@ for (const id of ["lab", "score", "build", "engine", "fix", "reset"]) {
 
 /* Gym Gear Finder (gear/gear.js) */
 let gearApp = null;
-const loadGear = () => (gearApp ||= import("./gear/gear.js?v=2").then((m) => m.init({ esc, demo: location.search.includes("gearfail") ? "fail" : location.search.includes("wzdemo"), backup: (x) => intake(x, "New gym gear request", "Someone wants help with gym equipment. Their answers are in the portal, behind your login:") })).catch((e) => { gearApp = null; throw e; }));
+const loadGear = () => (gearApp ||= import("./gear/gear.js?v=3").then((m) => m.init({ esc, demo: location.search.includes("gearfail") ? "fail" : location.search.includes("wzdemo"), backup: (x) => intake(x, "gearsaved"), mail: async (d) => (await loadMail()).mail("gear", d) })).catch((e) => { gearApp = null; throw e; }));
 onOpen.gear = () => loadGear().then((x) => x.open()).catch((e) => { console.warn("gear", e); $("#lb-gear").innerHTML = '<div class="pad"><h2>This didn\'t load</h2><p>Check your connection, then close this window and open it again.</p></div>'; });
 
 /* ============================================================ macro calculator */
@@ -1738,16 +1745,17 @@ wins.paint.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && 
 $("#pdl").onclick = () => PC.toBlob((b) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "xz-paint.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
 $("#pmail").onclick = () => { $("#psend").hidden = false; $("#pstatus").textContent = ""; setTimeout(() => $("#psendform [name=name]").focus(), 30); };
 $("#pcancel").onclick = () => ($("#psend").hidden = true);
-$("#psendform").addEventListener("submit", (e) => {
+$("#psendform").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const f = e.currentTarget;
-  PC.toBlob((b) => {
-    try { const dt = new DataTransfer(); dt.items.add(new File([b], "xz-paint.png", { type: "image/png" })); $("#pfile").files = dt.files; }
-    catch (err) { $("#pstatus").textContent = "Your browser can't attach the image here. Use Download PNG and email it to caydrick@xitzone.com."; return; }
-    $("#pstatus").textContent = "Sending...";
-    f.submit();
-    setTimeout(() => { $("#pstatus").textContent = "Sent! It's on its way to Cayd."; setTimeout(() => ($("#psend").hidden = true), 1800); }, 1500);
-  });
+  const f = e.currentTarget, d = f.elements, st = $("#pstatus"), b = f.querySelector("[type=submit]");
+  if (d._honey.value) return;
+  b.disabled = true; st.textContent = "Sending (a few seconds)...";
+  try {
+    const png = PC.toDataURL("image/png").split(",")[1];
+    if (!location.search.includes("wzdemo")) await (await loadMail()).mail("paint", { email: d.email.value.trim(), rows: [["Name", d.name.value.trim()], ["Email", d.email.value.trim()], ["Title or note", d.message.value.trim() || "None"]], png });
+    st.textContent = "Sent! It's on its way to Cayd."; setTimeout(() => ($("#psend").hidden = true), 1800);
+  } catch (err) { console.warn("paint", err); st.textContent = "That didn't send. Use Download PNG and email it to caydrick@xitzone.com."; }
+  b.disabled = false;
 });
 /* ============================================================ comfort zone */
 onOpen.trash = () => {
@@ -3398,7 +3406,7 @@ async function wzInstall() {
   for (let i = 0; i < lines.length; i++) { inst.textContent = lines[i]; log.textContent += "> " + lines[i] + "\n"; fill.style.width = ((i + 1) / lines.length) * 100 + "%"; await new Promise((r) => setTimeout(r, 420)); }
   try {
     await save;
-    if (!location.search.includes("wzdemo")) fetch("https://formsubmit.co/ajax/caydrick@xitzone.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: `New ${PLAN === "warp" ? "WARP" : "Train with Cayd"} questionnaire: ${wzVal("name").split(" ")[0]}`, _template: "box", message: "Their answers are in the portal, behind your login:\nhttps://www.xitzone.com/portal/" }) }).catch(() => {});
+    alertCayd(PLAN === "warp" ? "warp" : "coach");
     log.textContent += "> Done.\n";
     $("#wzdonename").textContent = `You're in, ${wzVal("name").split(" ")[0]}.`;
     try { localStorage.setItem("xz_intake_sent", String(Date.now())); } catch (e) {}
