@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Xitzone website: V.21 "XZ/OS" with free accounts -->
 <link rel="canonical" href="https://www.xitzone.com/">
-<title>Xitzone | Caydrick Bloomquist, Performance Coach</title>
+<title>Xitzone | Free workouts, 12-week programs and online coaching</title>
 <meta name="description" content="Your one-stop shop for getting healthy. Free workouts, recipes, 5K to marathon plans, macros, mobility and a gym finder, plus 12-week programs and online coaching with Caydrick Bloomquist.">
-<meta property="og:title" content="Xitzone | Caydrick Bloomquist, Performance Coach">
-<meta property="og:description" content="Your one-stop shop for getting healthy. Free workouts, recipes, race plans and more, or train with Cayd.">
-<meta property="og:image" content="https://www.xitzone.com/images/og-xzos.png">
-<meta property="og:image:alt" content="A 90s-style XZ/OS desktop: an XZ Navigator window reading EXIT THE COMFORT ZONE, pixel-art Cayd in a headband, and Clip the retro AI paperclip.">
+<meta property="og:site_name" content="Xitzone"><meta property="og:title" content="Ready to exit your comfort zone?">
+<meta property="og:description" content="Free workouts, recipes, race plans and more. Pick a goal and start today.">
+<meta property="og:image" content="https://www.xitzone.com/images/share/home.jpg">
+<meta property="og:image:alt" content="A glowing EXIT door and the words: Exit your comfort zone? Yes or not yet.">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://www.xitzone.com/"><meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.xitzone.com/images/og-xzos.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.xitzone.com/images/share/home.jpg">
 <meta name="theme-color" content="#161513">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
@@ -251,23 +251,19 @@ details.warm li{margin:3px 0 3px 18px}
 .pinfo b{font:700 12px var(--px)}
 
 /* ---------- about ---------- */
-.about{display:grid;grid-template-columns:minmax(240px,1fr) 1.1fr;gap:3px;height:100%;min-height:0}
-.viewer{background:#1B1A18;display:flex;flex-direction:column;min-height:0;min-width:0}
-.stage{flex:1;display:grid;place-items:center;padding:12px;min-height:240px;overflow:hidden}
-.stage img{max-height:100%;max-width:100%;object-fit:contain;box-shadow:0 0 0 1px #000,6px 6px 0 rgba(0,0,0,.5)}
-.cap{color:#BDB7AB;font-size:11px;padding:4px 10px;display:flex;justify-content:space-between}
-.strip{display:flex;gap:4px;overflow-x:auto;padding:6px;background:#0F0F0E;flex:none}
-.strip button{flex:none;width:52px;height:52px;padding:0;border:2px solid transparent;background:none;cursor:pointer;opacity:.6}
-.strip button.on,.strip button:hover{opacity:1;border-color:var(--rust)}
-.strip img{width:100%;height:100%;object-fit:cover}
-.notepad{background:#fff;overflow:auto;padding:16px 18px;font-size:13.5px;line-height:1.65;min-height:0;user-select:text}
-.notepad h2{font:900 26px/.95 "Arial Black",Verdana,sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:6px 0 12px}
-.notepad p{margin-bottom:10px}
-.props{border:1px solid #D9D3C6;margin:12px 0;font-size:12px}
-.props div{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid #EDE7DC}
-.props div:last-child{border:0}
-.props dt,.props dd{padding:4px 8px}
-.props dt{color:var(--muted);background:#F7F4EE}
+.abt{background:var(--paper);min-height:100%;padding:24px 26px 20px;container-type:inline-size;user-select:text;font-size:14px;line-height:1.6}
+.abt h2{font:900 clamp(30px,8cqi,54px)/.95 "Arial Black",Verdana,var(--ui);letter-spacing:-.035em;text-transform:uppercase;margin:12px 0 14px}
+.abt header p{max-width:560px;font-size:15px}
+.abt h3{font:700 14px/1.2 var(--px);letter-spacing:.04em;margin:24px 0 10px}
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#DDD6CA;border:1px solid #DDD6CA}
+.how li{background:#fff;padding:14px 16px 15px 52px;position:relative}
+.how svg{position:absolute;left:15px;top:14px;width:24px;height:24px}
+.how b,.how span{display:block}.how b{font-size:14.5px}.how span{color:var(--muted);font-size:13px;line-height:1.5;margin-top:3px}
+.who{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:center;margin:22px 0 16px;background:var(--ink);color:#F3EFE8;padding:16px}
+.who img{width:130px;height:150px;object-fit:cover;object-position:50% 20%;display:block}
+.who h3{margin:0 0 6px}.who .cta{margin-top:12px}
+.lk{background:none;border:0;padding:0;font:inherit;color:var(--rust);text-decoration:underline;cursor:pointer}
+@container (max-width:480px){.how{grid-template-columns:1fr}.who{grid-template-columns:84px 1fr;gap:14px;align-items:start;padding:14px}.who img{width:84px;height:104px}.who .cta{margin-left:-98px}}
 .fine{font-size:11px;color:var(--muted)}
 
 /* ---------- mail ---------- */
@@ -456,6 +452,9 @@ details.warm li{margin:3px 0 3px 18px}
 #shut small{display:block;margin-top:14px;font:400 18px var(--term);color:#8C867A}
 #saver{padding:0;background:transparent}
 #saver.buddy{cursor:default}
+#idle{position:fixed;inset:0;z-index:10001;background:#05040A;cursor:none;animation:idlein .8s}
+#idle canvas{width:100%;height:100%;display:block}
+@keyframes idlein{from{opacity:0}}
 .ic.pick span{background:var(--rust);text-shadow:none}.ic.pick{border-color:#F3EFE8}
 #saver canvas{width:100%;height:100%;display:block}
 .sm-items .feat{font-weight:700;flex-wrap:wrap;column-gap:10px}
@@ -476,11 +475,6 @@ details.warm li{margin:3px 0 3px 18px}
   .tree p{display:none}
   .tree button{width:auto;white-space:nowrap;border:1px solid #D9D3C6}
   .list .desc,.list .hide-s{display:none}
-  .about{display:block;overflow:auto;height:100%}
-  .viewer{min-width:0}
-  .stage{min-height:0;height:48vh}
-  .stage img{height:100%;width:auto}
-  .notepad{overflow:visible;margin-top:3px}
   .grid4{grid-template-columns:1fr}
   #tray .date{display:none}
   #startbtn span{display:none}
@@ -640,7 +634,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
     <button class="ic" data-open="gear"><svg><use href="#i-gear"/></svg><span>Gym Gear</span></button>
     <button class="ic" data-open="journal"><svg><use href="#i-news"/></svg><span>Journal</span></button>
     <button class="ic" data-open="watch"><svg><use href="#i-tv"/></svg><span>The Weekly Rep</span></button>
-    <button class="ic" data-open="about"><svg><use href="#i-id"/></svg><span>About_Me</span></button>
+    <button class="ic" data-open="about"><svg><use href="#i-id"/></svg><span>About</span></button>
     <button class="ic" data-open="contact"><svg><use href="#i-mail"/></svg><span>Contact</span></button>
     <button class="ic" data-open="agent"><svg><use href="#i-bot"/></svg><span>XZ-1 Agent</span></button>
     <a class="ic" href="portal/" style="text-decoration:none"><svg><use href="#i-key"/></svg><span>Client Login</span></a>
@@ -793,37 +787,27 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
     </div>
   </section>
 
-  <!-- ===== About (the only place with photos) ===== -->
-  <section class="win" data-id="about" data-icon="i-id" data-title="About_Me - Photo Viewer + Notepad" data-w="860" data-h="580" data-x="c" data-y="20" aria-label="About Caydrick">
-    <div class="wb" style="overflow:hidden">
-      <div class="about">
-        <div class="viewer in">
-          <div class="stage"><img id="ph-main" alt="" src="" decoding="async"></div>
-          <div class="cap"><span id="ph-cap"></span><span id="ph-n"></span></div>
-          <div class="strip" id="ph-strip"></div>
-        </div>
-        <div class="notepad in">
-          <div class="kicker">About &middot; Performance Coach</div>
-          <h2>Always studying.<br>Always chasing.</h2>
-          <p>I spent years as an athlete chasing performance. Somewhere along the way I realized the real work wasn't just in the training. It was in understanding how we actually perform when it matters.</p>
-          <p>These days, I help people and organizations close the gap between potential and execution.</p>
-          <p>Performance is my obsession. Not just in the gym, not just on the field, but in every environment where people are asked to show up and deliver.</p>
-          <p>Based in Colorado Springs, I live at the intersection of strength, cognitive science and real-world wellness, working with brands, communities and leaders who want more out of themselves and the people around them.</p>
-          <p>If any of that resonates, let's connect. I'm always up for a good conversation about performance, well-being or what's next.</p>
-          <dl class="props">
-            <div><dt>Name</dt><dd>Caydrick Bloomquist</dd></div>
-            <div><dt>Role</dt><dd>Performance Coach</dd></div>
-            <div><dt>Ambassador</dt><dd>lululemon Train Ambassador</dd></div>
-            <div><dt>Day job</dt><dd>Commercial Account Manager, Johnson Commercial Fitness</dd></div>
-            <div><dt>Location</dt><dd>Colorado Springs, CO</dd></div>
-            <div><dt>Traits</dt><dd>Reliable, curious, very creative, determined</dd></div>
-          </dl>
-          <p class="fine">The brands I represent, from equipment to apparel, are listed above so you know where I stand. Opinions on this site are my own and don't represent Johnson Commercial Fitness, lululemon or any other brand.</p>
-          <p style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><button class="btn" data-post-open="blog/the-comeback.html">Read my comeback story</button><a class="btn" href="https://www.linkedin.com/in/caydrick" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://www.instagram.com/caydrick.co/" target="_blank" rel="noopener">Instagram</a><button class="btn primary" data-open="contact">Contact</button></p>
-        </div>
+  <!-- ===== About: the training first, one photo ===== -->
+  <section class="win" data-id="about" data-icon="i-id" data-title="About - How the training works" data-w="780" data-h="580" data-x="c" data-y="20" aria-label="About the training">
+    <div class="wb in">
+      <div class="abt">
+        <header><div class="kicker">About the training</div>
+          <h2>Get strong.<br>Move well.<br>Keep going.</h2>
+          <p>Xitzone is one place for workouts, food, running and recovery. Use the free tools on your own, follow a 12-week program, or work with a coach. It all starts with a plan you can stick to.</p></header>
+        <h3>How it works</h3>
+        <ul class="how">
+          <li><svg><use href="#i-folder"/></svg><b>A plan with a point</b><span>Every program runs 12 weeks and builds as it goes. You always know what to do today and why.</span></li>
+          <li><svg><use href="#i-gear"/></svg><b>Made for the gym you have</b><span>Full gym, hotel room or a pair of dumbbells. Pick the program that fits your space.</span></li>
+          <li><svg><use href="#i-warp"/></svg><b>Body and brain</b><span>Strength and conditioning come first. WARP adds balance, vision and focus work for when the pressure is on.</span></li>
+          <li><svg><use href="#i-lab"/></svg><b>Easy to start</b><span>Free tools, and week 1 of any program is free. Try it before you pay for anything.</span></li>
+        </ul>
+        <div class="who"><img id="ph-main" src="images/swing-bw.jpg" alt="Cayd swinging a kettlebell outdoors" loading="lazy" decoding="async">
+          <div><h3>Who's behind it</h3><p>I'm Cayd, a performance coach in Colorado Springs. I build the programs and coach every online client myself. That's enough about me. What are you training for?</p>
+          <p class="cta"><button class="btn primary" data-open="programs">Get a free week</button><button class="btn" data-open="coach">Train with me</button><button class="btn" data-open="contact">Ask a question</button></p></div></div>
+        <p class="fine">I also work as a Commercial Account Manager at Johnson Commercial Fitness and I'm a lululemon Train Ambassador. Opinions here are my own and don't represent either brand. More: <button class="lk" data-post-open="blog/the-comeback.html">my story</button>, <a href="https://www.linkedin.com/in/caydrick" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://www.instagram.com/caydrick.co/" target="_blank" rel="noopener">Instagram</a>.</p>
       </div>
     </div>
-    <div class="status"><span>about_me.txt</span><span id="ph-file">photo</span></div>
+    <div class="status"><span>about.txt</span><span>Week 1 is free</span></div>
   </section>
 
   <!-- ===== Contact (mail) ===== -->
@@ -1004,8 +988,8 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
     <div class="status"><span>Product photos from Johnson Fitness &amp; Wellness. Your request goes to Cayd's Johnson work email. <a href="legal/privacy.html" target="_blank" rel="noopener">Privacy Policy</a></span></div>
   </section>
   <section class="win" data-id="fun" data-icon="i-fun" data-title="C:\Xitzone\Fun Zone" data-w="640" data-h="430" data-x="c" data-y="60" aria-label="Fun Zone">
-    <div class="wb in rm mc lb"><div class="pad"><h2>Rest day stuff</h2><div class="lbtiles" style="margin-top:12px"><button type="button" data-open="quest"><svg aria-hidden="true"><use href="#i-quest"/></svg><b>Exit Quest</b><span>Run, jump, stomp. 3 levels.</span></button><button type="button" data-open="kart"><svg aria-hidden="true"><use href="#i-kart"/></svg><b>XZ Kart</b><span>Race solo or with friends.</span></button><button type="button" data-open="paint"><svg aria-hidden="true"><use href="#i-paint"/></svg><b>XZ Paint</b><span>Make something.</span></button><button type="button" data-open="guestbook"><svg aria-hidden="true"><use href="#i-book"/></svg><b>Guestbook</b><span>Say hi to Cayd.</span></button><button type="button" data-open="notepad"><svg aria-hidden="true"><use href="#i-note"/></svg><b>Notepad</b><span>Jot down your numbers.</span></button><button type="button" data-open="display"><svg aria-hidden="true"><use href="#i-disp"/></svg><b>Display</b><span>Change the look of the desktop.</span></button></div></div></div>
-    <div class="status"><span>5 items</span></div>
+    <div class="wb in rm mc lb"><div class="pad"><h2>Rest day stuff</h2><div class="lbtiles" style="margin-top:12px"><button type="button" data-open="quest"><svg aria-hidden="true"><use href="#i-quest"/></svg><b>Exit Quest</b><span>Run, jump, stomp. 3 levels.</span></button><button type="button" data-open="kart"><svg aria-hidden="true"><use href="#i-kart"/></svg><b>XZ Kart</b><span>Race solo or with friends.</span></button><button type="button" data-open="paint"><svg aria-hidden="true"><use href="#i-paint"/></svg><b>XZ Paint</b><span>Make something.</span></button><button type="button" data-open="guestbook"><svg aria-hidden="true"><use href="#i-book"/></svg><b>Guestbook</b><span>Say hi to Cayd.</span></button><button type="button" data-open="notepad"><svg aria-hidden="true"><use href="#i-note"/></svg><b>Notepad</b><span>Jot down your numbers.</span></button><button type="button" data-open="display"><svg aria-hidden="true"><use href="#i-disp"/></svg><b>Display</b><span>Change the look of the desktop.</span></button><button type="button" id="watch-skit"><svg aria-hidden="true"><use href="#i-tv"/></svg><b>Pixel Cayd</b><span>Let him use your computer.</span></button><button type="button" id="clip-menu"><svg aria-hidden="true"><use href="#i-clip"/></svg><b>Coach Clip</b><span>Talk to the paperclip.</span></button></div></div></div>
+    <div class="status"><span>8 items</span></div>
   </section>
   <section class="win" data-id="notepad" data-icon="i-note" data-title="notes.txt - XZ Notepad" data-w="520" data-h="420" data-x="r" data-y="60" aria-label="XZ Notepad">
     <div class="npbar"><button class="btn" id="npnew">New</button><button class="btn" id="npsave">Save .txt</button><label><input type="checkbox" id="npwrap" checked> Word wrap</label><span id="npinfo"></span></div>
@@ -1050,7 +1034,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
   <section class="win" data-id="display" data-icon="i-disp" data-title="Display Properties" data-w="430" data-h="auto" data-x="c" data-y="50" aria-label="Display Properties">
     <div class="wb dsp"><div class="dmon"><canvas id="dprev" width="160" height="100" aria-hidden="true"></canvas></div>
       <fieldset><legend>Theme</legend><div id="dthemes"></div></fieldset>
-      <fieldset><legend>Extras</legend><label><input type="checkbox" id="dcrt"> CRT scanlines</label><label><input type="checkbox" id="dlive"> Live wallpaper</label><label><input type="checkbox" id="dsnd"> Click sounds</label></fieldset>
+      <fieldset><legend>Extras</legend><label><input type="checkbox" id="dcrt"> CRT scanlines</label><label><input type="checkbox" id="dlive"> Live wallpaper</label><label><input type="checkbox" id="dsnd"> Click sounds</label><label><input type="checkbox" id="didle"> Idle screen</label><button type="button" class="lk" id="idlego" style="display:block;margin-left:24px;text-align:left">Preview idle screen</button></fieldset>
       <div class="dbtn"><button class="btn primary" data-dclose>OK</button></div></div>
   </section>
 
@@ -1067,35 +1051,14 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
 <div id="startmenu" class="out" hidden>
   <div class="sm-side">XZ<i>/OS</i> 2000</div>
   <div class="sm-items" role="menu">
-    <a href="portal/" role="menuitem" class="feat"><svg><use href="#i-key"/></svg>Client Login<small>Coaching portal</small></a>
-    <button data-open="coach" role="menuitem" class="feat"><svg><use href="#i-setup"/></svg>Train with Cayd<small>Online coaching, <span data-cprice></span> a month</small></button>
+    <button data-open="coach" role="menuitem" class="feat"><svg><use href="#i-setup"/></svg>Train with Cayd</button>
+    <button data-open="programs" role="menuitem" class="feat"><svg><use href="#i-folder"/></svg>Programs</button>
+    <button data-open="lab" role="menuitem" class="feat"><svg><use href="#i-lab"/></svg>Free tools</button>
+    <button data-open="fun" role="menuitem" class="feat"><svg><use href="#i-fun"/></svg>Games and fun</button>
     <hr>
-    <button data-open="locker" role="menuitem"><svg><use href="#i-locker"/></svg><span data-me>Sign in or join free</span><small>Your scores, badges and account</small></button>
-    <button data-open="lab" role="menuitem"><svg><use href="#i-lab"/></svg>Health Lab<small>Score, workouts, food and more</small></button>
-    <button data-open="combine" role="menuitem"><svg><use href="#i-combine"/></svg>The Combine<small>Test yourself, earn a player card</small></button>
-    <button data-open="moves" role="menuitem"><svg><use href="#i-moves"/></svg>Movement Library<small>Learn the main lifts</small></button>
-    <button data-open="race" role="menuitem"><svg><use href="#i-race"/></svg>Race Lab<small>5K, half and marathon plans</small></button>
-    <button data-open="kitchen" role="menuitem"><svg><use href="#i-kitchen"/></svg>The Kitchen<small>Healthy recipes for your goal</small></button>
-    <button data-open="gyms" role="menuitem"><svg><use href="#i-gyms"/></svg>Gym Radar<small>Find a gym near you</small></button>
-    <button data-open="gear" role="menuitem"><svg><use href="#i-gear"/></svg>Gym Gear</button>
-    <button data-open="programs" role="menuitem"><svg><use href="#i-folder"/></svg>Programs</button>
-    <button data-open="warp" role="menuitem"><svg><use href="#i-warp"/></svg>WARP private training</button>
-    <button data-open="journal" role="menuitem"><svg><use href="#i-news"/></svg>Journal</button>
-    <button data-open="watch" role="menuitem"><svg><use href="#i-tv"/></svg>The Weekly Rep</button>
-    <button data-open="about" role="menuitem"><svg><use href="#i-id"/></svg>About Me</button>
-    <button data-open="max" role="menuitem"><svg><use href="#i-max"/></svg>1-Rep Max Calculator</button>
-    <button data-open="macro" role="menuitem"><svg><use href="#i-macro"/></svg>Macro Calculator</button>
-    <button data-open="paint" role="menuitem"><svg><use href="#i-paint"/></svg>XZ Paint</button>
-    <button data-open="quest" role="menuitem"><svg><use href="#i-quest"/></svg>Exit Quest<small>New game</small></button>
-    <button data-open="kart" role="menuitem"><svg><use href="#i-kart"/></svg>XZ Kart<small>Solo or online</small></button>
-    <button data-open="guestbook" role="menuitem"><svg><use href="#i-book"/></svg>Guestbook</button>
-    <button data-open="notepad" role="menuitem"><svg><use href="#i-note"/></svg>XZ Notepad</button>
-    <button data-open="display" role="menuitem"><svg><use href="#i-disp"/></svg>Display Properties</button>
+    <button data-open="locker" role="menuitem"><svg><use href="#i-locker"/></svg><span data-me>Sign in or join free</span></button>
+    <a href="portal/" role="menuitem"><svg><use href="#i-key"/></svg>Client login</a>
     <button data-open="contact" role="menuitem"><svg><use href="#i-mail"/></svg>Contact</button>
-    <hr>
-    <button data-open="agent" role="menuitem"><svg><use href="#i-bot"/></svg>Ask XZ-1</button>
-    <button id="watch-skit" role="menuitem"><svg><use href="#i-tv"/></svg>Let Cayd use your computer</button>
-    <button id="clip-menu" role="menuitem"><svg><use href="#i-clip"/></svg>Coach Clip</button>
     <hr>
     <button id="shutdown" role="menuitem"><svg><use href="#i-power"/></svg>Shut Down...</button>
   </div>
@@ -1112,6 +1075,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
 
 <div id="shut" hidden><div><p>It's now safe to leave<br>your comfort zone.</p><small>click anywhere to restart</small></div></div>
 <div id="saver" hidden aria-hidden="true"><canvas id="saver-c"></canvas></div>
+<div id="idle" hidden aria-hidden="true"><canvas></canvas></div>
 
 <script type="module">
 import { TEASERS } from "./programs/teasers.js?v=3";
@@ -1206,14 +1170,13 @@ function openWin(id, opts = {}) {
   taskBtn(w);
   focusWin(w);
   if (!was) onOpen[id]?.(opts); else opts && onOpen[id + ":again"]?.(opts);
-  if (!was && !opts.quiet) clipHook(id);
   if (!opts.quiet && location.hash !== "#" + id && ["programs", "warp", "journal", "watch", "about", "contact", "macro", "max", "lab", "locker", "combine", "moves", "score", "build", "engine", "race", "kitchen", "gyms", "fix", "reset", "gear"].includes(id)) history.replaceState(null, "", "#" + id);
 }
 function closeWin(id) {
   const w = wins[id]; if (!w) return;
   w.hidden = true; w.classList.remove("max");
   $(`[data-task="${id}"]`)?.remove();
-  onClose[id]?.(); clipAfter(id);
+  onClose[id]?.();
   if (location.hash === "#" + id) history.replaceState(null, "", location.pathname + location.search);
   const top = Object.values(wins).filter((x) => !x.hidden).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
   if (top) focusWin(top);
@@ -1724,34 +1687,6 @@ document.addEventListener("click", (e) => { // resume animations when a minimize
   if (e.target.closest('[data-task="warp"]') && !wins.warp.hidden) startBrain();
 });
 
-/* ============================================================ about: photo viewer (only place with photos) */
-const PHOTOS = [
-  ["headshot-bw", "Headshot"], ["swing-bw", "Kettlebell swing"], ["kneel-kb", "Kneeling kettlebell"], ["run-bw", "Run"],
-  ["stretch-kb", "Kettlebell stretch"], ["lavender-headshot", "Portrait"], ["jacket-window-bw", "Window light"],
-  ["headband-portrait-bw", "Headband"], ["plaid-chair-smile", "Plaid, smiling"], ["plaid-seated-front", "Plaid, seated"],
-  ["lavender-seated", "Seated"], ["plaid-chair-lean", "Plaid, leaning"],
-];
-let ph = 0;
-function showPhoto(i) {
-  ph = (i + PHOTOS.length) % PHOTOS.length;
-  const [f, cap] = PHOTOS[ph];
-  const img = $("#ph-main");
-  img.src = `images/${f}.jpg`;
-  img.alt = `Caydrick Bloomquist: ${cap.toLowerCase()}`;
-  $("#ph-cap").textContent = cap;
-  $("#ph-n").textContent = `${ph + 1} / ${PHOTOS.length}`;
-  $("#ph-file").textContent = `${f}.jpg`;
-  $$("#ph-strip button").forEach((b, k) => b.classList.toggle("on", k === ph));
-}
-onOpen.about = () => {
-  if (!$("#ph-strip").children.length) {
-    $("#ph-strip").innerHTML = PHOTOS.map(([f, cap], i) => `<button aria-label="${esc(cap)}" data-ph="${i}"><img src="images/thumbs/${f}.jpg" alt="" loading="lazy"></button>`).join("");
-    $("#ph-strip").onclick = (e) => { const b = e.target.closest("[data-ph]"); if (b) showPhoto(+b.dataset.ph); };
-  }
-  showPhoto(ph);
-};
-wins.about.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") showPhoto(ph + 1); if (e.key === "ArrowLeft") showPhoto(ph - 1); });
-
 /* ============================================================ XZ Paint */
 const PC = $("#pc"), PG = PC.getContext("2d", { willReadFrequently: true });
 const PCOL = ["#141414", "#6B665E", "#B8432A", "#E8A894", "#F2C14E", "#5E8C3A", "#B9E08A", "#3E5670", "#A9D8DE", "#6E2414", "#8A3A23", "#7B4FA3", "#E25B8D", "#FFFFFF",
@@ -1918,7 +1853,7 @@ function menu() {
     ["Explain WARP", () => { openWin("warp"); say(`Opened WARP. It is 6 weeks, one on one with Cayd online, for one payment of ${WARP.PRICE}.`); }],
     ["Read the journal", () => { openWin("journal"); say("Opened the journal. Start with 'Program the room.'"); }],
     ["Watch videos", () => { openWin("watch"); say("Playing The Weekly Rep. Floor plan to 3D, every week."); }],
-    ["Who's Cayd?", () => { openWin("about"); say("Opened About_Me. Photos are in there too."); }],
+    ["Who's Cayd?", () => { openWin("about"); say("Opened the About page. It covers how the training works and who's behind it."); }],
     ["Online coaching", () => { openWin("coach"); say(`It's ${COACH_PRICE} a month, cancel anytime. Everything you get is on the first page.`); }],
     ["Contact Cayd", () => { openWin("contact"); say("New message open. He replies personally."); }],
     ["Client login", () => { say("Taking you to the client portal..."); setTimeout(() => (location.href = "portal/"), 700); }],
@@ -1941,7 +1876,7 @@ const INTENTS = [
   [/warp|neuro|brain|nervous|vestibular/, () => { openWin("warp"); say(`WARP is open. It is 6 weeks of private training with a check-in every 2 weeks, for one payment of ${WARP.PRICE}.`); }],
   [/journal|blog|read|post|article|design/, () => { openWin("journal"); say("Journal's open."); }],
   [/youtube|video|watch|weekly rep|channel/, () => { openWin("watch"); say("Now playing The Weekly Rep."); }],
-  [/^about( (you|me|us|cayd))?$|about (cayd|the coach|xitzone)|who('s| is| are| made| runs| built) (cayd|caydrick|you|this|the coach|behind)|\bcayd|\bbio\b|coach\b|photo|picture/, () => { openWin("about"); say("Here's Cayd. Photos are in the viewer on the left."); }],
+  [/^about( (you|me|us|cayd))?$|about (cayd|the coach|xitzone)|who('s| is| are| made| runs| built) (cayd|caydrick|you|this|the coach|behind)|\bcayd|\bbio\b|coach\b|photo|picture/, () => { openWin("about"); say("Opened the About page: how the training works, and who's behind it."); }],
   [/price|pricing|cost|how much|coaching|personal train|train with|coach me|work with cayd|sign me up/, () => { openWin("coach"); say(`Online coaching with Cayd is ${COACH_PRICE} a month, cancel anytime. I opened the sign-up so you can see what you get. The 12-week programs are ${PRICE} each.`); }],
   [/contact|email|hire|talk|message|reach/, () => { openWin("contact"); say("Message window's open. Pricing and coaching questions go straight to Cayd."); }],
   [/\b(theme|themes|wallpaper|dark mode|display settings)\b/, () => { openWin("display"); say("Display Properties is open. Pick your vibe."); }],
@@ -2496,7 +2431,6 @@ async function director(tk) {
 }
 function startSkit(manual = false) {
   if (B.on || !$("#boot").hidden || !$("#shut").hidden) return;
-  clearTimeout(idle);
   Object.assign(B, { on: true, exiting: false, manual, clip: null, say: null, mode: "stand", prop: null, layer: null, items: [], cleanups: [], lift: 0, clipY: null, start: [...lastXY], started: performance.now(), last: performance.now() });
   P = []; FT = []; B.tk++;
   clipAway();
@@ -2513,37 +2447,25 @@ function stopSkit() {
   setTimeout(() => {
     B.on = false; B.exiting = false; cancelAnimationFrame(B.raf); B.items = [];
     const ov = $("#saver"); ov.hidden = true; ov.classList.remove("buddy"); SKG.setTransform(1, 0, 0, 1, 0, 0); SKG.clearRect(0, 0, SKC.width, SKC.height);
-    resetIdle(); clipBack();
+    clipBack();
   }, 1100);
 }
 /* ---------- welcome video: loads only when someone presses play ---------- */
 const filmBox = $("#film"), filmV = $("video", filmBox), filmP = $(".fposter", filmBox), filmE = $(".fend", filmBox);
-function filmOn() { return !filmV.paused && !filmV.ended; }
 function filmPlay() { filmP.hidden = filmE.hidden = true; filmV.controls = true; if (filmV.ended) filmV.currentTime = 0; clipDone(); filmV.play().catch(() => {}); filmV.focus({ preventScroll: true }); }
 filmP.onclick = $("[data-freplay]", filmBox).onclick = filmPlay;
 filmV.onplay = () => { filmE.hidden = true; document.body.classList.add("filming"); };
-filmV.onpause = () => { document.body.classList.remove("filming"); resetIdle(); };
-filmV.onended = () => { filmV.controls = false; if (document.fullscreenElement === filmV) document.exitFullscreen(); filmE.hidden = false; resetIdle(); clipIntro(); };
+filmV.onpause = () => { document.body.classList.remove("filming"); };
+filmV.onended = () => { filmV.controls = false; if (document.fullscreenElement === filmV) document.exitFullscreen(); filmE.hidden = false; };
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && !wins.welcome.contains(document.fullscreenElement)) filmV.pause(); }).observe(filmBox); // closed, minimized or scrolled away
 
-let idle, lastXY = [0, 0];
-const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
-function resetIdle() {
-  clearTimeout(idle);
-  if (reduced || !finePointer.matches || B.on) return;
-  idle = setTimeout(() => {
-    const a = document.activeElement;
-    if (document.hidden || filmOn() || ["paint", "kart", "quest", "train", "coach", "guestbook", "notepad", "max", "macro"].some((id) => !wins[id].hidden && wins[id].classList.contains("active")) || ["lab", "score", "build", "engine", "race", "kitchen", "gyms", "fix", "reset", "gear"].some((id) => !wins[id].hidden) || !clipBub.hidden || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
-    startSkit(false);
-  }, 5000);
-}
+let lastXY = [0, 0];
 addEventListener("pointermove", (e) => {
   lastXY = [e.clientX, e.clientY];
-  if (!B.on) return resetIdle();
+  if (!B.on) return;
   if (!B.manual && performance.now() - B.started > 300 && Math.hypot(e.clientX - B.start[0], e.clientY - B.start[1]) > 6) stopSkit();
 }, { passive: true });
-["keydown", "pointerdown", "wheel"].forEach((ev) => addEventListener(ev, () => { if (B.on) stopSkit(); else resetIdle(); }, { capture: true, passive: true }));
-addEventListener("scroll", () => !B.on && resetIdle(), { capture: true, passive: true });
+["keydown", "pointerdown", "wheel"].forEach((ev) => addEventListener(ev, () => { if (B.on) stopSkit(); }, { capture: true, passive: true }));
 document.fonts?.load?.("700 28px Silkscreen"); document.fonts?.load?.("24px VT323");
 $("#watch-skit").onclick = () => setTimeout(() => startSkit(true), 150);
 
@@ -2950,7 +2872,7 @@ function kLoop(now) {
 function kStart(cast) { $("#kmenu").hidden = true; kAudio(); if (!KT.segs.length) kBuild(); kNew(cast); if (!KT.on) { KT.on = true; KT.last = 0; KT.raf = requestAnimationFrame(kLoop); } KC.focus(); }
 function kStop() { KT.on = false; cancelAnimationFrame(KT.raf); if (KS.ctx) { KS.master.gain.setTargetAtTime(0, KS.ctx.currentTime, 0.05); setTimeout(() => !KT.on && KS.ctx && KS.ctx.suspend(), 300); } }
 onOpen.kart = () => { clipDone(); if (!KT.segs.length) kBuild(); kNew(); kRender(); kMenu(KT.join ? "online" : "pick"); };
-onClose.kart = () => { netLeave(); kStop(); clipIntro(); };
+onClose.kart = () => { netLeave(); kStop(); };
 const kActive = () => KT.on && !wins.kart.hidden && wins.kart.classList.contains("active");
 addEventListener("keydown", (e) => {
   if (!kActive() || B.on || !$("#kmenu").hidden || e.target.matches?.("input,textarea,select")) return;
@@ -2982,7 +2904,7 @@ document.addEventListener("click", (e) => { if (e.target.closest("[data-race]"))
 /* ============================================================ Exit Quest (game/quest.js, loaded the first time it opens) */
 let questP;
 onOpen.quest = () => (clipDone(), questP ||= import("./game/quest.js?v=1").then((m) => m.init({ box: $("#questbox"), cayd: CAYD, pal: CPAL, kettle: KETTLE, kpal: KPAL, critic: KCRIT, active: () => !wins.quest.hidden && wins.quest.classList.contains("active") && !B.on, openWin }))).then((q) => { if (!wins.quest.hidden) q.open(); }).catch((e) => { console.warn("quest", e); questP = null; $("#questbox").innerHTML = '<p style="padding:16px">The game did not load. Check your connection, then close this window and open it again.</p>'; });
-onClose.quest = () => { questP?.then((q) => q?.close()).catch(() => {}); clipIntro(); };
+onClose.quest = () => { questP?.then((q) => q?.close()).catch(() => {}); };
 
 /* ============================================================ XZ Kart menu + online play
    Friends connect browser to browser (WebRTC). Firestore only carries the connection handshake
@@ -3544,7 +3466,7 @@ $$(".wzq input", wzForm).forEach((r) => r.addEventListener("change", () => ($("#
 wzForm.addEventListener("submit", (e) => e.preventDefault());
 onOpen.train = () => { wzDraw(); const cur = $$(".wzstep", wzForm).find((d) => !d.hidden)?.dataset.step; if (cur === "done" || cur === "fail") { wzForm.reset(); wzShow(1); } else wzShow(WZ.step); };
 
-/* ============================================================ the coaching offer pop-up */
+/* ============================================================ the coaching offer window (opens only on a click) */
 let REF = null, PLAN = "coach";
 const face = (h, sh) => `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 60c0-14 10-20 22-20s22 6 22 20z" fill="${sh}"/><circle cx="30" cy="25" r="13" fill="#E3B796"/><path d="M16 25c-1-12 6-17 14-17s15 5 14 17c-3-7-8-9-14-9s-11 2-14 9z" fill="${h}"/></svg>`;
 const COPIC = [
@@ -3591,25 +3513,13 @@ function setPlan(p) {
 const startPlan = (p) => { setPlan(p); closeWin(p); openWin("train"); };
 $$("[data-start]").forEach((b) => (b.onclick = () => startPlan("coach")));
 $$("[data-wstart]").forEach((b) => (b.onclick = () => startPlan("warp")));
-onOpen.coach = () => { $("#coin").scrollTop = 0; store.set("xz_offer_seen", Date.now()); };
-// Shows itself once a week, after a visitor has had a look around, and never on top of something they're doing.
-function offerSoon() {
-  const wk = 7 * 864e5, recent = (k) => Date.now() - (+store.get(k) || 0) < wk;
-  if (recent("xz_offer_seen") || recent("xz_intake_sent")) return;
-  const start = Date.now(), t = setInterval(() => {
-    if (recent("xz_offer_seen") || Date.now() - start > 6e5) return clearInterval(t);
-    const busy = Object.values(wins).some((w) => !w.hidden && !["welcome", "agent"].includes(w.dataset.id));
-    if (Date.now() - start < 14000 || busy || document.hidden || B.on || !$("#saver").hidden || !$("#shut").hidden || document.activeElement?.matches?.("input,textarea,select")) return;
-    clearInterval(t); openWin("coach", { quiet: true });
-  }, 2000);
-}
-
+onOpen.coach = () => { $("#coin").scrollTop = 0; };
 /* ============================================================ Display Properties: themes + live wallpaper
    The wallpaper is drawn at a third of the screen size and scaled up, so it stays cheap and pixelly. */
 const DTHEMES = { dusk: "After Hours", grid: "Neon Grid", term: "Terminal", classic: "Classic" }; // My Locker unlocks "ice" and "gold"
 const dGet = (k, d) => { try { return localStorage.getItem("xz_d_" + k) ?? d; } catch (e) { return d; } }, dSet = (k, v) => { try { localStorage.setItem("xz_d_" + k, v); } catch (e) {} };
 if (dGet("have_ice")) DTHEMES.ice = "Cold Plunge"; if (dGet("have_gold")) DTHEMES.gold = "Gold Medal";
-const WALL = { theme: DTHEMES[dGet("theme")] ? dGet("theme") : "dusk", live: dGet("live", reduced ? "0" : "1") === "1", crt: dGet("crt", "0") === "1", snd: dGet("snd", "0") === "1", c: $("#wallc"), mx: 0, my: 0, rip: [], run: null, next: 5, last: 0, rain: [], ac: null };
+const WALL = { theme: DTHEMES[dGet("theme")] ? dGet("theme") : "dusk", live: dGet("live", reduced ? "0" : "1") === "1", crt: dGet("crt", "0") === "1", snd: dGet("snd", "0") === "1", idle: dGet("idle", reduced ? "0" : "1") === "1", c: $("#wallc"), mx: 0, my: 0, rip: [], run: null, next: 5, last: 0, rain: [], ac: null };
 WALL.g = WALL.c.getContext("2d");
 const WPAL = {
   dusk: { sky: ["#0B0A10", "#241019", "#6E2414"], sun: ["#FFC46B", "#FF6A3D", "#B8432A"], line: "255,106,61", hill: "#160D12", hill2: "#22121A", floor: "#0B090C" },
@@ -3660,9 +3570,94 @@ function themeApply() {
 }
 const themeList = () => { $("#dthemes").innerHTML = Object.entries(DTHEMES).map(([k, n]) => `<label><input type="radio" name="dtheme" value="${k}"${k === WALL.theme ? " checked" : ""}> ${n}</label>`).join(""); }; themeList();
 $("#dthemes").onchange = (e) => { WALL.theme = e.target.value; dSet("theme", WALL.theme); themeApply(); };
-[["#dcrt", "crt"], ["#dlive", "live"], ["#dsnd", "snd"]].forEach(([s, k]) => { $(s).checked = WALL[k]; $(s).onchange = (e) => { WALL[k] = e.target.checked; dSet(k, WALL[k] ? "1" : "0"); themeApply(); }; });
+[["#dcrt", "crt"], ["#dlive", "live"], ["#dsnd", "snd"], ["#didle", "idle"]].forEach(([s, k]) => { $(s).checked = WALL[k]; $(s).onchange = (e) => { WALL[k] = e.target.checked; dSet(k, WALL[k] ? "1" : "0"); themeApply(); }; });
 $("[data-dclose]").onclick = () => closeWin("display");
 addEventListener("resize", wallSize);
+
+/* ============================================================ idle screen: tunnel and terminal fractal. Any movement ends it. Mouse devices only. */
+const IDLE = { el: $("#idle"), c: $("#idle canvas"), on: false, at: performance.now(), n: 0, raf: 0, from: null, wait: 30000 };
+IDLE.g = IDLE.c.getContext("2d");
+const IHUE = ["#36E0E8", "#FF4F9A", "#F2C14E", "#E9805F"];
+function idleTunnel(g, w, h, t) {
+  g.fillStyle = "#05040A"; g.fillRect(0, 0, w, h);
+  const N = 34, S = 8, R = Math.max(w, h) * 0.62, cam = t * 5, first = Math.floor(cam);
+  const sway = (z) => [Math.sin(z * 0.11) * 2.1 + Math.sin(z * 0.047) * 2.6, Math.cos(z * 0.09) * 1.5], [cx, cy] = sway(cam);
+  const pt = (z, k) => {
+    const d = Math.max(0.12, z - cam), [x, y] = sway(z), a = (k / S) * 6.2832 + 0.3927 + z * 0.035, f = 1.5 / (d + 0.55);
+    return [w / 2 + ((x - cx) * 0.34 + Math.cos(a)) * R * f, h / 2 + ((y - cy) * 0.34 + Math.sin(a)) * R * f];
+  };
+  g.lineJoin = "round";
+  for (let i = N; i > 0; i--) { // far to near
+    const z = first + i, d = z - cam, fade = Math.max(0, Math.min(1, (N - d) / 12) * Math.min(1, d / 1.2)), lw = Math.min(8, 16 / (d + 1)), bright = z % 4 === 0;
+    const P = Array.from({ length: S }, (_, k) => pt(z, k)), Q = Array.from({ length: S }, (_, k) => pt(z + 1, k));
+    g.globalAlpha = fade * 0.7; g.strokeStyle = "#5A4BD6"; g.lineWidth = Math.max(0.8, lw * 0.5);
+    g.beginPath(); for (let k = 0; k < S; k++) { g.moveTo(...P[k]); g.lineTo(...Q[k]); } g.stroke();
+    g.globalAlpha = fade * (bright ? 1 : 0.6); g.strokeStyle = bright ? IHUE[(z / 4) % 4] : "#5A4BD6"; g.lineWidth = bright ? lw : lw * 0.5;
+    g.beginPath(); P.forEach((q, k) => (k ? g.lineTo(...q) : g.moveTo(...q))); g.closePath(); g.stroke();
+    if (bright) { g.globalAlpha *= 0.18; g.lineWidth = lw * 4; g.stroke(); }
+  }
+  for (let b = 0; b < 4; b++) { // light trails running along the walls
+    const head = cam + ((t * (3 + b * 0.9) + b * 9) % 34); g.strokeStyle = IHUE[b];
+    for (let i = 0; i < 14; i++) {
+      const z = head - i * 0.45; if (z - cam < 0.4) break;
+      const k = b * 2 + (Math.floor((z + b * 5) / 9) % 3);
+      g.globalAlpha = 1 - i / 14; g.lineWidth = Math.min(16, 26 / (z - cam + 1)); g.lineCap = "round"; g.beginPath(); g.moveTo(...pt(z, k)); g.lineTo(...pt(z - 0.45, k)); g.stroke();
+    }
+  }
+  g.globalAlpha = 1;
+}
+const IRAMP = " .:-=+*xX#%@", ICOL = ["#1F4D33", "#2F8F56", "#7BD88F", "#F2C14E"];
+function idleFractal(g, w, h, t) {
+  g.fillStyle = "#040806"; g.fillRect(0, 0, w, h);
+  const fh = Math.max(14, Math.round(h / 52)); g.font = `${fh}px ui-monospace,Menlo,Consolas,monospace`; g.textBaseline = "top";
+  const cw = g.measureText("M").width, cols = Math.ceil(w / cw), rows = Math.ceil(h / fh), M = 44;
+  const ca = 2.75 + Math.sin(t * 0.11) * 0.55, cr = 0.7885 * Math.cos(ca), ci = 0.7885 * Math.sin(ca), zoom = 0.82 + Math.cos(t * 0.17) * 0.3, co = Math.cos(t * 0.05), si = Math.sin(t * 0.05);
+  for (let y = 0; y < rows; y++) {
+    const L = [[], [], [], []];
+    for (let x = 0; x < cols; x++) {
+      const u = (((x - cols / 2) * cw) / (h / 2)) * zoom, v = (((y - rows / 2) * fh) / (h / 2)) * zoom;
+      let a = u * co - v * si, b = u * si + v * co, n = 0;
+      while (n < M && a * a + b * b < 4) { const q = a * a - b * b + cr; b = 2 * a * b + ci; a = q; n++; }
+      const e = n >= M ? 0 : n / M, ch = IRAMP[Math.min(11, Math.floor(Math.pow(e, 0.7) * 13))], l = e < 0.12 ? 0 : e < 0.3 ? 1 : e < 0.6 ? 2 : 3;
+      for (let k = 0; k < 4; k++) L[k].push(k === l ? ch : " ");
+    }
+    L.forEach((c, k) => { const q = c.join("").trimEnd(); if (q) { g.fillStyle = ICOL[k]; g.fillText(q, 0, y * fh); } });
+  }
+  const msg = "C:\\XITZONE> rest between sets".slice(0, Math.floor(t * 14)) + (t % 1 < 0.5 ? "_" : " ");
+  g.fillStyle = "#040806"; g.fillRect(18, h - fh * 2.4, cw * 31, fh * 1.6); g.fillStyle = "#7BD88F"; g.fillText(msg, 24, h - fh * 2.1);
+}
+function idleFrame(now) {
+  if (!IDLE.on) return;
+  IDLE.raf = requestAnimationFrame(idleFrame);
+  const s = Math.max(0, now - IDLE.t0), kind = (IDLE.n + Math.floor(s / 45000)) % 2; // swap scenes every 45 seconds
+  if (now - IDLE.last < (kind ? 66 : 15)) return;
+  IDLE.last = now;
+  const k = kind ? 1 : Math.min(devicePixelRatio || 1, 1.5), w = innerWidth, h = innerHeight, cw = Math.round(w * k), ch = Math.round(h * k);
+  if (IDLE.c.width !== cw || IDLE.c.height !== ch) { IDLE.c.width = cw; IDLE.c.height = ch; }
+  IDLE.g.setTransform(k, 0, 0, k, 0, 0);
+  (kind ? idleFractal : idleTunnel)(IDLE.g, w, h, s / 1000);
+}
+function idleStart() { if (IDLE.on) return; IDLE.on = true; IDLE.from = null; IDLE.t0 = performance.now(); IDLE.last = 0; IDLE.el.hidden = false; IDLE.raf = requestAnimationFrame(idleFrame); }
+function idleStop() { IDLE.at = performance.now(); if (!IDLE.on) return; IDLE.on = false; IDLE.n++; cancelAnimationFrame(IDLE.raf); IDLE.el.hidden = true; }
+// stay out of the way of games, videos, typing and reading an article
+const idleBusy = () => {
+  const a = document.activeElement;
+  return document.hidden || !WALL.idle || !matchMedia("(hover:hover) and (pointer:fine)").matches || B.on || KT.on || !$("#boot").hidden || !$("#shut").hidden
+    || a?.matches?.("input,textarea,select,iframe,[contenteditable]") || $$("video").some((v) => !v.paused)
+    || ["quest", "kart", "paint", "train", "viewer", "journal", "signin"].some((id) => !wins[id].hidden);
+};
+setInterval(() => { if (IDLE.on) return; if (idleBusy()) IDLE.at = performance.now(); else if (performance.now() - IDLE.at > IDLE.wait) idleStart(); }, 1000);
+addEventListener("pointermove", (e) => {
+  if (!IDLE.on) { IDLE.at = performance.now(); return; }
+  if (performance.now() - IDLE.t0 < 400) return;
+  IDLE.from ||= [e.clientX, e.clientY];
+  if (Math.hypot(e.clientX - IDLE.from[0], e.clientY - IDLE.from[1]) > 3) idleStop();
+}, { passive: true });
+addEventListener("keydown", (e) => { if (IDLE.on) { e.preventDefault(); e.stopImmediatePropagation(); } idleStop(); }, true);
+["wheel", "pointerdown", "touchstart"].forEach((ev) => addEventListener(ev, idleStop, { capture: true, passive: true }));
+document.addEventListener("visibilitychange", idleStop);
+$("#idlego").onclick = (e) => { e.preventDefault(); setTimeout(idleStart, 150); };
+
 addEventListener("pointermove", (e) => { WALL.mx = (e.clientX / innerWidth - 0.5) * 2; }, { passive: true });
 $("#desktop").addEventListener("pointerdown", (e) => { if (!e.target.closest(".win,.ic")) WALL.rip.push({ x: e.clientX / 3, y: e.clientY / 3, t: WALL.t || 3 }); });
 document.addEventListener("pointerdown", (e) => {
@@ -3739,7 +3734,7 @@ function drawClip(g, x0, y0, S, st = {}) {
   g.restore();
 }
 const CLIP = { off: false, seen: new Set(), last: 0, t: 0, timer: 0, blinkAt: 0, talkUntil: 0, wave: 0, typing: 0, away: false };
-try { CLIP.off = localStorage.getItem("xz_clip_off") === "1"; CLIP.seen = new Set(JSON.parse(sessionStorage.getItem("xz_clip_seen") || "[]")); } catch (e) {}
+try { CLIP.off = localStorage.getItem("xz_clip_off") === "1"; } catch (e) {}
 const clipEl = $("#clip"), clipC = $("#clipc"), clipG = clipC.getContext("2d"), clipBub = $("#clipbub"), clipTxt = $("#cliptxt"), clipBtns = $("#clipbtns");
 function clipDodge() {
   const ag = wins.agent; let right = 14;
@@ -3779,23 +3774,6 @@ function clipSay(text, btns = [], { title = "CLIP.AI v0.98", ask = false } = {})
 }
 const clipDone = () => { clipBub.hidden = true; clipEl.classList.remove("talk"); clipPeek(); };
 function clipPeek() { clearTimeout(CLIP.peekT); if (!phone()) return; CLIP.peekT = setTimeout(() => { if (clipBub.hidden) clipEl.classList.add("peek"); }, 2500); }
-const CLIPTIPS = {
-  programs: "It looks like you're picking a program. Tip: choose the gym you actually train in, not the one you wish you trained in.",
-  paint: "It looks like you're making art. Would you like help? ...Kidding. You've got this. Hit 'Send to Cayd' when it's a masterpiece.",
-  quest: "It looks like you're trying to leave your comfort zone. Hold jump to go higher.",
-  kart: "It looks like you're trying to race. Pick a racer, or make a room and send your buddies the code.",
-  display: "It looks like you're redecorating. Neon Grid makes me look very shiny. Just saying.",
-  guestbook: "It looks like you're signing a guestbook. Bold move. Pick the 'Said yet' badge. It's my favorite.",
-  warp: "It looks like you're exploring your brain. Mine runs on a 486. Yours is way faster.",
-  journal: "It looks like you're reading. Respect. I just skim the headlines and pretend.",
-  about: "It looks like you're researching Cayd. Fun fact: the pixel version never misses leg day.",
-  contact: "It looks like you're writing to Cayd. Tip: say what you're training for. Better answers, faster.",
-  agent: "Oh, XZ-1! We go way back. It does the answers. I do the vibes.",
-  watch: "It looks like you're watching videos. Popcorn.exe not found. Protein shake.exe found.",
-  train: "It looks like you're installing a new you. Great choice. Be honest on the health check. I'll hold your papers.",
-  notepad: "It looks like you're writing a note! Would you like help? (I'm going to help either way.)",
-  trash: "It looks like you're opening the Comfort Zone. It's mostly excuses in there. I'd empty it.",
-};
 const CLIPQUIPS = [
   "Processing... done. Conclusion: the best program is the one you'll actually do.",
   "Did you know? Sleep is a performance enhancer. Legal in all 50 states.",
@@ -3803,23 +3781,10 @@ const CLIPQUIPS = [
   "Missing one day is life. Missing two is a pattern. Never miss twice.",
   "Error 418: I'm a paperclip, not a teapot. Anyway, drink some water.",
   "I was trained on 3.5-inch floppies and pure belief. You're doing great.",
-  "Rumor has it Cayd's pixel twin lives on this desktop. Stop moving your mouse and see.",
+  "Rumor has it Cayd's pixel twin lives on this desktop. Find him in the Fun Zone.",
   "Every rep is a vote for who you're becoming. I'm holding the ballots together. I'm a paperclip.",
 ];
-// Clip only speaks up on his own when he has something useful, at most 4 times a visit.
-const gaming = () => !wins.quest.hidden || !wins.kart.hidden || filmOn();
-function clipNudge(key, get, wait) {
-  if (CLIP.off || CLIP.away || CLIP.seen.has(key) || Date.now() - CLIP.last < 35000 || (CLIP.count = CLIP.count || 0) >= 4) return;
-  setTimeout(() => {
-    const a = get(); if (!a || !clipBub.hidden || gaming()) return; // never talk over a game
-    CLIP.seen.add(key); CLIP.last = Date.now(); CLIP.count++;
-    try { sessionStorage.setItem("xz_clip_seen", JSON.stringify([...CLIP.seen])); } catch (e) {}
-    clipSay(a.text, [...(a.chips || []).map(([l, fn]) => [l, () => { asker = "clip"; clipDone(); fn(); }]), ["No thanks", clipDone], ["Hide Clip", clipOff]]);
-  }, wait);
-}
-const winAt = {};
-function clipHook(id) { winAt[id] = Date.now(); clipNudge(id, () => (wins[id].hidden ? null : guide?.TIPS[id] ? guide.TIPS[id]() : CLIPTIPS[id] && { text: CLIPTIPS[id] }), 2500); }
-function clipAfter(id) { if (guide?.AFTER[id] && Date.now() - (winAt[id] || Date.now()) > 15000) clipNudge("after-" + id, () => (Object.entries(wins).some(([k, w]) => !w.hidden && guide.AFTER[k]) ? null : guide.AFTER[id]()), 1200); }
+// Nothing on this site opens or talks by itself: Clip answers only when someone clicks him.
 function clipMenu() {
   clipSay("What can I help you with? Pick one, or type it in your own words.", [
     ["What should I do next?", () => reply(guide?.next() || { text: "Start with a free week of training.", chips: [["Programs", () => openWin("programs")]] }, "clip")],
@@ -3835,7 +3800,7 @@ $("#clipask").onsubmit = (e) => {
   clipDone(); openWin("agent", { quiet: true }); asker = "agent"; add("you", v); handle(v);
 };
 function clipOff() {
-  clipSay("Fine. I'll be in the Start menu if you need me. *dramatically unbends*", []);
+  clipSay("Fine. I'll be in the Fun Zone if you need me. *dramatically unbends*", []);
   setTimeout(() => { CLIP.off = true; try { localStorage.setItem("xz_clip_off", "1"); } catch (e) {} clipEl.classList.add("leave"); setTimeout(() => { clipEl.classList.remove("leave"); clipHide(); }, 600); }, 2600);
 }
 function clipOn() { CLIP.off = false; try { localStorage.removeItem("xz_clip_off"); } catch (e) {} clipSay("I'm back! Did you miss me? Don't answer that.", [["Hi Clip", clipDone]]); }
@@ -3847,33 +3812,14 @@ $("#clip-menu").onclick = () => setTimeout(() => (CLIP.off ? clipOn() : clipMenu
 function clipAway() { CLIP.away = true; clipEl.classList.add("away"); }
 function clipBack() {
   CLIP.away = false; clipEl.classList.remove("away");
-  if (!CLIP.seen.has("buddy") && !CLIP.off && !clipEl.hidden) { CLIP.seen.add("buddy"); setTimeout(() => clipSay("It looks like Cayd was using your computer. I saw nothing. I'm a paperclip.", [["Ha", clipDone]]), 1400); }
 }
-function clipIntro() {
-  if (CLIP.off) return;
-  clipShow();
-  if (CLIP.seen.has("intro")) return;
-  setTimeout(() => {
-    if (CLIP.seen.has("intro") || gaming()) return; // the hello waits until the game is closed
-    CLIP.seen.add("intro"); CLIP.last = Date.now();
-    try { sessionStorage.setItem("xz_clip_seen", JSON.stringify([...CLIP.seen])); } catch (e) {}
-    clipSay("Hi! I'm Clip, your retro AI paperclip. It looks like you're trying to exit your comfort zone. Want help with that?", [
-      ["Yes, where do I start?", () => reply(guide?.next() || { text: "Start with a free week.", chips: [["Programs", () => openWin("programs")]] }, "clip")],
-      ["Just browsing", () => clipSay("Cool cool. I'll be right here. Click me anytime.", [["OK", clipDone]])],
-    ]);
-  }, phone() ? 6000 : 4000);
-}
-
 /* ============================================================ start */
 function startDesktop() {
   let want = location.hash.slice(1); const rm = want.match(/^race-([A-HJ-NP-Z2-9]{5})$/i); if (rm) { KT.join = rm[1].toUpperCase(); want = "kart"; }
   openWin("welcome", { quiet: true });
-  if (!phone()) setTimeout(() => openWin("agent", { quiet: true }), reduced ? 0 : 450);
   try { const a = sessionStorage.getItem("xz_after"); if (a) { sessionStorage.removeItem("xz_after"); want = a; } } catch (e) {}
   if (wins[want] && want !== "welcome") setTimeout(() => openWin(want), reduced ? 0 : 650);
-  resetIdle();
-  clipIntro();
-  if (!wins[want] || want === "welcome") offerSoon();
+  if (!CLIP.off) clipShow();
 }
 (async () => {
   let booted = false;
