@@ -2,6 +2,8 @@
    Everything is kept on the visitor's device. Only the "Send to Cayd" form sends anything, and only when they press it. */
 import { MOVES, HOLDS, WARM, COOL, AREAS, CARDIO, QS, PUSH, PLAN } from "./data.js?v=1";
 import { init as raceLab } from "./race.js?v=1";
+import { init as kitchenApp } from "./kitchen.js?v=1";
+import { init as gymApp } from "./gyms.js?v=1";
 
 const KEY = "xz_lab", root = (id) => document.getElementById("lb-" + id), $ = (s, r) => r.querySelector(s), $$ = (s, r) => [...r.querySelectorAll(s)];
 let H, D = {};
@@ -83,7 +85,7 @@ const LOGS = { strength: "strength", cardio: "cardio", move: "mobility", sleep: 
 const upsell = (t) => t === "strength" || t === "cardio" ? `<h3>Want a plan instead of one-offs?</h3><p>Every 12-week program has a free first week.</p><button class="lbbtn" type="button" data-open="programs">See the programs</button>` : t === "calm" ? `<h3>Want to go deeper?</h3><p>WARP is six weeks of one-on-one brain and body training for people who perform under pressure.</p><button class="lbbtn" type="button" data-open="warp">See WARP</button>` : "";
 
 /* ------------------------------------------------------------------ Health Lab hub */
-const TILES = [["score", "i-score", "Xitzone Score", "Find your weak spot in about 4 minutes."], ["build", "i-build", "Workout Builder", "A full workout for your time, gear and goal."], ["engine", "i-engine", "Engine Lab", "Heart zones, race paces and guided cardio."], ["race", "i-race", "Race Lab", "Your own 5K, half or marathon plan, built in seconds."], ["fix", "i-fix", "Fix-It Mobility", "Tap what's stiff. Get a guided routine."], ["reset", "i-reset", "Reset Room", "Breathe, focus, test your reactions, sleep."], ["macro", "i-macro", "Macros", "Dial in your calories and protein."], ["max", "i-max", "1-Rep Max", "Your max, percents and plate loader."]];
+const TILES = [["score", "i-score", "Xitzone Score", "Find your weak spot in about 4 minutes."], ["build", "i-build", "Workout Builder", "A full workout for your time, gear and goal."], ["engine", "i-engine", "Engine Lab", "Heart zones, race paces and guided cardio."], ["race", "i-race", "Race Lab", "Your own 5K, half or marathon plan, built in seconds."], ["fix", "i-fix", "Fix-It Mobility", "Tap what's stiff. Get a guided routine."], ["reset", "i-reset", "Reset Room", "Breathe, focus, test your reactions, sleep."], ["kitchen", "i-kitchen", "The Kitchen", "Spin up a healthy recipe that fits your goal."], ["macro", "i-macro", "Macros", "Dial in your calories and protein."], ["max", "i-max", "1-Rep Max", "Your max, percents and plate loader."], ["gyms", "i-gyms", "Gym Radar", "Find a gym near you and pick a good one."]];
 const tiles = (l) => `<div class="lbtiles">${l.map(([id, ic, t, d]) => `<button type="button" data-open="${id}"><svg aria-hidden="true"><use href="#${ic}"/></svg><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;
 const ring = (n) => `<div class="lbring" style="background:conic-gradient(#E9805F ${n}%,#3A3631 0)"><b>${n}<small>out of 100</small></b></div>`;
 const bars = (a) => { const low = Math.min(...Object.values(a)); return `<div class="lbareas">${Object.entries(a).map(([k, v]) => `<div class="${v === low ? "low" : ""}">${PLAN[k][0]}<span><i style="width:${v}%"></i></span><b>${v}</b></div>`).join("")}</div>`; };
@@ -103,7 +105,7 @@ function hub() {
     <h3>Ready for a real plan?</h3>${tiles([["programs", "i-folder", "12-week programs", "Eleven to pick from. Week 1 is free."], ["coach", "i-setup", "Train with Cayd", "Your own program and form checks."], ["warp", "i-warp", "WARP", "Private brain and body training."]])}
     <p class="rmtip" style="margin-top:20px">Your answers and history stay on this device. This is fitness education, not medical care.${s || D.log.length ? ` <button class="lblink" type="button" data-wipe>Erase my Health Lab data</button>` : ""}</p></div>`;
   if (s) wirePlan(r, () => { const y = r.scrollTop; hub(); r.scrollTop = y; });
-  const w = $("[data-wipe]", r); if (w) w.onclick = () => { if (w.dataset.sure) { D = { log: [] }; try { localStorage.removeItem(KEY); } catch (e) {} A = {}; step = -1; W = null; R = null; race.wipe(); if (root("race").innerHTML) race.open(); hub(); if (root("score").innerHTML) score(); } else { w.dataset.sure = 1; w.textContent = "Tap again to erase it all"; } };
+  const w = $("[data-wipe]", r); if (w) w.onclick = () => { if (w.dataset.sure) { D = { log: [] }; try { localStorage.removeItem(KEY); } catch (e) {} A = {}; step = -1; W = null; R = null; kitchen.wipe(); gyms.wipe(); race.wipe(); if (root("race").innerHTML) race.open(); hub(); if (root("score").innerHTML) score(); } else { w.dataset.sure = 1; w.textContent = "Tap again to erase it all"; } };
 }
 
 /* ------------------------------------------------------------------ Xitzone Score */
@@ -385,19 +387,19 @@ function react(b, say) {
 }
 
 /* ------------------------------------------------------------------ wiring */
-let race;
-const APPS = { lab: hub, score, build: builder, engine, fix, reset, race: () => race.open() };
+let race, kitchen, gyms;
+const APPS = { lab: hub, score, build: builder, engine, fix, reset, race: () => race.open(), kitchen: () => kitchen.open(), gyms: () => gyms.open() };
 export function init(h) {
-  H = h; race = raceLab({ H, data: () => D, save, esc, mmss, opts, tabs, ready, play, log });
+  H = h; const ctx = { H, data: () => D, save, esc, mmss, opts, tabs, ready, play, log }; race = raceLab(ctx); kitchen = kitchenApp(ctx); gyms = gymApp(ctx);
   return {
     open(id) { if (P?.id === id) return P.on ? draw() : draw(); APPS[id](); },
-    close(id) { if (P?.id === id) hold(); if (id === "race") race.stop(); if (id === "reset") { if (B) { quiet(); reset(); } clearTimeout(T); } },
+    close(id) { if (P?.id === id) hold(); if (id === "race") race.stop(); if (id === "gyms") gyms.stop(); if (id === "reset") { if (B) { quiet(); reset(); } clearTimeout(T); } },
     // Opens an app at the right spot. Used by Clip and XZ-1.
     go(id, opt) {
       if (P?.id === id) return draw();
       if (id === "fix" && AREAS[opt]) { R = opt; return flags(); }
       if (id === "build" && opt && Object.keys(opt).length) { F = { goal: "strength", time: 30, gear: D.gear == null ? "d" : ["g", "d", "b"][D.gear], level: 1, focus: "full", phase: "", avoid: "", ...opt }; W = build(); builder(); $(".rmout", root(id)).scrollIntoView({ block: "start" }); return; }
-      if (id === "race") return race.go(opt);
+      if (id === "race") return race.go(opt); if (id === "kitchen") return kitchen.go(opt); if (id === "gyms") return gyms.go(opt);
       want = typeof opt === "string" ? opt : ""; APPS[id]();
     },
     test: { MOVES, AREAS, build: (f) => { F = f; return { w: build(), min: 0 }; }, total, vdot, raceTime, race: () => race.test, grade: (a) => { A = a; return grade(); }, program, state: () => ({ P, D }) },
