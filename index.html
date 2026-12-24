@@ -505,7 +505,7 @@ details.warm li{margin:3px 0 3px 18px}
 .cobar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 24px;background:#1B1917;color:#fff}.cobar p{display:flex;align-items:baseline;gap:10px;font-size:16px;line-height:1.25}.cobar b{font-size:36px;line-height:1}
 @container (max-width:700px){.cohero img{height:520px;object-position:58% 0}.cohero:after{background:linear-gradient(0deg,rgba(12,10,9,.94) 20%,rgba(12,10,9,.55) 52%,rgba(12,10,9,0) 78%)}.cohero>div{left:20px;right:20px;bottom:24px}.cohero h2{font-size:46px}.co h3{padding:30px 20px 14px;font-size:30px}.coget{grid-template-columns:1fr;padding:0 20px}.pic{height:210px}.cohow{grid-template-columns:1fr 1fr;padding:0 20px}.cofaq{grid-template-columns:1fr;padding:32px 20px 0;gap:18px}.cofaq img{height:220px}.cofound{margin:20px 20px 28px}.coref{padding:12px 20px;font-size:16px}}
 @media (max-width:720px){.cobar{padding:10px 14px}.cobar p{display:block;font-size:13.5px}.cobar b{display:block;font-size:28px}.cobar .cogo{padding:16px 22px;font-size:17px}}
-body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[data-id=macro]):not([hidden])) #clip{display:none}
+body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[data-id=macro],[data-id=lab],[data-id=score],[data-id=build],[data-id=engine],[data-id=fix],[data-id=reset]):not([hidden])) #clip{display:none}
 .journey{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);background:#1B1917;color:#CFC8BC;font-size:13px}.journey li{padding:9px 6px;text-align:center}.journey li.on{background:#C2451F;color:#fff;font-weight:700}
 /* sign-up questions, bigger */
 .wzstep h2{font:400 27px/1.15 Anton,Impact,sans-serif}.wzsub{font-size:15px}.wzf,.wzrow,.wzrow b,.wzq,.wzagree,.wzreview,.wzlist,.wzstep p{font-size:14.5px}.wzsmall{font-size:13.5px!important}.wzf input:not([type=range]),.wzf select,.wzf textarea{font-size:16px;padding:8px}.wzc span{font-size:14px;padding:7px 11px}.wzsteps{font-size:13px}.wzbtns .btn{font-size:15px;min-height:40px;padding:6px 20px}#wzerr{font-size:14px}.wzprog{font-size:13px}
@@ -553,6 +553,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
 @container (max-width:640px){.mcgo{display:block}.mc .rmtabs .rmseg button{border:0;box-shadow:0 0 0 1px var(--dk)}.mc .rmtabs .rmseg button:last-child{grid-column:1/-1}.mctri{gap:6px}.mctri div{padding:10px}.mctri b{font-size:28px}.mctri span{font-size:14px}.mcpick{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="programs/peek.css?v=1">
+<link rel="stylesheet" href="lab/lab.css?v=1">
 </head>
 <body>
 
@@ -574,6 +575,13 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
     <symbol id="i-info" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="14" fill="#26231F"/><rect x="1" y="3" width="14" height="10" fill="#26231F"/><rect x="2" y="3" width="12" height="10" fill="#B8432A"/><rect x="4" y="2" width="8" height="12" fill="#B8432A"/><rect x="7" y="4" width="2" height="2" fill="#fff"/><rect x="7" y="7" width="2" height="5" fill="#fff"/></symbol>
     <symbol id="i-macro" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="1" width="8" height="1" fill="#8C867A"/><rect x="2" y="2" width="12" height="2" fill="#F3EFE8"/><rect x="1" y="4" width="14" height="8" fill="#F3EFE8"/><rect x="2" y="12" width="12" height="2" fill="#F3EFE8"/><rect x="4" y="14" width="8" height="1" fill="#8C867A"/><rect x="4" y="4" width="4" height="8" fill="#B8432A"/><rect x="8" y="4" width="4" height="4" fill="#F2C14E"/><rect x="8" y="8" width="4" height="4" fill="#5E8C3A"/><rect x="3" y="5" width="1" height="6" fill="#B8432A"/><rect x="12" y="5" width="1" height="3" fill="#F2C14E"/><rect x="12" y="8" width="1" height="3" fill="#5E8C3A"/></symbol>
     <symbol id="i-max" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="0" y="7" width="16" height="2" fill="#8C867A"/><rect x="2" y="3" width="2" height="10" fill="#B8432A"/><rect x="4" y="4" width="1" height="8" fill="#26231F"/><rect x="12" y="3" width="2" height="10" fill="#B8432A"/><rect x="11" y="4" width="1" height="8" fill="#26231F"/><rect x="6" y="7" width="4" height="2" fill="#E6E1D6"/><rect x="2" y="3" width="1" height="10" fill="#E08466"/><rect x="12" y="3" width="1" height="10" fill="#E08466"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="1" fill="#8C867A"/><rect x="7" y="2" width="2" height="4" fill="#F3EFE8"/><rect x="6" y="6" width="4" height="1" fill="#F3EFE8"/><rect x="5" y="7" width="6" height="2" fill="#F3EFE8"/><rect x="4" y="9" width="8" height="2" fill="#B8432A"/><rect x="3" y="11" width="10" height="2" fill="#B8432A"/><rect x="2" y="13" width="12" height="2" fill="#B8432A"/><rect x="6" y="10" width="1" height="1" fill="#F2C14E"/><rect x="9" y="12" width="1" height="1" fill="#F2C14E"/><rect x="5" y="13" width="1" height="1" fill="#F2C14E"/></symbol>
+    <symbol id="i-score" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#26231F"/><rect x="3" y="3" width="10" height="10" fill="#F3EFE8"/><rect x="4" y="9" width="2" height="3" fill="#B8432A"/><rect x="7" y="7" width="2" height="5" fill="#F2C14E"/><rect x="10" y="4" width="2" height="8" fill="#5E8C3A"/></symbol>
+    <symbol id="i-build" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="14" fill="#26231F"/><rect x="3" y="2" width="10" height="12" fill="#F3EFE8"/><rect x="5" y="0" width="6" height="3" fill="#8C867A"/><rect x="4" y="5" width="2" height="2" fill="#5E8C3A"/><rect x="7" y="5" width="5" height="1" fill="#26231F"/><rect x="4" y="8" width="2" height="2" fill="#5E8C3A"/><rect x="7" y="8" width="5" height="1" fill="#26231F"/><rect x="4" y="11" width="2" height="2" fill="#B8432A"/><rect x="7" y="11" width="4" height="1" fill="#26231F"/></symbol>
+    <symbol id="i-engine" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="2" width="4" height="2" fill="#B8432A"/><rect x="9" y="2" width="4" height="2" fill="#B8432A"/><rect x="2" y="4" width="12" height="4" fill="#B8432A"/><rect x="3" y="8" width="10" height="2" fill="#B8432A"/><rect x="5" y="10" width="6" height="2" fill="#B8432A"/><rect x="7" y="12" width="2" height="2" fill="#B8432A"/><rect x="1" y="7" width="4" height="1" fill="#F3EFE8"/><rect x="5" y="5" width="1" height="3" fill="#F3EFE8"/><rect x="6" y="4" width="1" height="6" fill="#F3EFE8"/><rect x="7" y="7" width="2" height="1" fill="#F3EFE8"/><rect x="9" y="6" width="1" height="2" fill="#F3EFE8"/><rect x="10" y="7" width="5" height="1" fill="#F3EFE8"/></symbol>
+    <symbol id="i-fix" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="3" height="3" fill="#F3EFE8"/><rect x="6" y="5" width="5" height="1" fill="#F3EFE8"/><rect x="3" y="6" width="11" height="1" fill="#F3EFE8"/><rect x="7" y="6" width="3" height="4" fill="#F3EFE8"/><rect x="6" y="10" width="2" height="4" fill="#F3EFE8"/><rect x="9" y="10" width="2" height="4" fill="#F3EFE8"/><rect x="9" y="6" width="2" height="2" fill="#B8432A"/><rect x="6" y="12" width="2" height="2" fill="#F2C14E"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="1" fill="#3E5670"/><rect x="3" y="3" width="10" height="2" fill="#3E5670"/><rect x="2" y="5" width="12" height="6" fill="#3E5670"/><rect x="3" y="11" width="10" height="2" fill="#3E5670"/><rect x="5" y="13" width="6" height="1" fill="#3E5670"/><rect x="6" y="5" width="4" height="1" fill="#F3EFE8"/><rect x="5" y="6" width="6" height="4" fill="#F3EFE8"/><rect x="6" y="10" width="4" height="1" fill="#F3EFE8"/><rect x="7" y="7" width="2" height="2" fill="#F2C14E"/></symbol>
+    <symbol id="i-fun" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="6" height="2" fill="#F2C14E"/><rect x="1" y="5" width="14" height="9" fill="#F2C14E"/><rect x="4" y="8" width="1" height="3" fill="#26231F"/><rect x="3" y="9" width="3" height="1" fill="#26231F"/><rect x="10" y="8" width="2" height="2" fill="#B8432A"/><rect x="12" y="10" width="1" height="1" fill="#5E8C3A"/></symbol>
     <symbol id="i-paint" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="12" height="11" fill="#26231F"/><rect x="2" y="4" width="10" height="9" fill="#F3EFE8"/><rect x="3" y="5" width="2" height="2" fill="#B8432A"/><rect x="6" y="5" width="2" height="2" fill="#3E5670"/><rect x="9" y="5" width="2" height="2" fill="#F2C14E"/><rect x="3" y="8" width="2" height="2" fill="#5E8C3A"/><rect x="6" y="8" width="2" height="2" fill="#A9D8DE"/><rect x="11" y="0" width="2" height="2" fill="#8C867A"/><rect x="10" y="2" width="2" height="2" fill="#8C867A"/><rect x="9" y="4" width="2" height="2" fill="#B8432A"/><rect x="13" y="1" width="2" height="2" fill="#8A3A23"/><rect x="12" y="3" width="2" height="2" fill="#8A3A23"/></symbol>
     <symbol id="i-kart" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="3" fill="#4A3426"/><rect x="6" y="2" width="4" height="1" fill="#3E5670"/><rect x="7" y="4" width="2" height="2" fill="#D9A27E"/><rect x="3" y="7" width="10" height="4" fill="#B8432A"/><rect x="4" y="6" width="8" height="1" fill="#B8432A"/><rect x="6" y="8" width="4" height="1" fill="#F2C14E"/><rect x="1" y="10" width="4" height="4" fill="#141414"/><rect x="11" y="10" width="4" height="4" fill="#141414"/><rect x="2" y="11" width="2" height="2" fill="#8C867A"/><rect x="12" y="11" width="2" height="2" fill="#8C867A"/><rect x="0" y="14" width="16" height="1" fill="#F3EFE8"/></symbol>
     <symbol id="i-book" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="14" fill="#6E2414"/><rect x="3" y="1" width="11" height="13" fill="#B8432A"/><rect x="3" y="14" width="11" height="1" fill="#F3EFE8"/><rect x="5" y="4" width="7" height="3" fill="#F3EFE8"/><rect x="6" y="5" width="5" height="1" fill="#26231F"/><rect x="2" y="1" width="1" height="14" fill="#26231F"/><rect x="8" y="9" width="1" height="1" fill="#F2C14E"/><rect x="7" y="10" width="3" height="1" fill="#F2C14E"/><rect x="8" y="11" width="1" height="1" fill="#F2C14E"/></symbol>
@@ -595,6 +603,8 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
   <nav id="icons" aria-label="Desktop">
     <button class="ic" data-open="welcome"><svg><use href="#i-web"/></svg><span>Welcome.htm</span></button>
     <button class="ic" data-open="coach"><svg><use href="#i-setup"/></svg><span>Train with Cayd</span></button>
+    <button class="ic" data-open="score"><svg><use href="#i-score"/></svg><span>Xitzone Score</span></button>
+    <button class="ic" data-open="lab"><svg><use href="#i-lab"/></svg><span>Health Lab</span></button>
     <button class="ic" data-open="programs"><svg><use href="#i-folder"/></svg><span>Programs</span></button>
     <button class="ic" data-open="warp"><svg><use href="#i-warp"/></svg><span>WARP Training</span></button>
     <button class="ic" data-open="journal"><svg><use href="#i-news"/></svg><span>Journal</span></button>
@@ -603,13 +613,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
     <button class="ic" data-open="contact"><svg><use href="#i-mail"/></svg><span>Contact</span></button>
     <button class="ic" data-open="agent"><svg><use href="#i-bot"/></svg><span>XZ-1 Agent</span></button>
     <a class="ic" href="portal/" style="text-decoration:none"><svg><use href="#i-key"/></svg><span>Client Login</span></a>
-    <button class="ic" data-open="max"><svg><use href="#i-max"/></svg><span>1-Rep Max</span></button>
-    <button class="ic" data-open="macro"><svg><use href="#i-macro"/></svg><span>Macros</span></button>
-    <button class="ic" data-open="paint"><svg><use href="#i-paint"/></svg><span>XZ Paint</span></button>
-    <button class="ic" data-open="kart"><svg><use href="#i-kart"/></svg><span>XZ Kart</span></button>
-    <button class="ic" data-open="guestbook"><svg><use href="#i-book"/></svg><span>Guestbook</span></button>
-    <button class="ic" data-open="notepad"><svg><use href="#i-note"/></svg><span>Notepad</span></button>
-    <button class="ic" data-open="display"><svg><use href="#i-disp"/></svg><span>Display</span></button>
+    <button class="ic" data-open="fun"><svg><use href="#i-fun"/></svg><span>Fun Zone</span></button>
     <button class="ic" data-open="trash"><svg><use href="#i-trash"/></svg><span>Comfort Zone</span></button>
   </nav>
 
@@ -628,11 +632,12 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
           <div class="kicker">Caydrick Bloomquist &middot; Performance Coach</div>
           <h1>Exit the<br><em>comfort zone.</em></h1>
           <p>12-week training programs matched to the gym you actually train in, with week 1 free, plus a journal on gym design, trends and what's next in the industry.</p>
-          <div class="cta"><button class="btn primary" data-open="programs">Get a free week</button><button class="btn" data-open="agent">Ask XZ-1</button><button class="btn" data-open="warp">Explore WARP</button><button class="btn primary" data-open="coach">Train with me</button><button class="btn" data-race>Race your buddies</button><button class="btn gbspark" data-gbsign>&#10022; Sign my guestbook!</button></div>
+          <div class="cta"><button class="btn primary" data-open="programs">Get a free week</button><button class="btn primary" data-open="score">Get my Xitzone Score</button><button class="btn" data-open="agent">Ask XZ-1</button><button class="btn" data-open="warp">Explore WARP</button><button class="btn primary" data-open="coach">Train with me</button><button class="btn" data-race>Race your buddies</button><button class="btn gbspark" data-gbsign>&#10022; Sign my guestbook!</button></div>
         </div>
         <button class="coachad" data-open="coach"><span class="cap"><b data-cprice></b><small>a month</small></span><span class="cat"><strong>Train with Cayd</strong><span>Your own program, form checks and a monthly team call. All online.</span><u>See what you get &rsaquo;</u></span></button>
         <div class="grid4">
           <button class="tile" data-open="programs"><h3><svg><use href="#i-folder"/></svg>Programs</h3><p>Eleven 12-week programs: lose fat, build muscle, run faster, get strong. Pick one and get week 1 free.</p><u>Open folder &rsaquo;</u></button>
+          <button class="tile" data-open="lab"><h3><svg><use href="#i-lab"/></svg>Health Lab</h3><p>Free tools: get your score, build a workout, set your macros, loosen up and calm down.</p><u>Open the lab &rsaquo;</u></button>
           <button class="tile" data-open="warp"><h3><svg><use href="#i-warp"/></svg>WARP</h3><p>Six weeks of brain and body training, one on one with Cayd. A private check-in every 2 weeks.</p><u>See WARP &rsaquo;</u></button>
           <button class="tile" data-open="journal"><h3><svg><use href="#i-news"/></svg>Journal</h3><p>Gym design, trends and what's next, from someone who designs the rooms.</p><u>Read &rsaquo;</u></button>
           <button class="tile" data-open="watch"><h3><svg><use href="#i-tv"/></svg>The Weekly Rep</h3><p>Floor plan to 3D, every week, on YouTube.</p><u>Play &rsaquo;</u></button>
@@ -908,6 +913,34 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
     </div></div>
     <div class="status"><span>A starting point for healthy adults, not medical advice</span><span>18+</span></div>
   </section>
+  <section class="win" data-id="lab" data-icon="i-lab" data-title="C:\Xitzone\Health Lab" data-w="940" data-h="740" data-x="c" data-y="8" aria-label="Health Lab">
+    <div class="wb in rm mc lb" id="lb-lab"></div>
+    <div class="status"><span>Fitness education, not medical care</span></div>
+  </section>
+  <section class="win" data-id="score" data-icon="i-score" data-title="SCORE.exe - Xitzone Score" data-w="860" data-h="740" data-x="c" data-y="8" aria-label="Xitzone Score">
+    <div class="wb in rm mc lb" id="lb-score"></div>
+    <div class="status"><span>Fitness education, not medical care</span></div>
+  </section>
+  <section class="win" data-id="build" data-icon="i-build" data-title="BUILD.exe - Workout Builder" data-w="960" data-h="740" data-x="c" data-y="8" aria-label="Workout Builder">
+    <div class="wb in rm mc lb" id="lb-build"></div>
+    <div class="status"><span>Stop if something hurts</span></div>
+  </section>
+  <section class="win" data-id="engine" data-icon="i-engine" data-title="ENGINE.exe - Engine Lab" data-w="820" data-h="740" data-x="c" data-y="8" aria-label="Engine Lab">
+    <div class="wb in rm mc lb" id="lb-engine"></div>
+    <div class="status"><span>Estimates, not lab tests</span></div>
+  </section>
+  <section class="win" data-id="fix" data-icon="i-fix" data-title="FIXIT.exe - Fix-It Mobility" data-w="780" data-h="720" data-x="c" data-y="8" aria-label="Fix-It Mobility">
+    <div class="wb in rm mc lb" id="lb-fix"></div>
+    <div class="status"><span>For stiffness, not injuries</span></div>
+  </section>
+  <section class="win" data-id="reset" data-icon="i-reset" data-title="RESET.exe - Reset Room" data-w="760" data-h="700" data-x="c" data-y="8" aria-label="Reset Room">
+    <div class="wb in rm mc lb" id="lb-reset"></div>
+    <div class="status"><span>Breathe easy</span></div>
+  </section>
+  <section class="win" data-id="fun" data-icon="i-fun" data-title="C:\Xitzone\Fun Zone" data-w="640" data-h="430" data-x="c" data-y="60" aria-label="Fun Zone">
+    <div class="wb in rm mc lb"><div class="pad"><h2>Rest day stuff</h2><div class="lbtiles" style="margin-top:12px"><button type="button" data-open="kart"><svg aria-hidden="true"><use href="#i-kart"/></svg><b>XZ Kart</b><span>Race solo or with friends.</span></button><button type="button" data-open="paint"><svg aria-hidden="true"><use href="#i-paint"/></svg><b>XZ Paint</b><span>Make something.</span></button><button type="button" data-open="guestbook"><svg aria-hidden="true"><use href="#i-book"/></svg><b>Guestbook</b><span>Say hi to Cayd.</span></button><button type="button" data-open="notepad"><svg aria-hidden="true"><use href="#i-note"/></svg><b>Notepad</b><span>Jot down your numbers.</span></button><button type="button" data-open="display"><svg aria-hidden="true"><use href="#i-disp"/></svg><b>Display</b><span>Change the look of the desktop.</span></button></div></div></div>
+    <div class="status"><span>5 items</span></div>
+  </section>
   <section class="win" data-id="notepad" data-icon="i-note" data-title="notes.txt - XZ Notepad" data-w="520" data-h="420" data-x="r" data-y="60" aria-label="XZ Notepad">
     <div class="npbar"><button class="btn" id="npnew">New</button><button class="btn" id="npsave">Save .txt</button><label><input type="checkbox" id="npwrap" checked> Word wrap</label><span id="npinfo"></span></div>
     <div class="wb in np"><textarea id="nptext" spellcheck="false" aria-label="Notepad text"></textarea></div>
@@ -971,6 +1004,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
     <a href="portal/" role="menuitem" class="feat"><svg><use href="#i-key"/></svg>Client Login<small>Coaching portal</small></a>
     <button data-open="coach" role="menuitem" class="feat"><svg><use href="#i-setup"/></svg>Train with Cayd<small>Online coaching, <span data-cprice></span> a month</small></button>
     <hr>
+    <button data-open="lab" role="menuitem"><svg><use href="#i-lab"/></svg>Health Lab<small>Score, workouts, food and more</small></button>
     <button data-open="programs" role="menuitem"><svg><use href="#i-folder"/></svg>Programs</button>
     <button data-open="warp" role="menuitem"><svg><use href="#i-warp"/></svg>WARP private training</button>
     <button data-open="journal" role="menuitem"><svg><use href="#i-news"/></svg>Journal</button>
@@ -1089,7 +1123,7 @@ function openWin(id, opts = {}) {
   focusWin(w);
   if (!was) onOpen[id]?.(opts); else opts && onOpen[id + ":again"]?.(opts);
   if (!was && !opts.quiet) clipHook(id);
-  if (!opts.quiet && location.hash !== "#" + id && ["programs", "warp", "journal", "watch", "about", "contact"].includes(id)) history.replaceState(null, "", "#" + id);
+  if (!opts.quiet && location.hash !== "#" + id && ["programs", "warp", "journal", "watch", "about", "contact", "macro", "max", "lab", "score", "build", "engine", "fix", "reset"].includes(id)) history.replaceState(null, "", "#" + id);
 }
 function closeWin(id) {
   const w = wins[id]; if (!w) return;
@@ -1290,6 +1324,17 @@ function openProgram(id) {
   out.onchange = (e) => { if (e.target.id === "rmbar") { bar[unit] = +e.target.value; draw(); $("#rmbar").focus({ preventScroll: true }); } };
   draw();
 })();
+
+/* ============================================================ Health Lab apps (lab/lab.js, loaded the first time one opens) */
+let labApp = null;
+const loadLab = () => (labApp ||= import("./lab/lab.js?v=1").then((m) => m.init({ esc, openWin, openProgram, PROGS, reduced, send: async (x) => {
+  await wzSave(x);
+  if (!location.search.includes("wzdemo")) fetch("https://formsubmit.co/ajax/caydrick@xitzone.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "Someone sent you their Xitzone Score", _template: "box", message: "Their score and answers are in the portal, behind your login:\nhttps://www.xitzone.com/portal/#/signups" }) }).catch(() => {});
+} })).catch((e) => { labApp = null; throw e; }));
+for (const id of ["lab", "score", "build", "engine", "fix", "reset"]) {
+  onOpen[id] = () => loadLab().then((x) => x.open(id)).catch((e) => { console.warn("lab", e); $("#lb-" + id).innerHTML = '<div class="pad"><h2>This didn\'t load</h2><p>Check your connection, then close this window and open it again.</p></div>'; });
+  onClose[id] = () => labApp?.then((x) => x.close(id)).catch(() => {});
+}
 
 /* ============================================================ macro calculator */
 (() => {
@@ -1749,6 +1794,15 @@ const GYM_WORDS = [
   [/apartment|multifamily|hotel|condo|home|living room|garage|hospitality/, "multifamily"], [/corporate|office|work|company|employer|lunch/, "corporate"],
   [/sport|athlete|team|speed|power|performance center/, "sport"], [/commercial|club|big box|chain|globo|\bgym\b/, "commercial"],
 ];
+// Checked before the program finder, so "build me a workout" opens the builder.
+const LAB_INTENTS = [
+  [/\b(health lab|lab|tools|apps)\b/, () => { openWin("lab"); say("Welcome to the Health Lab. Every tool is in here."); }],
+  [/\b(score|assess\w*|health check)\b/, () => { openWin("score"); say("Here's the Xitzone Score. About 4 minutes and you'll know where to start."); }],
+  [/\b(build (me )?a workout|workout builder|workout (today|for today)|quick workout|random workout)\b/, () => { openWin("build"); say("Workout Builder is open. Tell it your goal, time and gear."); }],
+  [/\b(heart rate|heart zones?|pace|paces|race predict\w*|vo2\w*|cardio)\b/, () => { openWin("engine"); say("Engine Lab is open: heart zones, race paces, fitness tests and guided cardio."); }],
+  [/\b(stiff\w*|sore|tight|mobility|stretch\w*)\b/, () => { openWin("fix"); say("Fix-It Mobility is open. Tap the spot that feels stiff."); }],
+  [/\b(stress\w*|breath\w*|calm|anxious|focus|sleep|reaction)\b/, () => { openWin("reset"); say("The Reset Room is open. Breathe, focus or plan your sleep."); }],
+];
 const INTENTS = [
   [/warp|neuro|brain|nervous|vestibular/, () => { openWin("warp"); say(`WARP is open. It is 6 weeks of private training with a check-in every 2 weeks, for one payment of ${WARP.PRICE}.`); }],
   [/journal|blog|read|post|article|design/, () => { openWin("journal"); say("Journal's open."); }],
@@ -1772,6 +1826,8 @@ const INTENTS = [
 function handle(raw) {
   const t = raw.toLowerCase().trim();
   if (!t) return;
+  const labHit = LAB_INTENTS.find(([r]) => r.test(t));
+  if (labHit) return labHit[1]();
   if (/program|workout|plan|free|train|lift|run/.test(t) || GYM_WORDS.some(([r]) => r.test(t))) {
     const hit = GYM_WORDS.find(([r]) => r.test(t));
     if (hit) return runMatch(hit[1]);
@@ -1895,7 +1951,7 @@ async function dbl(el, tk) {
   el.classList.add("pick"); await nap(380, tk); el.classList.remove("pick");
 }
 function ensureOpen(id) { const w = wins[id]; if (w.hidden) { openWin(id, { quiet: true }); B.cleanups.push(() => { if (!w.hidden) closeWin(id); }); } else focusWin(w); return w; }
-const ic = (id) => $(`.ic[data-open="${id}"]`);
+const ic = (id) => $(`.ic[data-open="${id}"]`) || $('.ic[data-open="fun"]');
 const headY = () => B.y - 26 * BS - 6;
 
 function drawCayd(g) {
@@ -2329,7 +2385,7 @@ function resetIdle() {
   if (reduced || !finePointer.matches || B.on) return;
   idle = setTimeout(() => {
     const a = document.activeElement;
-    if (document.hidden || ["paint", "kart", "train", "coach", "guestbook", "notepad", "max", "macro"].some((id) => !wins[id].hidden && wins[id].classList.contains("active")) || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
+    if (document.hidden || ["paint", "kart", "train", "coach", "guestbook", "notepad", "max", "macro", "lab", "score", "build", "engine", "fix", "reset"].some((id) => !wins[id].hidden && wins[id].classList.contains("active")) || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
     startSkit(false);
   }, 5000);
 }
