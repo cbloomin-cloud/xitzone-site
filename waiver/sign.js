@@ -57,7 +57,7 @@ f.onsubmit = async (e) => {
 const next = new URLSearchParams(location.search).get("next"), warp = next === "warp" && WARP.BUY, coaching = next === "coaching" && BUY;
 if (coaching || warp) {
   try { const [n, m] = JSON.parse(sessionStorage.getItem("xz_coach_who") || "[]"); if (n) el.name.value = n; if (m) el.email.value = m; } catch (e) {}
-  $("#price").textContent = warp ? WARP.PRICE : PRICE; $("#paygo").href = warp || BUY; if (warp) { $("#paygo").textContent = "Start WARP"; $("#what").textContent = "start WARP"; $("#per").textContent = ", one payment for all 6 weeks."; $("#bill").textContent = "It's a one-time charge. Nothing renews."; } $("#pay").hidden = false; $("#save").classList.add("alt");
+  $("#price").textContent = warp ? WARP.PRICE : PRICE; $("#paygo").href = warp || BUY; if (warp) { $("#paygo").textContent = "Start WARP"; $("#what").textContent = "start WARP"; $("#per").textContent = ", one payment for all 6 weeks."; $("#bill").textContent = "It's a one-time charge. Nothing renews. Full refund before week 1 is delivered, no refunds after that."; } $("#pay").hidden = false; $("#save").classList.add("alt");
   $("#dh").textContent = "Waiver signed"; $("#dnote").textContent = "Cayd has your signed waiver.";
   sentBy().then((r) => {
     if (!r || warp) return;
