@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Your friend link | Xitzone</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{background:#FBF9F5;color:#1B1917;font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:620px;margin:0 auto;padding-bottom:48px}.top{position:relative;color:#fff;background:#141414}.top img{display:block;width:100%;height:400px;object-fit:cover;object-position:60% 15%}
+.top:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,10,9,.94) 14%,rgba(12,10,9,.45) 52%,rgba(12,10,9,0) 80%)}
+.top div{position:absolute;z-index:1;left:22px;right:22px;bottom:22px}h1{font:400 44px/1.05 Anton,Impact,sans-serif}h2{font:400 27px/1.15 Anton,Impact,sans-serif;margin:34px 0 12px}.top p{margin-top:10px}
+section{padding:0 22px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.two div{border-radius:8px;padding:18px 16px;background:#E9E1D3}.two div+div{background:#1F5B3A;color:#fff}.two b{display:block;font:400 36px/1.1 Anton,Impact,sans-serif;margin-bottom:6px}
+.msg{background:#fff;border:1px solid #D9D0C1;border-radius:8px;padding:14px 16px;overflow-wrap:anywhere;white-space:pre-line}
+.go{display:block;width:100%;border:0;border-radius:6px;background:#C2451F;color:#fff;font:700 18px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;padding:17px;margin-top:12px;text-align:center;cursor:pointer}.go.alt{background:#1B1917}.go:focus-visible{outline:3px solid #1F5B3A;outline-offset:3px}
+ol,ul{padding-left:22px}li{margin-bottom:8px}ul{color:#4C4741;font-size:16px}
+</style></head><body><main>
+<div class="top"><img src="../images/coach-hero.jpg" alt="Cayd kneeling with a kettlebell" width="1200" height="800"><div><h1 id="hi">Bring a friend</h1><p id="lead">You need your own link from Cayd to use this page.</p></div></div>
+<section id="mine" hidden>
+  <div class="two"><div><b id="off"></b>off your friend's first month</div><div><b>Free month</b>of coaching for you</div></div>
+  <h2>Send this</h2>
+  <p class="msg" id="msg"></p>
+  <button class="go" id="share">Share with a friend</button>
+  <button class="go alt" id="copy">Copy just my link</button>
+  <h2>How it works</h2>
+  <ol><li>Your friend opens your link and signs up for online coaching.</li><li>Their discount is already in the link. No code to type.</li><li>When their second month is paid, your next month is free.</li></ol>
+  <h2>The small stuff</h2>
+  <ul><li>Your link is for people who are new to coaching with Cayd.</li><li>There's no limit. Three friends means three free months.</li><li>Not paying monthly right now? Cayd will save your free month for you.</li><li>If you post your link, say you get a free month when someone joins. It's only fair to them.</li><li>Cayd can change or end this offer, but any free month you've already earned is yours.</li></ul>
+</section></main>
+<script type="module">
+import { friend, OFF } from "../coaching/plan.js?v=2";
+const $ = (s) => document.querySelector(s), me = await friend(new URLSearchParams(location.search).get("me"));
+if (me) {
+  const link = `https://www.xitzone.com/coaching/?ref=${me.code}`;
+  const text = `I'm training online with Cayd. He writes my workouts and checks my form. This link takes $${OFF} off your first month, and I get a free month if you stick with it:`;
+  $("#hi").textContent = `${me.name}, bring a friend`; $("#lead").textContent = "They save on month one. You get a month free."; $("#off").textContent = `$${OFF}`;
+  $("#msg").textContent = `${text}\n${link}`; $("#mine").hidden = false;
+  const copy = async (b, t) => { const was = b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch (e) { b.textContent = "Press and hold the message to copy it"; } setTimeout(() => (b.textContent = was), 2200); };
+  $("#share").onclick = async (e) => { const b = e.currentTarget; if (!navigator.share) return copy(b, `${text}\n${link}`); try { await navigator.share({ text, url: link }); } catch (x) {} };
+  $("#copy").onclick = (e) => copy(e.currentTarget, link);
+}
+</script></body></html>
