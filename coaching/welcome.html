@@ -29,6 +29,7 @@ li b{display:block}p,li span{color:var(--muted)}a{color:var(--accent)}
 .ring i{width:104px;height:104px;border-radius:50%;background:#141414;display:grid;place-items:center;font:400 2.2rem/1 Anton,Impact,sans-serif;font-style:normal}
 .warm h3{font:400 1.7rem/1.2 Anton,Impact,sans-serif}.warm p{color:#CFC8BC;margin-top:6px}
 .warm button{margin-top:14px;padding:14px 24px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:700 1.05rem Inter,system-ui,sans-serif;cursor:pointer}
+.film{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:18px;background:#150B2E}
 @media (max-width:480px){.warm{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}}
 </style>
 </head>
@@ -40,6 +41,8 @@ li b{display:block}p,li span{color:var(--muted)}a{color:var(--accent)}
   <h2>Start right now</h2>
   <section class="warm" id="warm"><div class="ring" id="ring" aria-hidden="true"><i id="count">5:00</i></div>
     <div><h3 id="say" aria-live="polite">Your 5-minute warm-up</h3><p id="sub">5 easy moves, 1 minute each. All you need is a little floor space. Stop if anything hurts.</p><button type="button" id="go">Start warm-up</button></div></section>
+  <h2>How your training works</h2>
+  <video class="film" controls playsinline preload="none" poster="../film/training-poster.jpg" width="1280" height="720" aria-label="How online training works, 1 minute"><source src="../film/xitzone-online-training.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="../film/training.vtt" default></video>
   <h2>Next steps</h2>
   <ol>
     <li><b>Watch your email</b><span>You'll get an invite from TrueCoach. Open it on your phone and it will walk you through getting the app.</span></li>
