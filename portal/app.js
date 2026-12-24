@@ -1,7 +1,10 @@
 // Xitzone coaching portal: one coach (Cayd), a handful of online clients.
-import { createStore } from "./store.js?v=5";
+import { createStore } from "./store.js?v=6";
 import { TEMPLATES, WARMUP, COOLDOWN } from "./templates.js";
 import { COACH_EMAIL, SITE_URL } from "./config.js";
+import { VERSION, fullText } from "../waiver/text.js";
+import { printCopy, signedAt } from "../waiver/copy.js";
+const WAIVER_URL = new URL("../waiver/", SITE_URL).href;
 
 /* ------------------------------------------------------------------ helpers */
 const app = document.getElementById("app");
@@ -798,13 +801,18 @@ function sentScreen(c, w, more) {
 
 /* ------------------------------------------------------------------ coach: sign-ups from the homepage wizard */
 async function coachSignups(id) {
-  const [list, clients] = await Promise.all([store.listIntakes(), store.listClients()]);
+  const [list, clients, waivers] = await Promise.all([store.listIntakes(), store.listClients(), store.listWaivers().catch(() => null)]);
   if (id !== renderId) return;
   const has = new Set(clients.map((c) => c.id)), open = list.filter((x) => x.status !== "archived");
   app.innerHTML = `<div class="page-head"><div><div class="eyebrow">Train with Cayd</div><h1 class="display">Sign-ups</h1></div></div>
   ${open.length ? open.map((x) => { const mail = String(x.email || "").toLowerCase(), isC = has.has(mail); return `<div class="card" data-in="${esc(x.id)}"><div class="spread"><div><b>${esc(x.name)}</b> <span class="small muted">${esc(mail)}${x.phone ? " · " + esc(x.phone) : ""}</span></div><div class="row" style="gap:6px">${x.parqYes ? `<span class="chip warn">Health check: yes</span>` : ""}${isC ? `<span class="chip ok">Client</span>` : `<span class="chip">New</span>`}${x.created ? `<span class="chip dark">${esc(fmt(iso(new Date(x.created))))}</span>` : ""}</div></div>
     <p class="small" style="margin-top:8px"><b>Goals:</b> ${esc(x.goals)}</p><details style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:700">Read all answers</summary><p class="small" style="white-space:pre-wrap;margin-top:8px">${esc(x.summary)}</p></details>
     <div class="row" style="margin-top:12px">${isC ? `<a class="btn btn-dark btn-sm" href="#/c/${encodeURIComponent(mail)}/calendar">Open client</a>` : `<button class="btn btn-primary btn-sm" data-mk="${esc(x.id)}" type="button">Make client</button>`}<button class="btn btn-quiet btn-sm" data-ar="${esc(x.id)}" type="button">Archive</button></div></div>`; }).join("") : `<div class="card empty"><p><b>No sign-ups waiting.</b></p><p class="small">When someone finishes Train with Cayd on your homepage, they show up here.</p></div>`}`;
+  // Signed waivers. They can't be edited, and one whose wording was changed before sending gets flagged.
+  app.insertAdjacentHTML("beforeend", `<h2 class="display sec">Signed waivers</h2><div class="card"><p class="small">Text this link to a client. They read it, sign with a finger and it shows up here.</p><div class="row" style="margin-top:12px"><button class="btn btn-primary btn-sm" id="wcopy" type="button">Copy text and link</button><a class="btn btn-quiet btn-sm" href="${WAIVER_URL}" target="_blank" rel="noopener">Open the page</a></div></div>
+  ${!waivers ? `<div class="card empty"><p>Couldn't load the signed waivers. Refresh to try again.</p></div>` : waivers.length ? waivers.map((w, i) => `<div class="card"><div class="spread"><div><b>${esc(w.name)}</b> <span class="small muted">${esc(w.email)}</span>${w.child ? `<div class="small">For ${esc(w.child)} (under 18)</div>` : ""}<div class="small muted">Signed ${esc(signedAt(w.created))}</div></div><div class="row" style="gap:6px">${w.version !== VERSION ? `<span class="chip">Version ${esc(w.version)}</span>` : w.text !== fullText() ? `<span class="chip warn">Wording was changed</span>` : ""}<button class="btn btn-dark btn-sm" data-wv="${i}" type="button">Open or print</button></div></div></div>`).join("") : `<div class="card empty"><p>No signed waivers yet.</p></div>`}`);
+  $("#wcopy").onclick = async () => { try { await navigator.clipboard.writeText(`Before we start, please read and sign my training waiver. It takes about 2 minutes on your phone: ${WAIVER_URL}`); toast("Copied. Paste it in a text."); } catch (e) { toast("Couldn't copy. Open the page and share it instead."); } };
+  $$("[data-wv]").forEach((b) => (b.onclick = () => printCopy(waivers[+b.dataset.wv])));
   $$("[data-ar]").forEach((b) => (b.onclick = async () => { try { await store.updateIntake(b.dataset.ar, { status: "archived" }); render(); } catch (e) { toast(authError(e)); } }));
   $$("[data-mk]").forEach((b) => (b.onclick = async () => {
     const x = list.find((q) => q.id === b.dataset.mk), mail = String(x.email).toLowerCase(); b.disabled = true;
