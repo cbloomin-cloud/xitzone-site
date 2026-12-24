@@ -13,6 +13,20 @@ export const INCLUDED = [
   ["A 12-week program, free", "Pick any one from the shop"],
 ];
 
+// WARP: the private one-on-one package. It has its own Stripe link, and referral codes don't apply to it.
+export const WARP = {
+  PRICE: "$199",
+  BUY: "https://buy.stripe.com/28E7sD9rd6OZbQwbFk7ok0c",
+  INCLUDED: [
+    ["Private check-in every 2 weeks", "30 minutes, one on one with Cayd, live online"],
+    ["The 5-minute daily routine", "Eye drills, breathing and self-talk. All you need is your thumbs"],
+    ["The 30-minute Overdrive", "Once or twice a week, from seated up to walking"],
+    ["Strength and intervals", "2 to 3 short sessions a week, built around your sport or job"],
+    ["A test in week 1 and week 6", "Focus, calm, sleep and balance, so you can see what changed"],
+    ["Message Cayd", "A reply within one business day, in the TrueCoach app"],
+  ],
+};
+
 // Referrals: a friend's link is xitzone.com/coaching/?ref=name. The friend gets OFF dollars off month one through the
 // Stripe promo code NAME50. Each approved name is stored as a fingerprint, so client names never sit in this public file.
 export const OFF = 50;
