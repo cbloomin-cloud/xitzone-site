@@ -508,7 +508,7 @@ details.warm li{margin:3px 0 3px 18px}
 @container (max-width:700px){.cohero img{height:520px;object-position:58% 0}.cohero:after{background:linear-gradient(0deg,rgba(12,10,9,.94) 20%,rgba(12,10,9,.55) 52%,rgba(12,10,9,0) 78%)}.cohero>div{left:20px;right:20px;bottom:24px}.cohero h2{font-size:46px}.co h3{padding:30px 20px 14px;font-size:30px}.coget{grid-template-columns:1fr;padding:0 20px}.pic{height:210px}.cohow{grid-template-columns:1fr 1fr;padding:0 20px}.cofaq{grid-template-columns:1fr;padding:32px 20px 0;gap:18px}.cofaq img{height:220px}.cofound{margin:20px 20px 28px}.coref{padding:12px 20px;font-size:16px}}
 @media (max-width:720px){.cobar{padding:10px 14px}.cobar p{display:block;font-size:13.5px}.cobar b{display:block;font-size:28px}.cobar .cogo{padding:16px 22px;font-size:17px}}
 @media (max-width:640px){body:has(.win[data-id=agent].active:not([hidden])) :is(#clip,#clipbub){display:none!important}}
-body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[data-id=macro],[data-id=lab],[data-id=score],[data-id=build],[data-id=engine],[data-id=race],[data-id=signin],[data-id=locker],[data-id=combine],[data-id=moves],[data-id=kitchen],[data-id=gyms],[data-id=fix],[data-id=reset],[data-id=gear]):not([hidden])) #clip:not(.talk){display:none}
+body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[data-id=macro],[data-id=lab],[data-id=score],[data-id=build],[data-id=engine],[data-id=race],[data-id=signin],[data-id=locker],[data-id=combine],[data-id=moves],[data-id=kitchen],[data-id=gyms],[data-id=fix],[data-id=reset],[data-id=gear],[data-id=quest]):not([hidden])) #clip:not(.talk){display:none}
 .journey{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);background:#1B1917;color:#CFC8BC;font-size:13px}.journey li{padding:9px 6px;text-align:center}.journey li.on{background:#C2451F;color:#fff;font-weight:700}
 /* sign-up questions, bigger */
 .wzstep h2{font:400 27px/1.15 Anton,Impact,sans-serif}.wzsub{font-size:15px}.wzf,.wzrow,.wzrow b,.wzq,.wzagree,.wzreview,.wzlist,.wzstep p{font-size:14.5px}.wzsmall{font-size:13.5px!important}.wzf input:not([type=range]),.wzf select,.wzf textarea{font-size:16px;padding:8px}.wzc span{font-size:14px;padding:7px 11px}.wzsteps{font-size:13px}.wzbtns .btn{font-size:15px;min-height:40px;padding:6px 20px}#wzerr{font-size:14px}.wzprog{font-size:13px}
@@ -2952,8 +2952,8 @@ document.addEventListener("click", (e) => { if (e.target.closest("[data-race]"))
 
 /* ============================================================ Exit Quest (game/quest.js, loaded the first time it opens) */
 let questP;
-onOpen.quest = () => (questP ||= import("./game/quest.js?v=1").then((m) => m.init({ box: $("#questbox"), cayd: CAYD, pal: CPAL, kettle: KETTLE, kpal: KPAL, critic: KCRIT, active: () => !wins.quest.hidden && wins.quest.classList.contains("active") && !B.on, openWin }))).then((q) => { if (!wins.quest.hidden) q.open(); }).catch((e) => { console.warn("quest", e); questP = null; $("#questbox").innerHTML = '<p style="padding:16px">The game did not load. Check your connection, then close this window and open it again.</p>'; });
-onClose.quest = () => questP?.then((q) => q?.close()).catch(() => {});
+onOpen.quest = () => (clipDone(), questP ||= import("./game/quest.js?v=1").then((m) => m.init({ box: $("#questbox"), cayd: CAYD, pal: CPAL, kettle: KETTLE, kpal: KPAL, critic: KCRIT, active: () => !wins.quest.hidden && wins.quest.classList.contains("active") && !B.on, openWin }))).then((q) => { if (!wins.quest.hidden) q.open(); }).catch((e) => { console.warn("quest", e); questP = null; $("#questbox").innerHTML = '<p style="padding:16px">The game did not load. Check your connection, then close this window and open it again.</p>'; });
+onClose.quest = () => { questP?.then((q) => q?.close()).catch(() => {}); clipIntro(); };
 
 /* ============================================================ XZ Kart menu + online play
    Friends connect browser to browser (WebRTC). Firestore only carries the connection handshake
@@ -3781,7 +3781,7 @@ const CLIPQUIPS = [
 function clipNudge(key, get, wait) {
   if (CLIP.off || CLIP.away || CLIP.seen.has(key) || Date.now() - CLIP.last < 35000 || (CLIP.count = CLIP.count || 0) >= 4) return;
   setTimeout(() => {
-    const a = get(); if (!a || !clipBub.hidden) return;
+    const a = get(); if (!a || !clipBub.hidden || !wins.quest.hidden) return; // never talk over the platform game
     CLIP.seen.add(key); CLIP.last = Date.now(); CLIP.count++;
     try { sessionStorage.setItem("xz_clip_seen", JSON.stringify([...CLIP.seen])); } catch (e) {}
     clipSay(a.text, [...(a.chips || []).map(([l, fn]) => [l, () => { asker = "clip"; clipDone(); fn(); }]), ["No thanks", clipDone], ["Hide Clip", clipOff]]);
@@ -3824,7 +3824,7 @@ function clipIntro() {
   clipShow();
   if (CLIP.seen.has("intro")) return;
   setTimeout(() => {
-    if (CLIP.seen.has("intro")) return;
+    if (CLIP.seen.has("intro") || !wins.quest.hidden) return; // the hello waits until the game is closed
     CLIP.seen.add("intro"); CLIP.last = Date.now();
     try { sessionStorage.setItem("xz_clip_seen", JSON.stringify([...CLIP.seen])); } catch (e) {}
     clipSay("Hi! I'm Clip, your retro AI paperclip. It looks like you're trying to exit your comfort zone. Want help with that?", [
