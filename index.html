@@ -334,7 +334,8 @@ details.warm li{margin:3px 0 3px 18px}
 #cliptxt{margin:8px 10px 0;font-size:12.5px;line-height:1.45;min-height:18px;user-select:text}
 .clipthink{font:400 17px var(--term);color:#2F5A2F}.clipthink:after{content:"";animation:clipdots 1s steps(4) infinite}
 @keyframes clipdots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
-#clipbtns{display:flex;flex-wrap:wrap;gap:4px;margin:8px 10px 0}#clipbtns .btn{font-size:11px;padding:3px 8px;min-height:24px}
+#clipbtns{display:flex;flex-wrap:wrap;gap:4px;margin:8px 10px 0}#clipask{display:flex;gap:4px;margin:8px 10px 2px}#clipask[hidden]{display:none}#clipask input{flex:1;min-width:0;font:14px var(--ui);padding:5px 7px;border:2px inset #D9D3C6;background:#fff;color:#141414}#clipask .btn{font-size:12px;padding:3px 10px}@media (max-width:720px){#clipask input{font-size:16px}#clipbtns .btn{font-size:13px!important;min-height:36px!important}}
+#clipbtns .btn{font-size:11px;padding:3px 8px;min-height:24px}
 @media (max-width:720px){#clipc{width:72px;height:90px}#clipbub{width:min(250px,calc(100vw - 40px));margin-right:10px}#clip{right:6px}}
 @media (prefers-reduced-motion:reduce){#clip.drop{animation:none}#clip{transition:none}}
 /* ---------- Guestbook ---------- */
@@ -505,7 +506,7 @@ details.warm li{margin:3px 0 3px 18px}
 .cobar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 24px;background:#1B1917;color:#fff}.cobar p{display:flex;align-items:baseline;gap:10px;font-size:16px;line-height:1.25}.cobar b{font-size:36px;line-height:1}
 @container (max-width:700px){.cohero img{height:520px;object-position:58% 0}.cohero:after{background:linear-gradient(0deg,rgba(12,10,9,.94) 20%,rgba(12,10,9,.55) 52%,rgba(12,10,9,0) 78%)}.cohero>div{left:20px;right:20px;bottom:24px}.cohero h2{font-size:46px}.co h3{padding:30px 20px 14px;font-size:30px}.coget{grid-template-columns:1fr;padding:0 20px}.pic{height:210px}.cohow{grid-template-columns:1fr 1fr;padding:0 20px}.cofaq{grid-template-columns:1fr;padding:32px 20px 0;gap:18px}.cofaq img{height:220px}.cofound{margin:20px 20px 28px}.coref{padding:12px 20px;font-size:16px}}
 @media (max-width:720px){.cobar{padding:10px 14px}.cobar p{display:block;font-size:13.5px}.cobar b{display:block;font-size:28px}.cobar .cogo{padding:16px 22px;font-size:17px}}
-body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[data-id=macro],[data-id=lab],[data-id=score],[data-id=build],[data-id=engine],[data-id=fix],[data-id=reset]):not([hidden])) #clip{display:none}
+body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[data-id=macro],[data-id=lab],[data-id=score],[data-id=build],[data-id=engine],[data-id=fix],[data-id=reset],[data-id=gear]):not([hidden])) #clip:not(.talk){display:none}
 .journey{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);background:#1B1917;color:#CFC8BC;font-size:13px}.journey li{padding:9px 6px;text-align:center}.journey li.on{background:#C2451F;color:#fff;font-weight:700}
 /* sign-up questions, bigger */
 .wzstep h2{font:400 27px/1.15 Anton,Impact,sans-serif}.wzsub{font-size:15px}.wzf,.wzrow,.wzrow b,.wzq,.wzagree,.wzreview,.wzlist,.wzstep p{font-size:14.5px}.wzsmall{font-size:13.5px!important}.wzf input:not([type=range]),.wzf select,.wzf textarea{font-size:16px;padding:8px}.wzc span{font-size:14px;padding:7px 11px}.wzsteps{font-size:13px}.wzbtns .btn{font-size:15px;min-height:40px;padding:6px 20px}#wzerr{font-size:14px}.wzprog{font-size:13px}
@@ -553,7 +554,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
 @container (max-width:640px){.mcgo{display:block}.mc .rmtabs .rmseg button{border:0;box-shadow:0 0 0 1px var(--dk)}.mc .rmtabs .rmseg button:last-child{grid-column:1/-1}.mctri{gap:6px}.mctri div{padding:10px}.mctri b{font-size:28px}.mctri span{font-size:14px}.mcpick{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="programs/peek.css?v=1">
-<link rel="stylesheet" href="lab/lab.css?v=1">
+<link rel="stylesheet" href="lab/lab.css?v=2">
 </head>
 <body>
 
@@ -582,6 +583,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
     <symbol id="i-fix" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="3" height="3" fill="#F3EFE8"/><rect x="6" y="5" width="5" height="1" fill="#F3EFE8"/><rect x="3" y="6" width="11" height="1" fill="#F3EFE8"/><rect x="7" y="6" width="3" height="4" fill="#F3EFE8"/><rect x="6" y="10" width="2" height="4" fill="#F3EFE8"/><rect x="9" y="10" width="2" height="4" fill="#F3EFE8"/><rect x="9" y="6" width="2" height="2" fill="#B8432A"/><rect x="6" y="12" width="2" height="2" fill="#F2C14E"/></symbol>
     <symbol id="i-reset" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="1" fill="#3E5670"/><rect x="3" y="3" width="10" height="2" fill="#3E5670"/><rect x="2" y="5" width="12" height="6" fill="#3E5670"/><rect x="3" y="11" width="10" height="2" fill="#3E5670"/><rect x="5" y="13" width="6" height="1" fill="#3E5670"/><rect x="6" y="5" width="4" height="1" fill="#F3EFE8"/><rect x="5" y="6" width="6" height="4" fill="#F3EFE8"/><rect x="6" y="10" width="4" height="1" fill="#F3EFE8"/><rect x="7" y="7" width="2" height="2" fill="#F2C14E"/></symbol>
     <symbol id="i-fun" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="6" height="2" fill="#F2C14E"/><rect x="1" y="5" width="14" height="9" fill="#F2C14E"/><rect x="4" y="8" width="1" height="3" fill="#26231F"/><rect x="3" y="9" width="3" height="1" fill="#26231F"/><rect x="10" y="8" width="2" height="2" fill="#B8432A"/><rect x="12" y="10" width="1" height="1" fill="#5E8C3A"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="6" width="2" height="4" fill="#26231F"/><rect x="3" y="4" width="2" height="8" fill="#B8432A"/><rect x="5" y="7" width="6" height="2" fill="#8C867A"/><rect x="11" y="4" width="2" height="8" fill="#B8432A"/><rect x="13" y="6" width="2" height="4" fill="#26231F"/><rect x="3" y="4" width="2" height="1" fill="#E9805F"/><rect x="11" y="4" width="2" height="1" fill="#E9805F"/><rect x="5" y="7" width="6" height="1" fill="#F3EFE8"/></symbol>
     <symbol id="i-paint" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="12" height="11" fill="#26231F"/><rect x="2" y="4" width="10" height="9" fill="#F3EFE8"/><rect x="3" y="5" width="2" height="2" fill="#B8432A"/><rect x="6" y="5" width="2" height="2" fill="#3E5670"/><rect x="9" y="5" width="2" height="2" fill="#F2C14E"/><rect x="3" y="8" width="2" height="2" fill="#5E8C3A"/><rect x="6" y="8" width="2" height="2" fill="#A9D8DE"/><rect x="11" y="0" width="2" height="2" fill="#8C867A"/><rect x="10" y="2" width="2" height="2" fill="#8C867A"/><rect x="9" y="4" width="2" height="2" fill="#B8432A"/><rect x="13" y="1" width="2" height="2" fill="#8A3A23"/><rect x="12" y="3" width="2" height="2" fill="#8A3A23"/></symbol>
     <symbol id="i-kart" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="3" fill="#4A3426"/><rect x="6" y="2" width="4" height="1" fill="#3E5670"/><rect x="7" y="4" width="2" height="2" fill="#D9A27E"/><rect x="3" y="7" width="10" height="4" fill="#B8432A"/><rect x="4" y="6" width="8" height="1" fill="#B8432A"/><rect x="6" y="8" width="4" height="1" fill="#F2C14E"/><rect x="1" y="10" width="4" height="4" fill="#141414"/><rect x="11" y="10" width="4" height="4" fill="#141414"/><rect x="2" y="11" width="2" height="2" fill="#8C867A"/><rect x="12" y="11" width="2" height="2" fill="#8C867A"/><rect x="0" y="14" width="16" height="1" fill="#F3EFE8"/></symbol>
     <symbol id="i-book" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="14" fill="#6E2414"/><rect x="3" y="1" width="11" height="13" fill="#B8432A"/><rect x="3" y="14" width="11" height="1" fill="#F3EFE8"/><rect x="5" y="4" width="7" height="3" fill="#F3EFE8"/><rect x="6" y="5" width="5" height="1" fill="#26231F"/><rect x="2" y="1" width="1" height="14" fill="#26231F"/><rect x="8" y="9" width="1" height="1" fill="#F2C14E"/><rect x="7" y="10" width="3" height="1" fill="#F2C14E"/><rect x="8" y="11" width="1" height="1" fill="#F2C14E"/></symbol>
@@ -607,6 +609,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
     <button class="ic" data-open="lab"><svg><use href="#i-lab"/></svg><span>Health Lab</span></button>
     <button class="ic" data-open="programs"><svg><use href="#i-folder"/></svg><span>Programs</span></button>
     <button class="ic" data-open="warp"><svg><use href="#i-warp"/></svg><span>WARP Training</span></button>
+    <button class="ic" data-open="gear"><svg><use href="#i-gear"/></svg><span>Gym Gear</span></button>
     <button class="ic" data-open="journal"><svg><use href="#i-news"/></svg><span>Journal</span></button>
     <button class="ic" data-open="watch"><svg><use href="#i-tv"/></svg><span>The Weekly Rep</span></button>
     <button class="ic" data-open="about"><svg><use href="#i-id"/></svg><span>About_Me</span></button>
@@ -638,6 +641,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
         <div class="grid4">
           <button class="tile" data-open="programs"><h3><svg><use href="#i-folder"/></svg>Programs</h3><p>Eleven 12-week programs: lose fat, build muscle, run faster, get strong. Pick one and get week 1 free.</p><u>Open folder &rsaquo;</u></button>
           <button class="tile" data-open="lab"><h3><svg><use href="#i-lab"/></svg>Health Lab</h3><p>Free tools: get your score, build a workout, set your macros, loosen up and calm down.</p><u>Open the lab &rsaquo;</u></button>
+          <button class="tile" data-open="gear"><h3><svg><use href="#i-gear"/></svg>Gym Gear</h3><p>Setting up your own space? Tell me about it and I'll send ideas that fit your room and budget.</p><u>Plan my setup &rsaquo;</u></button>
           <button class="tile" data-open="warp"><h3><svg><use href="#i-warp"/></svg>WARP</h3><p>Six weeks of brain and body training, one on one with Cayd. A private check-in every 2 weeks.</p><u>See WARP &rsaquo;</u></button>
           <button class="tile" data-open="journal"><h3><svg><use href="#i-news"/></svg>Journal</h3><p>Gym design, trends and what's next, from someone who designs the rooms.</p><u>Read &rsaquo;</u></button>
           <button class="tile" data-open="watch"><h3><svg><use href="#i-tv"/></svg>The Weekly Rep</h3><p>Floor plan to 3D, every week, on YouTube.</p><u>Play &rsaquo;</u></button>
@@ -660,9 +664,9 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
   <section class="win" data-id="agent" data-icon="i-bot" data-title="XZ-1 Agent" data-w="370" data-h="470" data-x="r" data-y="b" aria-label="XZ-1 agent">
     <div class="wb in" style="overflow:hidden">
       <div class="agent">
-        <div class="agent-head"><svg><use href="#i-bot"/></svg><div><b>XZ-1</b><small><span class="dot"></span>online &middot; finds programs, opens things</small></div></div>
+        <div class="agent-head"><svg><use href="#i-bot"/></svg><div><b>XZ-1</b><small><span class="dot"></span>online &middot; knows this whole site</small></div></div>
         <div id="agent-log" aria-live="polite"></div>
-        <form id="agent-form" autocomplete="off"><input id="agent-in" placeholder="type here, e.g. 'I train at a fire station'" aria-label="Message XZ-1"><button>SEND</button></form>
+        <form id="agent-form" autocomplete="off"><input id="agent-in" placeholder="try: 20 minute dumbbell workout" aria-label="Message XZ-1"><button>SEND</button></form>
       </div>
     </div>
   </section>
@@ -937,6 +941,10 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
     <div class="wb in rm mc lb" id="lb-reset"></div>
     <div class="status"><span>Breathe easy</span></div>
   </section>
+  <section class="win" data-id="gear" data-icon="i-gear" data-title="GEAR.exe - Gym Gear Finder" data-w="900" data-h="740" data-x="c" data-y="8" aria-label="Gym Gear Finder">
+    <div class="wb in rm mc lb" id="lb-gear"></div>
+    <div class="status"><span>Product photos from Johnson Fitness &amp; Wellness</span></div>
+  </section>
   <section class="win" data-id="fun" data-icon="i-fun" data-title="C:\Xitzone\Fun Zone" data-w="640" data-h="430" data-x="c" data-y="60" aria-label="Fun Zone">
     <div class="wb in rm mc lb"><div class="pad"><h2>Rest day stuff</h2><div class="lbtiles" style="margin-top:12px"><button type="button" data-open="kart"><svg aria-hidden="true"><use href="#i-kart"/></svg><b>XZ Kart</b><span>Race solo or with friends.</span></button><button type="button" data-open="paint"><svg aria-hidden="true"><use href="#i-paint"/></svg><b>XZ Paint</b><span>Make something.</span></button><button type="button" data-open="guestbook"><svg aria-hidden="true"><use href="#i-book"/></svg><b>Guestbook</b><span>Say hi to Cayd.</span></button><button type="button" data-open="notepad"><svg aria-hidden="true"><use href="#i-note"/></svg><b>Notepad</b><span>Jot down your numbers.</span></button><button type="button" data-open="display"><svg aria-hidden="true"><use href="#i-disp"/></svg><b>Display</b><span>Change the look of the desktop.</span></button></div></div></div>
     <div class="status"><span>5 items</span></div>
@@ -1005,6 +1013,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
     <button data-open="coach" role="menuitem" class="feat"><svg><use href="#i-setup"/></svg>Train with Cayd<small>Online coaching, <span data-cprice></span> a month</small></button>
     <hr>
     <button data-open="lab" role="menuitem"><svg><use href="#i-lab"/></svg>Health Lab<small>Score, workouts, food and more</small></button>
+    <button data-open="gear" role="menuitem"><svg><use href="#i-gear"/></svg>Gym Gear</button>
     <button data-open="programs" role="menuitem"><svg><use href="#i-folder"/></svg>Programs</button>
     <button data-open="warp" role="menuitem"><svg><use href="#i-warp"/></svg>WARP private training</button>
     <button data-open="journal" role="menuitem"><svg><use href="#i-news"/></svg>Journal</button>
@@ -1027,7 +1036,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
   </div>
 </div>
 <div id="clip" hidden aria-live="polite">
-  <div id="clipbub" class="out" hidden><div class="cliphead"><span id="cliphd">CLIP.AI v0.98</span><button id="clipx" aria-label="Close tip">&times;</button></div><p id="cliptxt"></p><div id="clipbtns"></div></div>
+  <div id="clipbub" class="out" hidden><div class="cliphead"><span id="cliphd">CLIP.AI v0.98</span><button id="clipx" aria-label="Close tip">&times;</button></div><p id="cliptxt"></p><div id="clipbtns"></div><form id="clipask" autocomplete="off" hidden><input aria-label="Ask Clip" maxlength="200" placeholder="Ask me something"><button class="btn">Ask</button></form></div>
   <canvas id="clipc" width="96" height="120" role="button" aria-label="Clip, your retro AI paperclip assistant. Click for help." tabindex="0"></canvas>
 </div>
 <footer id="taskbar">
@@ -1123,13 +1132,13 @@ function openWin(id, opts = {}) {
   focusWin(w);
   if (!was) onOpen[id]?.(opts); else opts && onOpen[id + ":again"]?.(opts);
   if (!was && !opts.quiet) clipHook(id);
-  if (!opts.quiet && location.hash !== "#" + id && ["programs", "warp", "journal", "watch", "about", "contact", "macro", "max", "lab", "score", "build", "engine", "fix", "reset"].includes(id)) history.replaceState(null, "", "#" + id);
+  if (!opts.quiet && location.hash !== "#" + id && ["programs", "warp", "journal", "watch", "about", "contact", "macro", "max", "lab", "score", "build", "engine", "fix", "reset", "gear"].includes(id)) history.replaceState(null, "", "#" + id);
 }
 function closeWin(id) {
   const w = wins[id]; if (!w) return;
   w.hidden = true; w.classList.remove("max");
   $(`[data-task="${id}"]`)?.remove();
-  onClose[id]?.();
+  onClose[id]?.(); clipAfter(id);
   if (location.hash === "#" + id) history.replaceState(null, "", location.pathname + location.search);
   const top = Object.values(wins).filter((x) => !x.hidden).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
   if (top) focusWin(top);
@@ -1327,7 +1336,7 @@ function openProgram(id) {
 
 /* ============================================================ Health Lab apps (lab/lab.js, loaded the first time one opens) */
 let labApp = null;
-const loadLab = () => (labApp ||= import("./lab/lab.js?v=1").then((m) => m.init({ esc, openWin, openProgram, PROGS, reduced, send: async (x) => {
+const loadLab = () => (labApp ||= import("./lab/lab.js?v=2").then((m) => m.init({ esc, openWin, openProgram, PROGS, reduced, send: async (x) => {
   await wzSave(x);
   if (!location.search.includes("wzdemo")) fetch("https://formsubmit.co/ajax/caydrick@xitzone.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "Someone sent you their Xitzone Score", _template: "box", message: "Their score and answers are in the portal, behind your login:\nhttps://www.xitzone.com/portal/#/signups" }) }).catch(() => {});
 } })).catch((e) => { labApp = null; throw e; }));
@@ -1335,6 +1344,11 @@ for (const id of ["lab", "score", "build", "engine", "fix", "reset"]) {
   onOpen[id] = () => loadLab().then((x) => x.open(id)).catch((e) => { console.warn("lab", e); $("#lb-" + id).innerHTML = '<div class="pad"><h2>This didn\'t load</h2><p>Check your connection, then close this window and open it again.</p></div>'; });
   onClose[id] = () => labApp?.then((x) => x.close(id)).catch(() => {});
 }
+
+/* Gym Gear Finder (gear/gear.js) */
+let gearApp = null;
+const loadGear = () => (gearApp ||= import("./gear/gear.js?v=1").then((m) => m.init({ esc, demo: location.search.includes("wzdemo") })).catch((e) => { gearApp = null; throw e; }));
+onOpen.gear = () => loadGear().then((x) => x.open()).catch((e) => { console.warn("gear", e); $("#lb-gear").innerHTML = '<div class="pad"><h2>This didn\'t load</h2><p>Check your connection, then close this window and open it again.</p></div>'; });
 
 /* ============================================================ macro calculator */
 (() => {
@@ -1763,15 +1777,33 @@ function task(lines) {
   busy = busy.then(async () => { for (const l of lines) { const d = add("task", l); await sleep(reduced ? 0 : 320); d.classList.add("ok"); } });
   return busy;
 }
+/* The shared brain for XZ-1 and Clip lives in lab/guide.js. If it can't load, both fall back to their simple menus. */
+let guide = null, asker = "agent";
+const pickProgram = () => { if (!guide || wins.agent.hidden || asker === "clip") { clipDone(); openWin("agent", { quiet: true }); } asker = "agent"; say("Where do you train?", gymChips()); };
+const openLabApp = (id, opt) => { openWin(id, { quiet: true }); loadLab().then((x) => x.go(id, opt)).catch(() => {}); };
+function reply(a, via = asker) {
+  if (!a) return via === "clip" ? clipMenu() : menu();
+  asker = via; a.open?.();
+  const chips = (a.chips || []).map(([l, fn]) => [l, () => { asker = via; if (via === "clip") clipDone(); fn(); }]);
+  if (via === "clip") clipSay(a.text, [...chips, ...(chips.length > 1 ? [] : [["Thanks, Clip", clipDone]])], { ask: true }); else say(a.text, chips);
+}
+const guideP = import("./lab/guide.js?v=1").then((m) => (guide = m.init({ openWin: (id) => openWin(id, { quiet: true }), openProgram, go: openLabApp, gear: (k) => { openWin("gear", { quiet: true }); loadGear().then((x) => x.pick(k)).catch(() => {}); }, pickProgram, reply: (a) => reply(a), coach: COACH_PRICE, warp: WARP.PRICE }))).catch((e) => { console.warn("guide", e); return null; });
 const gymChips = () => Object.entries(GYMS).filter(([k]) => k !== "all").map(([k, v]) => [v, () => runMatch(k)]);
 function greet() {
   if (greeted) return; greeted = true;
-  say("Hi, I'm XZ-1. I run errands on this site.");
-  say("Want a free week of training? Tell me where you train.", [...gymChips(), ["Something else", menu]]);
+  guideP.then((g) => {
+    const back = g?.lab().score;
+    say(back ? "Welcome back." : "Hi, I'm XZ-1. Tell me what you want and I'll open the right thing.");
+    if (back) return reply(g.next(), "agent");
+    say('Try "20 minute dumbbell workout" or "my hips are tight." Or start here:', [["What should I do first?", () => reply(g?.next(), "agent")], ["Find a program", pickProgram], ["Help me relax", () => handle("help me relax")], ["Online coaching", () => handle("coaching")], ["Gym gear", () => handle("gym gear")]]);
+  });
 }
 function menu() {
   say("Here's what I can do:", [
-    ["Find a program", () => say("Where do you train?", gymChips())],
+    ["What should I do next?", () => reply(guide?.next(), "agent")],
+    ["Find a program", pickProgram],
+    ["Free tools", () => { openWin("lab"); say("Opened the Health Lab: your score, workouts, cardio, mobility, breathing and food."); }],
+    ["Gym gear", () => { openWin("gear"); say("Tell Cayd about your space and he'll send ideas."); }],
     ["Explain WARP", () => { openWin("warp"); say(`Opened WARP. It is 6 weeks, one on one with Cayd online, for one payment of ${WARP.PRICE}.`); }],
     ["Read the journal", () => { openWin("journal"); say("Opened the journal. Start with 'Program the room.'"); }],
     ["Watch videos", () => { openWin("watch"); say("Playing The Weekly Rep. Floor plan to 3D, every week."); }],
@@ -1793,15 +1825,6 @@ const GYM_WORDS = [
   [/k-?12|high school|middle school|\bschool\b|pe class/, "k12"], [/college|universit|campus|higher ed|rec center/, "highered"],
   [/apartment|multifamily|hotel|condo|home|living room|garage|hospitality/, "multifamily"], [/corporate|office|work|company|employer|lunch/, "corporate"],
   [/sport|athlete|team|speed|power|performance center/, "sport"], [/commercial|club|big box|chain|globo|\bgym\b/, "commercial"],
-];
-// Checked before the program finder, so "build me a workout" opens the builder.
-const LAB_INTENTS = [
-  [/\b(health lab|lab|tools|apps)\b/, () => { openWin("lab"); say("Welcome to the Health Lab. Every tool is in here."); }],
-  [/\b(score|assess\w*|health check)\b/, () => { openWin("score"); say("Here's the Xitzone Score. About 4 minutes and you'll know where to start."); }],
-  [/\b(build (me )?a workout|workout builder|workout (today|for today)|quick workout|random workout)\b/, () => { openWin("build"); say("Workout Builder is open. Tell it your goal, time and gear."); }],
-  [/\b(heart rate|heart zones?|pace|paces|race predict\w*|vo2\w*|cardio)\b/, () => { openWin("engine"); say("Engine Lab is open: heart zones, race paces, fitness tests and guided cardio."); }],
-  [/\b(stiff\w*|sore|tight|mobility|stretch\w*)\b/, () => { openWin("fix"); say("Fix-It Mobility is open. Tap the spot that feels stiff."); }],
-  [/\b(stress\w*|breath\w*|calm|anxious|focus|sleep|reaction)\b/, () => { openWin("reset"); say("The Reset Room is open. Breathe, focus or plan your sleep."); }],
 ];
 const INTENTS = [
   [/warp|neuro|brain|nervous|vestibular/, () => { openWin("warp"); say(`WARP is open. It is 6 weeks of private training with a check-in every 2 weeks, for one payment of ${WARP.PRICE}.`); }],
@@ -1826,8 +1849,8 @@ const INTENTS = [
 function handle(raw) {
   const t = raw.toLowerCase().trim();
   if (!t) return;
-  const labHit = LAB_INTENTS.find(([r]) => r.test(t));
-  if (labHit) return labHit[1]();
+  const smart = guide?.answer(raw);
+  if (smart) return reply(smart, "agent");
   if (/program|workout|plan|free|train|lift|run/.test(t) || GYM_WORDS.some(([r]) => r.test(t))) {
     const hit = GYM_WORDS.find(([r]) => r.test(t));
     if (hit) return runMatch(hit[1]);
@@ -1835,7 +1858,7 @@ function handle(raw) {
   }
   const it = INTENTS.find(([r]) => r.test(t));
   if (it) return it[1]();
-  say("I'm a simple agent: I only know my way around this site. Try one of these:", [["Find a program", () => say("Where do you train?", gymChips())], ["Show everything", menu]]);
+  say("I don't have a good answer for that one. Cayd might, or try one of these:", [["What should I do first?", () => reply(guide?.next(), "agent")], ["Message Cayd", () => openWin("contact")], ["Show everything", menu]]);
 }
 $("#agent-form").onsubmit = (e) => { e.preventDefault(); const v = $("#agent-in").value; $("#agent-in").value = ""; if (!v.trim()) return; add("you", v); handle(v); };
 onOpen.agent = greet;
@@ -2385,7 +2408,7 @@ function resetIdle() {
   if (reduced || !finePointer.matches || B.on) return;
   idle = setTimeout(() => {
     const a = document.activeElement;
-    if (document.hidden || ["paint", "kart", "train", "coach", "guestbook", "notepad", "max", "macro", "lab", "score", "build", "engine", "fix", "reset"].some((id) => !wins[id].hidden && wins[id].classList.contains("active")) || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
+    if (document.hidden || ["paint", "kart", "train", "coach", "guestbook", "notepad", "max", "macro"].some((id) => !wins[id].hidden && wins[id].classList.contains("active")) || ["lab", "score", "build", "engine", "fix", "reset", "gear"].some((id) => !wins[id].hidden) || !clipBub.hidden || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
     startSkit(false);
   }, 5000);
 }
@@ -3607,9 +3630,9 @@ function clipShow() {
   clipFrame();
 }
 function clipHide() { clipEl.hidden = true; clearInterval(CLIP.timer); CLIP.timer = 0; clipBub.hidden = true; }
-function clipSay(text, btns = [], { title = "CLIP.AI v0.98" } = {}) {
+function clipSay(text, btns = [], { title = "CLIP.AI v0.98", ask = false } = {}) {
   if (CLIP.off || CLIP.away) return false;
-  clipShow(); clearTimeout(CLIP.peekT); clipEl.classList.remove("peek"); clipBub.hidden = false; $("#cliphd").textContent = title;
+  clipShow(); clearTimeout(CLIP.peekT); clipEl.classList.remove("peek"); clipBub.hidden = false; $("#cliphd").textContent = title; clipEl.classList.toggle("talk", ask); $("#clipask").hidden = !ask;
   clipBtns.textContent = ""; clipTxt.textContent = "";
   const dots = document.createElement("span"); dots.className = "clipthink"; dots.textContent = "thinking"; clipTxt.append(dots);
   const my = ++CLIP.typing; CLIP.wave = performance.now() + 900;
@@ -3621,7 +3644,7 @@ function clipSay(text, btns = [], { title = "CLIP.AI v0.98" } = {}) {
   }, 650);
   return true;
 }
-const clipDone = () => { clipBub.hidden = true; clipPeek(); };
+const clipDone = () => { clipBub.hidden = true; clipEl.classList.remove("talk"); clipPeek(); };
 function clipPeek() { clearTimeout(CLIP.peekT); if (!phone()) return; CLIP.peekT = setTimeout(() => { if (clipBub.hidden) clipEl.classList.add("peek"); }, 2500); }
 const CLIPTIPS = {
   programs: "It looks like you're picking a program. Tip: choose the gym you actually train in, not the one you wish you trained in.",
@@ -3649,21 +3672,33 @@ const CLIPQUIPS = [
   "Rumor has it Cayd's pixel twin lives on this desktop. Stop moving your mouse and see.",
   "Every rep is a vote for who you're becoming. I'm holding the ballots together. I'm a paperclip.",
 ];
-function clipHook(id) {
-  if (CLIP.off || CLIP.away || CLIP.seen.has(id) || !CLIPTIPS[id]) return;
-  if (Date.now() - CLIP.last < 35000) return;
-  CLIP.seen.add(id); CLIP.last = Date.now();
-  try { sessionStorage.setItem("xz_clip_seen", JSON.stringify([...CLIP.seen])); } catch (e) {}
-  setTimeout(() => clipSay(CLIPTIPS[id], [["Thanks, Clip", clipDone], ["Hide Clip", clipOff]]), 900);
+// Clip only speaks up on his own when he has something useful, at most 4 times a visit.
+function clipNudge(key, get, wait) {
+  if (CLIP.off || CLIP.away || CLIP.seen.has(key) || Date.now() - CLIP.last < 35000 || (CLIP.count = CLIP.count || 0) >= 4) return;
+  setTimeout(() => {
+    const a = get(); if (!a || !clipBub.hidden) return;
+    CLIP.seen.add(key); CLIP.last = Date.now(); CLIP.count++;
+    try { sessionStorage.setItem("xz_clip_seen", JSON.stringify([...CLIP.seen])); } catch (e) {}
+    clipSay(a.text, [...(a.chips || []).map(([l, fn]) => [l, () => { asker = "clip"; clipDone(); fn(); }]), ["No thanks", clipDone], ["Hide Clip", clipOff]]);
+  }, wait);
 }
+const winAt = {};
+function clipHook(id) { winAt[id] = Date.now(); clipNudge(id, () => (wins[id].hidden ? null : guide?.TIPS[id] ? guide.TIPS[id]() : CLIPTIPS[id] && { text: CLIPTIPS[id] }), 2500); }
+function clipAfter(id) { if (guide?.AFTER[id] && Date.now() - (winAt[id] || Date.now()) > 15000) clipNudge("after-" + id, () => (Object.entries(wins).some(([k, w]) => !w.hidden && guide.AFTER[k]) ? null : guide.AFTER[id]()), 1200); }
 function clipMenu() {
-  clipSay("What can I help you with? I know everything up to 1998.", [
-    ["Find a program", () => { clipDone(); openWin("programs"); }],
-    ["Race", () => { clipDone(); openWin("kart"); }],
+  clipSay("What can I help you with? Pick one, or type it in your own words.", [
+    ["What should I do next?", () => reply(guide?.next() || { text: "Start with a free week of training.", chips: [["Programs", () => openWin("programs")]] }, "clip")],
+    ["Find a program", () => { asker = "clip"; pickProgram(); }],
+    ["Free tools", () => { clipDone(); openWin("lab"); }],
     ["Tell me something", () => clipSay(pick(CLIPQUIPS), [["Another", () => clipSay(pick(CLIPQUIPS), [["Thanks", clipDone]])], ["Thanks", clipDone]])],
     ["Hide Clip", clipOff],
-  ]);
+  ], { ask: true });
 }
+$("#clipask").onsubmit = (e) => {
+  e.preventDefault(); const i = $("input", e.target), v = i.value.trim(); i.value = ""; if (!v) return;
+  const a = guide?.answer(v); if (a) return reply(a, "clip");
+  clipDone(); openWin("agent", { quiet: true }); asker = "agent"; add("you", v); handle(v);
+};
 function clipOff() {
   clipSay("Fine. I'll be in the Start menu if you need me. *dramatically unbends*", []);
   setTimeout(() => { CLIP.off = true; try { localStorage.setItem("xz_clip_off", "1"); } catch (e) {} clipEl.classList.add("leave"); setTimeout(() => { clipEl.classList.remove("leave"); clipHide(); }, 600); }, 2600);
@@ -3688,7 +3723,7 @@ function clipIntro() {
     CLIP.seen.add("intro"); CLIP.last = Date.now();
     try { sessionStorage.setItem("xz_clip_seen", JSON.stringify([...CLIP.seen])); } catch (e) {}
     clipSay("Hi! I'm Clip, your retro AI paperclip. It looks like you're trying to exit your comfort zone. Want help with that?", [
-      ["Yes, find me a program", () => { clipDone(); openWin("programs"); }],
+      ["Yes, where do I start?", () => reply(guide?.next() || { text: "Start with a free week.", chips: [["Programs", () => openWin("programs")]] }, "clip")],
       ["Just browsing", () => clipSay("Cool cool. I'll be right here. Click me anytime.", [["OK", clipDone]])],
     ]);
   }, phone() ? 6000 : 4000);
