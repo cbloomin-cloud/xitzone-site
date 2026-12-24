@@ -3,6 +3,7 @@
 import { VERSION, TITLE, INTRO, SECTIONS, ACK, fullText } from "./text.js";
 import { printCopy } from "./copy.js";
 import { FIREBASE, NOTIFY_EMAIL } from "../portal/config.js";
+import { PRICE, BUY } from "../coaching/plan.js?v=1";
 const $ = (s) => document.querySelector(s), f = $("#f"), el = f.elements, demo = new URLSearchParams(location.search).has("demo");
 $("#demo").hidden = !demo; $("#ack").textContent = ACK;
 
@@ -49,7 +50,14 @@ f.onsubmit = async (e) => {
   e.preventDefault(); $("#err").textContent = ""; if (!ok()) return;
   const b = $("#go"); b.disabled = true; b.textContent = "Saving…";
   const x = { id: [...crypto.getRandomValues(new Uint8Array(10))].map((n) => n.toString(16).padStart(2, "0")).join(""), name: el.name.value.trim(), email: el.email.value.trim().toLowerCase(), child: el.minor.checked ? el.child.value.trim() : "", sig: cv.toDataURL("image/png"), typed, agreed: true, version: VERSION, text: fullText(), created: Date.now() };
-  try { await send(x); signed = x; $("#sign").hidden = true; $("#done").hidden = false; scrollTo(0, 0); $("#dh").focus(); }
+  try { await send(x); signed = x; try { sessionStorage.removeItem("xz_coach_who"); } catch (e) {} $("#sign").hidden = true; $("#done").hidden = false; scrollTo(0, 0); $("#dh").focus(); }
   catch (err) { console.warn(err); fail("That didn't save. Check your connection and tap Sign again."); b.disabled = false; b.textContent = "Sign the waiver"; }
 };
+/* Came here from the coaching sign-up: fill in their name and email, and offer payment once they've signed. */
+const coaching = new URLSearchParams(location.search).get("next") === "coaching" && BUY;
+if (coaching) {
+  try { const [n, m] = JSON.parse(sessionStorage.getItem("xz_coach_who") || "[]"); if (n) el.name.value = n; if (m) el.email.value = m; } catch (e) {}
+  $("#price").textContent = PRICE; $("#paygo").href = BUY; $("#pay").hidden = false; $("#save").classList.add("alt");
+  $("#dh").textContent = "Waiver signed"; $("#dnote").textContent = "Cayd has your signed waiver.";
+}
 $("#save").onclick = () => printCopy(signed);

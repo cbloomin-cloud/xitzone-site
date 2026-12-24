@@ -28,7 +28,7 @@ label.c{display:flex;gap:12px;align-items:flex-start;margin-top:16px;cursor:poin
 .pad i{position:absolute;left:18px;right:18px;bottom:24%;border-bottom:1.5px solid #9a9ba6;pointer-events:none}
 .pad em{position:absolute;left:0;right:0;top:32%;text-align:center;color:#6a6b76;font-style:normal;pointer-events:none}
 .tools{display:flex;justify-content:space-between;margin-top:4px}.tools button{background:none;border:0;color:var(--ink);font:600 .92rem Inter,sans-serif;text-decoration:underline;padding:10px 2px;cursor:pointer}
-.go{display:block;width:100%;margin-top:18px;padding:17px;border:0;border-radius:6px;background:var(--acc);color:#140703;font:700 1.08rem Inter,sans-serif;cursor:pointer}.go:disabled{opacity:.6}
+.go{display:block;width:100%;margin-top:18px;padding:17px;border:0;border-radius:6px;background:var(--acc);color:#140703;font:700 1.08rem Inter,sans-serif;cursor:pointer}.go:disabled{opacity:.6}a.go{text-decoration:none;text-align:center}.go.alt{background:none;border:1px solid #6B6E82;color:var(--ink)}
 #err{color:#FF9C7D;font-weight:600;margin-top:14px}
 #done{text-align:center;padding-top:44px}#done .tick{font-size:3.4rem;line-height:1;color:var(--ok)}#done p{margin-top:10px}
 #demo{background:var(--ink);color:var(--bg);text-align:center;padding:6px;font-size:.85rem}
@@ -60,10 +60,15 @@ label.c{display:flex;gap:12px;align-items:flex-start;margin-top:16px;cursor:poin
 <div id="done" hidden>
   <div class="tick" aria-hidden="true">✓</div>
   <h1 id="dh" tabindex="-1">You're all set</h1>
-  <p class="mut">Cayd has your signed waiver. Save a copy for yourself, then close this page.</p>
+  <p class="mut" id="dnote">Cayd has your signed waiver. Save a copy for yourself, then close this page.</p>
+  <div id="pay" hidden>
+    <p>Last step: start your coaching. It's <b id="price"></b> a month and you can cancel anytime.</p>
+    <a class="go" id="paygo" rel="noopener">Start my coaching</a>
+    <p class="mut">You'll pay on Stripe's secure page. It bills you every month until you cancel.</p>
+  </div>
   <button class="go" id="save" type="button">Save my copy</button>
 </div>
 </main>
-<script type="module" src="sign.js?v=1"></script>
+<script type="module" src="sign.js?v=2"></script>
 </body>
 </html>
