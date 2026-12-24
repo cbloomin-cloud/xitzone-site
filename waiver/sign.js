@@ -3,7 +3,7 @@
 import { VERSION, TITLE, INTRO, SECTIONS, ACK, fullText } from "./text.js";
 import { printCopy } from "./copy.js";
 import { FIREBASE, NOTIFY_EMAIL } from "../portal/config.js";
-import { PRICE, BUY } from "../coaching/plan.js?v=1";
+import { PRICE, BUY, OFF, FIRST, sentBy, payLink } from "../coaching/plan.js?v=2";
 const $ = (s) => document.querySelector(s), f = $("#f"), el = f.elements, demo = new URLSearchParams(location.search).has("demo");
 $("#demo").hidden = !demo; $("#ack").textContent = ACK;
 
@@ -59,5 +59,10 @@ if (coaching) {
   try { const [n, m] = JSON.parse(sessionStorage.getItem("xz_coach_who") || "[]"); if (n) el.name.value = n; if (m) el.email.value = m; } catch (e) {}
   $("#price").textContent = PRICE; $("#paygo").href = BUY; $("#pay").hidden = false; $("#save").classList.add("alt");
   $("#dh").textContent = "Waiver signed"; $("#dnote").textContent = "Cayd has your signed waiver.";
+  sentBy().then((r) => {
+    if (!r) return;
+    $("#paygo").href = payLink(r); $("#price").textContent = FIRST;
+    $("#per").textContent = ` for your first month ($${OFF} off, thanks to ${r.name}), then ${PRICE} a month. You can cancel anytime.`;
+  });
 }
 $("#save").onclick = () => printCopy(signed);
