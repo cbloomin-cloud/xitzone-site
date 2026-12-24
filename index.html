@@ -113,6 +113,19 @@ html.crtfx body::after{content:"";position:fixed;inset:0;z-index:9500;pointer-ev
 .marq{background:var(--rust);color:#fff;overflow:hidden;white-space:nowrap;font:400 13px/24px var(--px);letter-spacing:.12em}
 .marq div{display:inline-block;padding-left:100%;animation:marq 28s linear infinite}
 @keyframes marq{to{transform:translateX(-100%)}}
+.film{position:relative;margin:0;background:#150B2E;aspect-ratio:16/9;border-bottom:1px solid #DDD6CA;overflow:hidden}
+.film video,.film .fposter{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;padding:0;object-fit:cover}
+.film .fposter{background:#150B2E url(film/poster.jpg) center/cover;cursor:pointer}
+.film .fgo{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:var(--rust);color:#fff;font:700 14px/1 var(--px);letter-spacing:.04em;padding:12px 16px;border:2px solid;border-color:#E9805F #6E2416 #6E2416 #E9805F}
+.film .fgo::before{content:"";border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#fff}
+.film .fposter:hover .fgo{background:#141414}
+.film .fposter:focus-visible{outline:3px solid #F2C14E;outline-offset:-5px}
+.film .fend{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(20,12,40,.9);color:#F3EFE8;padding:14px;text-align:center}
+.film .fend b{font:700 clamp(15px,4cqi,24px)/1.15 var(--px)}
+.film .fend div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.film [hidden]{display:none}
+@container (max-width:480px){.film .fgo{font-size:11px;padding:7px 10px;left:8px;bottom:6px;border-width:1px}.film .fgo::before{border-width:5px 0 5px 9px}}
+body.filming #clip:not(.talk){display:none}
 .hero{padding:30px 22px 22px;border-bottom:1px solid #DDD6CA}
 .kicker{font:700 11px/1 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--rust)}
 .hero h1{font:900 clamp(28px,8.2cqi,62px)/.9 "Arial Black",Verdana,var(--ui);letter-spacing:-.035em;text-transform:uppercase;margin:12px 0 14px}
@@ -508,7 +521,7 @@ details.warm li{margin:3px 0 3px 18px}
 @container (max-width:700px){.cohero img{height:520px;object-position:58% 0}.cohero:after{background:linear-gradient(0deg,rgba(12,10,9,.94) 20%,rgba(12,10,9,.55) 52%,rgba(12,10,9,0) 78%)}.cohero>div{left:20px;right:20px;bottom:24px}.cohero h2{font-size:46px}.co h3{padding:30px 20px 14px;font-size:30px}.coget{grid-template-columns:1fr;padding:0 20px}.pic{height:210px}.cohow{grid-template-columns:1fr 1fr;padding:0 20px}.cofaq{grid-template-columns:1fr;padding:32px 20px 0;gap:18px}.cofaq img{height:220px}.cofound{margin:20px 20px 28px}.coref{padding:12px 20px;font-size:16px}}
 @media (max-width:720px){.cobar{padding:10px 14px}.cobar p{display:block;font-size:13.5px}.cobar b{display:block;font-size:28px}.cobar .cogo{padding:16px 22px;font-size:17px}}
 @media (max-width:640px){body:has(.win[data-id=agent].active:not([hidden])) :is(#clip,#clipbub){display:none!important}}
-body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[data-id=macro],[data-id=lab],[data-id=score],[data-id=build],[data-id=engine],[data-id=race],[data-id=signin],[data-id=locker],[data-id=combine],[data-id=moves],[data-id=kitchen],[data-id=gyms],[data-id=fix],[data-id=reset],[data-id=gear],[data-id=quest]):not([hidden])) #clip:not(.talk){display:none}
+body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[data-id=macro],[data-id=lab],[data-id=score],[data-id=build],[data-id=engine],[data-id=race],[data-id=signin],[data-id=locker],[data-id=combine],[data-id=moves],[data-id=kitchen],[data-id=gyms],[data-id=fix],[data-id=reset],[data-id=gear],[data-id=quest],[data-id=kart]):not([hidden])) #clip:not(.talk){display:none}
 .journey{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);background:#1B1917;color:#CFC8BC;font-size:13px}.journey li{padding:9px 6px;text-align:center}.journey li.on{background:#C2451F;color:#fff;font-weight:700}
 /* sign-up questions, bigger */
 .wzstep h2{font:400 27px/1.15 Anton,Impact,sans-serif}.wzsub{font-size:15px}.wzf,.wzrow,.wzrow b,.wzq,.wzagree,.wzreview,.wzlist,.wzstep p{font-size:14.5px}.wzsmall{font-size:13.5px!important}.wzf input:not([type=range]),.wzf select,.wzf textarea{font-size:16px;padding:8px}.wzc span{font-size:14px;padding:7px 11px}.wzsteps{font-size:13px}.wzbtns .btn{font-size:15px;min-height:40px;padding:6px 20px}#wzerr{font-size:14px}.wzprog{font-size:13px}
@@ -646,6 +659,11 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
         <div class="page-head"><div class="logo">XIT<i>ZONE</i></div>
           <nav><a href="#programs">Programs</a><a href="#warp">WARP</a><a href="#journal">Journal</a><a href="#watch">Watch</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div>
         <div class="marq" aria-hidden="true"><div>YOUR ONE-STOP SHOP FOR GETTING HEALTHY * FREE WORKOUTS * RECIPES * RACE PLANS * MACROS * STRETCHING * BREATHING * GYMS NEAR YOU * 12-WEEK PROGRAMS, WEEK 1 FREE * COACHING *</div></div>
+        <div class="film" id="film">
+          <video playsinline preload="none" width="1280" height="720" aria-label="Welcome to Xitzone video"><source src="film/xitzone-welcome.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="film/captions.vtt" default></video>
+          <button class="fposter" aria-label="Play the Xitzone welcome video, 44 seconds, with sound"><span class="fgo">What is Xitzone? 0:44</span></button>
+          <div class="fend" hidden><b>Ready to get out?</b><div><button class="btn primary" data-open="score">Find my starting point</button><button class="btn" data-open="programs">Get a free week</button><button class="btn" data-freplay>Watch again</button></div></div>
+        </div>
         <div class="hero">
           <div class="kicker">Caydrick Bloomquist &middot; Performance Coach</div>
           <h1>Exit the<br><em>comfort zone.</em></h1>
@@ -1180,6 +1198,7 @@ function openWin(id, opts = {}) {
   if (GATED.has(id) && !MEM.ok()) { MEM.ask(id, () => openWin(id, opts)); return; }
   if (GATED.has(id)) MEM.used(id);
   $("#startmenu").hidden = true; $("#startbtn").setAttribute("aria-expanded", "false");
+  if (id !== "welcome") filmV.pause();
   const was = !w.hidden;
   w.hidden = false;
   if (!w.dataset.placed && !phone()) { place(w); w.dataset.placed = 1; }
@@ -2497,6 +2516,16 @@ function stopSkit() {
     resetIdle(); clipBack();
   }, 1100);
 }
+/* ---------- welcome video: loads only when someone presses play ---------- */
+const filmBox = $("#film"), filmV = $("video", filmBox), filmP = $(".fposter", filmBox), filmE = $(".fend", filmBox);
+function filmOn() { return !filmV.paused && !filmV.ended; }
+function filmPlay() { filmP.hidden = filmE.hidden = true; filmV.controls = true; if (filmV.ended) filmV.currentTime = 0; clipDone(); filmV.play().catch(() => {}); filmV.focus({ preventScroll: true }); }
+filmP.onclick = $("[data-freplay]", filmBox).onclick = filmPlay;
+filmV.onplay = () => { filmE.hidden = true; document.body.classList.add("filming"); };
+filmV.onpause = () => { document.body.classList.remove("filming"); resetIdle(); };
+filmV.onended = () => { filmV.controls = false; if (document.fullscreenElement === filmV) document.exitFullscreen(); filmE.hidden = false; resetIdle(); clipIntro(); };
+new IntersectionObserver(([e]) => { if (!e.isIntersecting && !wins.welcome.contains(document.fullscreenElement)) filmV.pause(); }).observe(filmBox); // closed, minimized or scrolled away
+
 let idle, lastXY = [0, 0];
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 function resetIdle() {
@@ -2504,7 +2533,7 @@ function resetIdle() {
   if (reduced || !finePointer.matches || B.on) return;
   idle = setTimeout(() => {
     const a = document.activeElement;
-    if (document.hidden || ["paint", "kart", "quest", "train", "coach", "guestbook", "notepad", "max", "macro"].some((id) => !wins[id].hidden && wins[id].classList.contains("active")) || ["lab", "score", "build", "engine", "race", "kitchen", "gyms", "fix", "reset", "gear"].some((id) => !wins[id].hidden) || !clipBub.hidden || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
+    if (document.hidden || filmOn() || ["paint", "kart", "quest", "train", "coach", "guestbook", "notepad", "max", "macro"].some((id) => !wins[id].hidden && wins[id].classList.contains("active")) || ["lab", "score", "build", "engine", "race", "kitchen", "gyms", "fix", "reset", "gear"].some((id) => !wins[id].hidden) || !clipBub.hidden || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
     startSkit(false);
   }, 5000);
 }
@@ -2920,8 +2949,8 @@ function kLoop(now) {
 }
 function kStart(cast) { $("#kmenu").hidden = true; kAudio(); if (!KT.segs.length) kBuild(); kNew(cast); if (!KT.on) { KT.on = true; KT.last = 0; KT.raf = requestAnimationFrame(kLoop); } KC.focus(); }
 function kStop() { KT.on = false; cancelAnimationFrame(KT.raf); if (KS.ctx) { KS.master.gain.setTargetAtTime(0, KS.ctx.currentTime, 0.05); setTimeout(() => !KT.on && KS.ctx && KS.ctx.suspend(), 300); } }
-onOpen.kart = () => { if (!KT.segs.length) kBuild(); kNew(); kRender(); kMenu(KT.join ? "online" : "pick"); };
-onClose.kart = () => { netLeave(); kStop(); };
+onOpen.kart = () => { clipDone(); if (!KT.segs.length) kBuild(); kNew(); kRender(); kMenu(KT.join ? "online" : "pick"); };
+onClose.kart = () => { netLeave(); kStop(); clipIntro(); };
 const kActive = () => KT.on && !wins.kart.hidden && wins.kart.classList.contains("active");
 addEventListener("keydown", (e) => {
   if (!kActive() || B.on || !$("#kmenu").hidden || e.target.matches?.("input,textarea,select")) return;
@@ -3778,10 +3807,11 @@ const CLIPQUIPS = [
   "Every rep is a vote for who you're becoming. I'm holding the ballots together. I'm a paperclip.",
 ];
 // Clip only speaks up on his own when he has something useful, at most 4 times a visit.
+const gaming = () => !wins.quest.hidden || !wins.kart.hidden || filmOn();
 function clipNudge(key, get, wait) {
   if (CLIP.off || CLIP.away || CLIP.seen.has(key) || Date.now() - CLIP.last < 35000 || (CLIP.count = CLIP.count || 0) >= 4) return;
   setTimeout(() => {
-    const a = get(); if (!a || !clipBub.hidden || !wins.quest.hidden) return; // never talk over the platform game
+    const a = get(); if (!a || !clipBub.hidden || gaming()) return; // never talk over a game
     CLIP.seen.add(key); CLIP.last = Date.now(); CLIP.count++;
     try { sessionStorage.setItem("xz_clip_seen", JSON.stringify([...CLIP.seen])); } catch (e) {}
     clipSay(a.text, [...(a.chips || []).map(([l, fn]) => [l, () => { asker = "clip"; clipDone(); fn(); }]), ["No thanks", clipDone], ["Hide Clip", clipOff]]);
@@ -3824,7 +3854,7 @@ function clipIntro() {
   clipShow();
   if (CLIP.seen.has("intro")) return;
   setTimeout(() => {
-    if (CLIP.seen.has("intro") || !wins.quest.hidden) return; // the hello waits until the game is closed
+    if (CLIP.seen.has("intro") || gaming()) return; // the hello waits until the game is closed
     CLIP.seen.add("intro"); CLIP.last = Date.now();
     try { sessionStorage.setItem("xz_clip_seen", JSON.stringify([...CLIP.seen])); } catch (e) {}
     clipSay("Hi! I'm Clip, your retro AI paperclip. It looks like you're trying to exit your comfort zone. Want help with that?", [
