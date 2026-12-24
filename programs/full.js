@@ -1,5 +1,5 @@
 // The paid program. Stripe sends buyers here with a private key after the #. Without the right key the database returns nothing.
-import { esc, week, warmup, notes, guide, swaps } from "./view.js?v=2";
+import { esc, week, warmup, notes, guide, swaps } from "./view.js?v=3";
 import { FIREBASE } from "../portal/config.js";
 const box = document.getElementById("gate"), id = location.hash.slice(1);
 const no = (m) => { box.innerHTML = `<h2 class="display">We couldn't open your program</h2><p>${m}</p>`; };

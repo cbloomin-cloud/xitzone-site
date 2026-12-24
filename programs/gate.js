@@ -1,8 +1,8 @@
 // Program page: a short form and waiver checkbox, then week 1, then the option to buy all 12 weeks.
 // Saves to Firestore "leads": anyone can add one, only Cayd can read them. Add ?demo to test without sending.
-import { TEASERS } from "./teasers.js?v=2";
+import { TEASERS } from "./teasers.js?v=3";
 import { PRICE, BUY } from "./shop.js?v=2";
-import { esc, week, warmup, notes } from "./view.js?v=2";
+import { esc, week, warmup, notes, peek } from "./view.js?v=3";
 import { VERSION, ACK, fullText } from "../waiver/text.js";
 import { FIREBASE, NOTIFY_EMAIL } from "../portal/config.js";
 const slug = document.querySelector("main").dataset.slug, t = TEASERS.find((x) => x.id === slug), box = document.getElementById("gate");
@@ -49,5 +49,8 @@ async function send(x) {
   await F.addDoc(F.collection(F.getFirestore(initializeApp(FIREBASE, "lead" + Date.now())), "leads"), { ...x, created: F.serverTimestamp() });
   fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "Someone opened a free week 1", _template: "box", message: "Open the portal to see who:\nhttps://www.xitzone.com/portal/#/signups" }) }).catch(() => {});
 }
+const look = document.getElementById("peek");
+look.firstElementChild.innerHTML = `<div class="eyebrow">Look inside</div><h2 class="display">See what you'd be doing</h2>${peek(t, `<a class="btn btn-primary" href="#get">${has() ? "Go to week 1" : "Open all of week 1 free"}</a>`)}`;
+look.hidden = false;
 has() ? show() : form();
-if (location.hash === "#get") document.getElementById("get").scrollIntoView({ behavior: "instant" });
+if (["#get", "#peek"].includes(location.hash)) document.getElementById(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });

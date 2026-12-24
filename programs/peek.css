@@ -1,0 +1,14 @@
+/* The look-inside preview. Used on the program pages and in the homepage program window. */
+.peek{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:20px;font-size:16px;line-height:1.4;color:#1B1917}
+.peek ol,.peek ul{list-style:none;margin:0;padding:0}.peek h4{font-size:16px;font-weight:700;margin:0 0 8px;letter-spacing:0;text-transform:none}
+.pk-sheet{background:#fff;border:1px solid #CFC7B9;border-radius:10px;overflow:hidden}
+.pk-top{background:#1B1917;color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:baseline}.pk-top span{background:#C2451F;border-radius:4px;padding:2px 8px;font-size:14px;font-weight:700;white-space:nowrap}
+.pk-sheet li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;padding:12px 16px;border-bottom:1px solid #EDE7DC;align-items:center}.pk-sheet li i{font-style:normal;color:#6B665E}.pk-sheet li span{color:#A63816;font-weight:700;text-align:right;max-width:170px}
+.pk-sheet .hid b,.pk-sheet .hid span{display:block;height:13px;border-radius:7px;background:#D9D2C5;filter:blur(2px)}.pk-sheet .hid span{width:64px}
+.pk-more{padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#F3EFE8}.pk-more p{margin:0;font-weight:700}
+.pk-week li{padding:9px 0;border-bottom:1px solid #D9D2C5}.pk-week b{display:inline-block;min-width:58px;color:#A63816}
+.pk-map{grid-column:1/-1}.pk-map ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pk-map div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px}.pk-map em{font-style:normal;font-weight:700;text-align:center;padding:9px 0;border-radius:5px;color:#fff;background:#8A4A36}.pk-p1 em{background:#6E2414}.pk-p2 em{background:#2B1712}.pk-map em.free{background:#1F6B43}
+.pk-map small{display:block;color:#6B665E;font-size:14px}.pk-map p{margin:2px 0 0;color:#4C4741;font-size:15px}
+@media (max-width:640px){.peek{grid-template-columns:minmax(0,1fr)}.pk-map ol{grid-template-columns:minmax(0,1fr)}.pk-sheet li{padding:12px}.pk-sheet li span{max-width:120px}}
+#peek{scroll-margin-top:68px}
