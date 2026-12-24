@@ -1788,6 +1788,19 @@ function reply(a, via = asker) {
   if (via === "clip") clipSay(a.text, [...chips, ...(chips.length > 1 ? [] : [["Thanks, Clip", clipDone]])], { ask: true }); else say(a.text, chips);
 }
 const guideP = import("./lab/guide.js?v=1").then((m) => (guide = m.init({ openWin: (id) => openWin(id, { quiet: true }), openProgram, go: openLabApp, gear: (k) => { openWin("gear", { quiet: true }); loadGear().then((x) => x.pick(k)).catch(() => {}); }, pickProgram, reply: (a) => reply(a), coach: COACH_PRICE, warp: WARP.PRICE }))).catch((e) => { console.warn("guide", e); return null; });
+/* Web search for questions the site can't answer itself. Off until ASK_URL holds the address of tools/ask-worker.js. Only the typed question is sent. */
+const ASK_URL = "";
+async function webAsk(q) {
+  say("Let me look that up...");
+  try {
+    const r = await fetch(ASK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: q.slice(0, 300) }) }), a = await r.json();
+    if (r.status === 429) return say("I've hit my search limit for today. Try again tomorrow, or ask Cayd.", [["Message Cayd", () => openWin("contact")]]);
+    if (!r.ok) throw new Error(a.error);
+    await say(a.text); const d = add("task", "Sources: ");
+    (a.sources || []).forEach((x) => { const l = document.createElement("a"); l.href = x.url; l.target = "_blank"; l.rel = "noopener nofollow"; l.textContent = x.title; l.style.cssText = "color:inherit;display:block;text-decoration:underline;margin-top:4px"; d.append(l); });
+    add("task", "AI answer from the web. It can be wrong, and it isn't medical advice.");
+  } catch (e) { console.warn("ask", e); say("Search isn't working right now. Cayd can answer that one.", [["Message Cayd", () => openWin("contact")]]); }
+}
 const gymChips = () => Object.entries(GYMS).filter(([k]) => k !== "all").map(([k, v]) => [v, () => runMatch(k)]);
 function greet() {
   if (greeted) return; greeted = true;
@@ -1858,6 +1871,7 @@ function handle(raw) {
   }
   const it = INTENTS.find(([r]) => r.test(t));
   if (it) return it[1]();
+  if (ASK_URL && t.split(" ").length > 1) return webAsk(raw);
   say("I don't have a good answer for that one. Cayd might, or try one of these:", [["What should I do first?", () => reply(guide?.next(), "agent")], ["Message Cayd", () => openWin("contact")], ["Show everything", menu]]);
 }
 $("#agent-form").onsubmit = (e) => { e.preventDefault(); const v = $("#agent-in").value; $("#agent-in").value = ""; if (!v.trim()) return; add("you", v); handle(v); };
