@@ -1,6 +1,6 @@
 // The online coaching offer. This one file feeds the homepage, the waiver page and the welcome page.
 // To raise the price: make a new Stripe payment link, then change PRICE, BUY and FOUNDING here. Current clients keep their price.
-// Then change plan.js?v=1 to v=2 in index.html and waiver/sign.js so phones pick up the new price.
+// Then bump plan.js?v= in index.html, waiver/sign.js and refer/index.html so phones pick up the new price.
 export const PRICE = "$149";
 export const BUY = "https://buy.stripe.com/6oU9AL46TehrbQwaBg7ok0b";
 export const FOUNDING = "Founding price for the first 10 clients. Your price stays the same for as long as you stay.";
@@ -12,3 +12,27 @@ export const INCLUDED = [
   ["Monthly team call", "Live online with Cayd and the other clients"],
   ["A 12-week program, free", "Pick any one from the shop"],
 ];
+
+// Referrals: a friend's link is xitzone.com/coaching/?ref=name. The friend gets OFF dollars off month one through the
+// Stripe promo code NAME50. Each approved name is stored as a fingerprint, so client names never sit in this public file.
+export const OFF = 50;
+const FRIENDS = ["0df066642afa5a14", "3f764f5ddd0bb242"];
+const KEY = "xz_ref", DAYS = 60;
+export async function friend(raw) {
+  const code = String(raw || "").toLowerCase().trim();
+  if (!/^[a-z]{2,20}$/.test(code)) return null;
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("xz:" + code));
+  const print = [...new Uint8Array(d)].map((n) => n.toString(16).padStart(2, "0")).join("").slice(0, 16);
+  return FRIENDS.includes(print) ? { code, name: code[0].toUpperCase() + code.slice(1) } : null;
+}
+// Who sent this visitor: from the link, or remembered on this device for 60 days.
+export async function sentBy() {
+  const now = await friend(new URLSearchParams(location.search).get("ref")).catch(() => null);
+  try {
+    if (now) { localStorage.setItem(KEY, JSON.stringify([now.code, Date.now()])); return now; }
+    const [code, at] = JSON.parse(localStorage.getItem(KEY) || "[]");
+    return code && Date.now() - at < DAYS * 864e5 ? await friend(code) : null;
+  } catch (e) { return now; }
+}
+export const FIRST = "$" + (PRICE.replace(/\D/g, "") - OFF);
+export const payLink = (f) => (f ? `${BUY}?prefilled_promo_code=${f.code.toUpperCase()}${OFF}&client_reference_id=friend-${f.code}` : BUY);
