@@ -20,13 +20,26 @@ li{counter-increment:n;background:var(--card);border:1px solid var(--line);borde
 li:before{content:counter(n);position:absolute;left:18px;top:12px;font:1.7rem/1.2 Anton,sans-serif;color:var(--accent)}
 li b{display:block}p,li span{color:var(--muted)}a{color:var(--accent)}
 .btn{display:inline-block;margin-top:14px;padding:14px 24px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+.hero{position:relative;margin-top:20px;border-radius:18px;overflow:hidden;background:#141414;color:#fff;min-height:430px;display:flex;align-items:flex-end}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 0}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,10,9,.96) 18%,rgba(12,10,9,.5) 50%,rgba(12,10,9,0) 78%)}
+.hero div{position:relative;z-index:1;padding:24px}.hero h1{margin:0 0 10px}.hero p{color:#E9E3D8}
+.warm{background:#141414;color:#fff;border-radius:18px;padding:26px 24px;display:grid;grid-template-columns:130px 1fr;gap:24px;align-items:center}
+.ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p,0)*1%),#3A322C 0)}
+.ring i{width:104px;height:104px;border-radius:50%;background:#141414;display:grid;place-items:center;font:400 2.2rem/1 Anton,Impact,sans-serif;font-style:normal}
+.warm h3{font:400 1.7rem/1.2 Anton,Impact,sans-serif}.warm p{color:#CFC8BC;margin-top:6px}
+.warm button{margin-top:14px;padding:14px 24px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:700 1.05rem Inter,system-ui,sans-serif;cursor:pointer}
+@media (max-width:480px){.warm{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}}
 </style>
 </head>
 <body>
 <main>
   <a class="logo" href="../">Xit<span>zone</span></a>
-  <h1>Welcome to the team.</h1>
-  <p>You're signed up for online coaching. Here's what happens next.</p>
+  <header class="hero"><img class="bg" src="../images/coach-hero.jpg" alt="Cayd kneeling with a kettlebell" width="1200" height="800">
+    <div><h1>You're in. Welcome to the team.</h1><p>You're signed up for online coaching with Cayd. Here's what happens next.</p></div></header>
+  <h2>Start right now</h2>
+  <section class="warm" id="warm"><div class="ring" id="ring" aria-hidden="true"><i id="count">5:00</i></div>
+    <div><h3 id="say" aria-live="polite">Your 5-minute warm-up</h3><p id="sub">5 easy moves, 1 minute each. All you need is a little floor space. Stop if anything hurts.</p><button type="button" id="go">Start warm-up</button></div></section>
   <h2>Next steps</h2>
   <ol>
     <li><b>Watch your email</b><span>You'll get an invite from TrueCoach. Open it on your phone and it will walk you through getting the app.</span></li>
@@ -40,5 +53,24 @@ li b{display:block}p,li span{color:var(--muted)}a{color:var(--accent)}
   <p style="margin-top:14px">If you cancel, your coaching runs to the end of the month you've paid for. Save this page so you can find it later. Need help? Email <a href="mailto:caydrick@xitzone.com">caydrick@xitzone.com</a>.</p>
   <p style="margin-top:10px">Haven't signed the waiver yet? <a href="../waiver/">Sign it here</a>. It takes about two minutes.</p>
 </main>
+<script>
+const $ = (id) => document.getElementById(id), MOVES = [
+  ["March in place", "Knees up, arms swinging. Easy pace."],
+  ["Arm circles", "30 seconds forward, 30 seconds back."],
+  ["Bodyweight squats", "Slow down, stand tall. Hold a chair if you need to."],
+  ["Glute bridges", "On your back, feet flat. Lift your hips and squeeze."],
+  ["Dead bugs", "On your back. Lower the opposite arm and leg, then switch."],
+];
+let move = -1, end = 0, timer = 0;
+function show() {
+  if (move === MOVES.length) { clearInterval(timer); move = -1; $("say").textContent = "Day one, done"; $("sub").textContent = "Do this every day until your first week shows up."; $("count").textContent = "5:00"; $("ring").style.setProperty("--p", 0); $("go").textContent = "Go again"; return; }
+  end = Date.now() + 60000; $("say").textContent = MOVES[move][0]; $("sub").textContent = `${MOVES[move][1]} Move ${move + 1} of ${MOVES.length}.`; $("go").textContent = move === MOVES.length - 1 ? "Finish" : "Next move"; tick();
+}
+function tick() {
+  const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); $("count").textContent = "0:" + String(left).padStart(2, "0"); if (left === 60) $("count").textContent = "1:00";
+  $("ring").style.setProperty("--p", ((60 - left) / 60) * 100); if (!left) { move++; show(); }
+}
+$("go").onclick = () => { if (move < 0) { clearInterval(timer); timer = setInterval(tick, 250); } move++; show(); };
+</script>
 </body>
 </html>

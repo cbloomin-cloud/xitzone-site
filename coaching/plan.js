@@ -15,10 +15,10 @@ export const INCLUDED = [
 
 // WARP: the private one-on-one package. It has its own Stripe link, and referral codes don't apply to it.
 export const WARP = {
-  PRICE: "$199",
-  BUY: "https://buy.stripe.com/28E7sD9rd6OZbQwbFk7ok0c",
+  PRICE: "$495", // one payment for all 6 weeks, not monthly
+  BUY: "https://buy.stripe.com/cNi5kvavh7T34o45gW7ok0d",
   INCLUDED: [
-    ["Private check-in every 2 weeks", "30 minutes, one on one with Cayd, live online"],
+    ["3 private check-ins", "One every 2 weeks. 30 minutes, one on one with Cayd, live online"],
     ["The 5-minute daily routine", "Eye drills, breathing and self-talk. All you need is your thumbs"],
     ["The 30-minute Overdrive", "Once or twice a week, from seated up to walking"],
     ["Strength and intervals", "2 to 3 short sessions a week, built around your sport or job"],
