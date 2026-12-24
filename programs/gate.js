@@ -27,7 +27,7 @@ function form() {
   <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
   <details><summary>Read the training waiver</summary><div class="wtxt" tabindex="0"></div></details>
   <label class="c"><input name="agree" type="checkbox"><span></span></label>
-  <p class="gate-err" role="alert"></p><button class="btn btn-primary" type="submit">Open week 1</button>
+  <p class="gate-err" role="alert"></p><button class="btn btn-primary" type="submit">Open week 1</button><p class="small" style="margin-top:12px">See the <a style="text-decoration:underline" href="../legal/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
   <p class="note">Cayd may email you about your training. Reply "stop" any time and he won't.</p></form>`;
   const f = document.getElementById("gf"), el = f.elements, err = f.querySelector(".gate-err"), b = f.querySelector("button");
   f.querySelector(".wtxt").textContent = fullText(); f.querySelector(".c span").textContent = `I agree to the training waiver above. ${ACK}`;
