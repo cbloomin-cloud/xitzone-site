@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign your training waiver | Xitzone</title>
+<meta name="description" content="Read and sign the Xitzone online training waiver. Takes about two minutes.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com/firebasejs/; connect-src 'self' https://firestore.googleapis.com https://formsubmit.co; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0B12">
+<link rel="icon" href="../portal/icon-200.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0B12;--card:#13151F;--ink:#F3EFE8;--mut:#A9AAB8;--line:#2A2D3D;--acc:#FF6A3D;--ok:#7CFF4F}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:1rem/1.6 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{padding:16px;border-bottom:1px solid var(--line);font:1.4rem Silkscreen,monospace}header span{color:var(--acc)}
+main{max-width:640px;margin:0 auto;padding:26px 16px 70px}
+h1{font-size:1.75rem;line-height:1.2}h2{font-size:1.15rem;margin:34px 0 12px}.mut{color:var(--mut)}.lead{margin-top:8px}
+.paper{background:#fff;color:#16171d;border-radius:8px;padding:20px 18px}.paper h3{font-size:1rem;color:#B93A10;margin:18px 0 3px}.paper .first{font-weight:600}
+.rel{border:2px solid #16171d;border-radius:6px;padding:2px 12px 12px;margin-top:18px}.rel p{font-weight:600}
+label.f{display:block;margin-top:14px;font-weight:600;font-size:.92rem}
+input[type=text],input[type=email]{display:block;width:100%;margin-top:6px;padding:13px;font:1rem Inter,sans-serif;color:var(--ink);background:#0D0F17;border:1px solid #6B6E82;border-radius:6px}
+label.c{display:flex;gap:12px;align-items:flex-start;margin-top:16px;cursor:pointer}label.c input{flex:none;width:24px;height:24px;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pad{position:relative;background:#fff;border-radius:8px}.pad canvas{display:block;width:100%;aspect-ratio:3/1;touch-action:none;border-radius:8px;cursor:crosshair}
+.pad i{position:absolute;left:18px;right:18px;bottom:24%;border-bottom:1.5px solid #9a9ba6;pointer-events:none}
+.pad em{position:absolute;left:0;right:0;top:32%;text-align:center;color:#6a6b76;font-style:normal;pointer-events:none}
+.tools{display:flex;justify-content:space-between;margin-top:4px}.tools button{background:none;border:0;color:var(--ink);font:600 .92rem Inter,sans-serif;text-decoration:underline;padding:10px 2px;cursor:pointer}
+.go{display:block;width:100%;margin-top:18px;padding:17px;border:0;border-radius:6px;background:var(--acc);color:#140703;font:700 1.08rem Inter,sans-serif;cursor:pointer}.go:disabled{opacity:.6}
+#err{color:#FF9C7D;font-weight:600;margin-top:14px}
+#done{text-align:center;padding-top:44px}#done .tick{font-size:3.4rem;line-height:1;color:var(--ok)}#done p{margin-top:10px}
+#demo{background:var(--ink);color:var(--bg);text-align:center;padding:6px;font-size:.85rem}
+</style>
+</head>
+<body>
+<div id="demo" hidden>Practice mode: nothing is sent.</div>
+<header>Xit<span>zone</span></header>
+<main>
+<div id="sign">
+  <h1>Your training waiver</h1>
+  <p class="lead mut">Read it, sign with your finger, done. It takes about two minutes and you don't need an account.</p>
+  <h2>1. Read this</h2>
+  <article class="paper" id="paper"></article>
+  <form id="f" novalidate>
+    <h2>2. Your details</h2>
+    <label class="f">Your full name<input type="text" name="name" autocomplete="name" maxlength="80" required></label>
+    <label class="f">Your email<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="120" required></label>
+    <label class="c"><input type="checkbox" name="minor"><span>I'm a parent or guardian signing for a child under 18</span></label>
+    <label class="f" id="childrow" hidden>Child's full name<input type="text" name="child" maxlength="80"></label>
+    <h2>3. Sign</h2>
+    <div class="pad"><canvas id="pad" width="900" height="300" role="img" aria-label="Signature box. Draw your signature, or use the Type it instead button."></canvas><i></i><em id="hint">Sign here with your finger</em></div>
+    <div class="tools"><button type="button" id="type">Type it instead</button><button type="button" id="clear">Clear</button></div>
+    <label class="c"><input type="checkbox" name="agree"><span id="ack"></span></label>
+    <p id="err" role="alert"></p>
+    <button class="go" id="go">Sign the waiver</button>
+  </form>
+</div>
+<div id="done" hidden>
+  <div class="tick" aria-hidden="true">✓</div>
+  <h1 id="dh" tabindex="-1">You're all set</h1>
+  <p class="mut">Cayd has your signed waiver. Save a copy for yourself, then close this page.</p>
+  <button class="go" id="save" type="button">Save my copy</button>
+</div>
+</main>
+<script type="module" src="sign.js?v=1"></script>
+</body>
+</html>
