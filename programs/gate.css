@@ -1,0 +1,17 @@
+#gate h2{margin:34px 0 14px}#gate>h2:first-child,#gate .wk-block:first-child h2{margin-top:0}
+.gate-card{max-width:560px}.gate-card h2{margin-top:6px!important}
+.gate-card label.f{display:block;margin-top:14px;font-weight:600;font-size:.92rem}
+.gate-card .f input{display:block;width:100%;margin-top:6px;padding:13px;font:1rem Inter,sans-serif;background:#fff;border:1px solid #8b857a;border-radius:10px}
+.gate-card label.c{display:flex;gap:12px;margin-top:18px;cursor:pointer;font-size:.92rem}.gate-card .c input{flex:none;width:24px;height:24px;accent-color:var(--accent)}
+.gate-card details{margin-top:12px;font-size:.92rem}.gate-card summary{cursor:pointer;font-weight:700;padding:6px 0}
+.wtxt{white-space:pre-wrap;max-height:300px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:6px}
+.gate-card .btn{width:100%;justify-content:center;margin-top:18px}.gate-err{color:#A32B12;font-weight:600;margin-top:12px}.gate-err:empty{display:none}
+.buy{background:var(--ink);color:var(--bone);border-radius:var(--radius);padding:28px 24px;margin:30px 0}.buy p{color:#cfc8bc;margin:8px 0 18px}.buy h2{margin:0!important}
+.hp{position:absolute;left:-9999px}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:600px){.day th,.day td{padding:10px}.day td:nth-child(2){min-width:88px}}
+@media print{.wk-block{break-before:page}#gate .wk-block:first-child{break-before:auto}.day{break-inside:avoid}.buy,.no-print,header.top,.cta-band{display:none!important}body{background:#fff}}
+.wk-block .note{margin:0 0 16px}#get{scroll-margin-top:68px}
+.wk-block{scroll-margin-top:130px}.buy ul{margin:0 0 20px;padding-left:20px;color:var(--bone)}.buy li{margin:5px 0}
+.jump{position:sticky;top:66px;z-index:5;background:var(--bone);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 0;margin-top:30px;border-bottom:1px solid var(--line);font-size:.9rem}.jump b{margin-right:4px}
+.jump button{min-width:38px;height:38px;border:1px solid #8b857a;border-radius:9px;background:#fff;color:var(--ink);font:600 .95rem Inter,sans-serif;cursor:pointer}
+@media (max-width:600px){#gate .wk-block{scroll-margin-top:172px}}
