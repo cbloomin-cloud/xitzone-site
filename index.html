@@ -505,7 +505,7 @@ details.warm li{margin:3px 0 3px 18px}
 .cobar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 24px;background:#1B1917;color:#fff}.cobar p{display:flex;align-items:baseline;gap:10px;font-size:16px;line-height:1.25}.cobar b{font-size:36px;line-height:1}
 @container (max-width:700px){.cohero img{height:520px;object-position:58% 0}.cohero:after{background:linear-gradient(0deg,rgba(12,10,9,.94) 20%,rgba(12,10,9,.55) 52%,rgba(12,10,9,0) 78%)}.cohero>div{left:20px;right:20px;bottom:24px}.cohero h2{font-size:46px}.co h3{padding:30px 20px 14px;font-size:30px}.coget{grid-template-columns:1fr;padding:0 20px}.pic{height:210px}.cohow{grid-template-columns:1fr 1fr;padding:0 20px}.cofaq{grid-template-columns:1fr;padding:32px 20px 0;gap:18px}.cofaq img{height:220px}.cofound{margin:20px 20px 28px}.coref{padding:12px 20px;font-size:16px}}
 @media (max-width:720px){.cobar{padding:10px 14px}.cobar p{display:block;font-size:13.5px}.cobar b{display:block;font-size:28px}.cobar .cogo{padding:16px 22px;font-size:17px}}
-body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp]):not([hidden])) #clip{display:none}
+body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max]):not([hidden])) #clip{display:none}
 .journey{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);background:#1B1917;color:#CFC8BC;font-size:13px}.journey li{padding:9px 6px;text-align:center}.journey li.on{background:#C2451F;color:#fff;font-weight:700}
 /* sign-up questions, bigger */
 .wzstep h2{font:400 27px/1.15 Anton,Impact,sans-serif}.wzsub{font-size:15px}.wzf,.wzrow,.wzrow b,.wzq,.wzagree,.wzreview,.wzlist,.wzstep p{font-size:14.5px}.wzsmall{font-size:13.5px!important}.wzf input:not([type=range]),.wzf select,.wzf textarea{font-size:16px;padding:8px}.wzc span{font-size:14px;padding:7px 11px}.wzsteps{font-size:13px}.wzbtns .btn{font-size:15px;min-height:40px;padding:6px 20px}#wzerr{font-size:14px}.wzprog{font-size:13px}
@@ -525,6 +525,21 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp]):not([hidden])) 
 @container (max-width:700px){.warp .cohero img.wbg{width:100%;margin-left:0;height:560px;object-position:22% 0}.warp .cohero:after{background:linear-gradient(0deg,#0F0F0E 34%,rgba(15,15,14,.6) 58%,rgba(15,15,14,0) 80%)}.warp .cohero h2{font-size:42px}.warp .wbadge{width:76px;height:76px}.wweeks{grid-template-columns:1fr 1fr;padding:0 20px}.wbreath{grid-template-columns:1fr;margin:32px 20px 0}.wbreath canvas{margin:0 auto}.wsafe,.wteam{margin-left:20px;margin-right:20px}.warp .cofaq{grid-template-columns:1fr}}
 #viewer-doc .kicker{font-size:13px}#viewer-doc .lead{font-size:16px}#viewer-doc .btn{font-size:15px;min-height:40px;padding:8px 16px}#viewer-doc ul.notes li{font-size:15px}
 #viewer-doc{container-type:inline-size}@container (max-width:640px){#viewer-doc .peek{grid-template-columns:minmax(0,1fr)}#viewer-doc .pk-map ol{grid-template-columns:minmax(0,1fr)}}
+/* 1-rep max calculator */
+.rm{container-type:inline-size;font-size:16px;line-height:1.45}.rmin{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100%}
+.rmform{padding:18px;background:#EFEAE0;border-right:1px solid #D3CBBC;display:flex;flex-direction:column;gap:14px}
+.rm label,.rm .lab{font-weight:700;display:block}.rm select,.rmform input{width:100%;font:700 18px/1.2 var(--ui);padding:10px;min-height:46px;margin-top:5px;border:2px inset #D9D3C6;background:#fff;color:var(--ink)}
+.rmseg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:2px solid var(--dk);border-radius:6px;overflow:hidden}.rmseg button{border:0;background:#fff;font:700 16px/1 var(--ui);min-height:44px;cursor:pointer;color:var(--ink)}.rmseg button+button{border-left:2px solid var(--dk)}.rmseg button[aria-pressed=true]{background:#B8432A;color:#fff}
+.rmstep{display:grid;grid-template-columns:48px 1fr 48px;gap:6px;margin-top:5px}.rmstep input{margin:0;text-align:center}.rmstep button{font:700 22px/1 var(--ui);min-height:46px;cursor:pointer;background:var(--face);border:2px outset #fff;color:var(--ink)}
+.rmtip{font-size:14.5px;color:#5B554C}.rmout{min-width:0;padding:18px 20px 24px}
+.rmbig{background:#1B1917;color:#fff;border-radius:8px;padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 20px}.rmbig b{font:400 62px/1 Anton,Impact,sans-serif;display:block}.rmbig b small{font-size:26px;margin-left:6px}.rmbig span{color:#D6CFC3;display:block}.rmbig .cogo2{border:0;border-radius:6px;background:#B8432A;color:#fff;font:700 16px/1 var(--ui);padding:14px 18px;cursor:pointer}
+.rmtabs{margin:16px 0 0}.rmtabs .rmseg button{font-size:15px}.rm table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}.rm th{text-align:left;font-size:14px;color:#5B554C;padding:6px 8px}.rm td{padding:0 8px;height:44px;border-top:1px solid #E0D9CC}.rm td:not(:first-child),.rm th:not(:first-child){text-align:right}.rm td.on{font-weight:700}
+.rm tr[data-load]{cursor:pointer}.rm tr[data-load]:hover{background:#F3EDE2}.rm tr.sel{background:#F8DFD6}.rm td button{border:0;background:none;font:700 16px/1 var(--ui);color:#A63816;text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.rmbar{margin-top:16px;background:#F3EDE2;border-radius:8px;padding:14px 16px}.rmbar .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}.rmbar .top b{font-size:18px}.rmbar select{width:auto;margin:0;font-size:15px;min-height:44px;padding:6px 8px}
+.rmplates{display:flex;align-items:center;height:128px;margin:8px 0 4px;overflow:hidden}.rmplates:before{content:"";width:56px;height:12px;background:#8C867A;flex:none}.rmplates:after{content:"";flex:1;height:18px;background:#B4AEA2;min-width:26px}.rmplates em{width:10px;height:38px;background:#6B665E;flex:none}
+.rmplates i{font:700 13px/1 var(--ui);font-style:normal;display:grid;place-items:center;flex:0 1 34px;min-width:16px;border:1px solid rgba(0,0,0,.45);border-radius:4px;color:#fff}
+.rmempty{padding:26px 4px;font-size:17px;color:#5B554C}
+@container (max-width:640px){.rmin{grid-template-columns:minmax(0,1fr)}.rmform{border-right:0;border-bottom:1px solid #D3CBBC}.rmout{padding:16px 14px 24px}.rmbig b{font-size:54px}.rm td,.rm th{padding-left:5px;padding-right:5px}.rmtabs .rmseg button{font-size:14px}}
 </style>
 <link rel="stylesheet" href="programs/peek.css?v=1">
 </head>
@@ -546,6 +561,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp]):not([hidden])) 
     <symbol id="i-trash" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="2" width="10" height="2" fill="#8C867A"/><rect x="6" y="1" width="4" height="1" fill="#8C867A"/><rect x="3" y="4" width="10" height="11" fill="#E6E1D6"/><rect x="5" y="6" width="1" height="7" fill="#8C867A"/><rect x="8" y="6" width="1" height="7" fill="#8C867A"/><rect x="11" y="6" width="1" height="7" fill="#8C867A"/><rect x="3" y="14" width="10" height="1" fill="#8C867A"/></symbol>
     <symbol id="i-xz" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="0" y="0" width="16" height="16" fill="#141414"/><rect x="2" y="3" width="2" height="2" fill="#F3EFE8"/><rect x="4" y="5" width="2" height="2" fill="#F3EFE8"/><rect x="6" y="7" width="2" height="2" fill="#F3EFE8"/><rect x="4" y="9" width="2" height="2" fill="#F3EFE8"/><rect x="2" y="11" width="2" height="2" fill="#F3EFE8"/><rect x="8" y="3" width="6" height="2" fill="#B8432A"/><rect x="10" y="5" width="2" height="2" fill="#B8432A"/><rect x="8" y="7" width="2" height="2" fill="#B8432A"/><rect x="8" y="9" width="2" height="2" fill="#B8432A"/><rect x="8" y="11" width="6" height="2" fill="#B8432A"/></symbol>
     <symbol id="i-info" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="14" fill="#26231F"/><rect x="1" y="3" width="14" height="10" fill="#26231F"/><rect x="2" y="3" width="12" height="10" fill="#B8432A"/><rect x="4" y="2" width="8" height="12" fill="#B8432A"/><rect x="7" y="4" width="2" height="2" fill="#fff"/><rect x="7" y="7" width="2" height="5" fill="#fff"/></symbol>
+    <symbol id="i-max" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="0" y="7" width="16" height="2" fill="#8C867A"/><rect x="2" y="3" width="2" height="10" fill="#B8432A"/><rect x="4" y="4" width="1" height="8" fill="#26231F"/><rect x="12" y="3" width="2" height="10" fill="#B8432A"/><rect x="11" y="4" width="1" height="8" fill="#26231F"/><rect x="6" y="7" width="4" height="2" fill="#E6E1D6"/><rect x="2" y="3" width="1" height="10" fill="#E08466"/><rect x="12" y="3" width="1" height="10" fill="#E08466"/></symbol>
     <symbol id="i-paint" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="12" height="11" fill="#26231F"/><rect x="2" y="4" width="10" height="9" fill="#F3EFE8"/><rect x="3" y="5" width="2" height="2" fill="#B8432A"/><rect x="6" y="5" width="2" height="2" fill="#3E5670"/><rect x="9" y="5" width="2" height="2" fill="#F2C14E"/><rect x="3" y="8" width="2" height="2" fill="#5E8C3A"/><rect x="6" y="8" width="2" height="2" fill="#A9D8DE"/><rect x="11" y="0" width="2" height="2" fill="#8C867A"/><rect x="10" y="2" width="2" height="2" fill="#8C867A"/><rect x="9" y="4" width="2" height="2" fill="#B8432A"/><rect x="13" y="1" width="2" height="2" fill="#8A3A23"/><rect x="12" y="3" width="2" height="2" fill="#8A3A23"/></symbol>
     <symbol id="i-kart" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="3" fill="#4A3426"/><rect x="6" y="2" width="4" height="1" fill="#3E5670"/><rect x="7" y="4" width="2" height="2" fill="#D9A27E"/><rect x="3" y="7" width="10" height="4" fill="#B8432A"/><rect x="4" y="6" width="8" height="1" fill="#B8432A"/><rect x="6" y="8" width="4" height="1" fill="#F2C14E"/><rect x="1" y="10" width="4" height="4" fill="#141414"/><rect x="11" y="10" width="4" height="4" fill="#141414"/><rect x="2" y="11" width="2" height="2" fill="#8C867A"/><rect x="12" y="11" width="2" height="2" fill="#8C867A"/><rect x="0" y="14" width="16" height="1" fill="#F3EFE8"/></symbol>
     <symbol id="i-book" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="14" fill="#6E2414"/><rect x="3" y="1" width="11" height="13" fill="#B8432A"/><rect x="3" y="14" width="11" height="1" fill="#F3EFE8"/><rect x="5" y="4" width="7" height="3" fill="#F3EFE8"/><rect x="6" y="5" width="5" height="1" fill="#26231F"/><rect x="2" y="1" width="1" height="14" fill="#26231F"/><rect x="8" y="9" width="1" height="1" fill="#F2C14E"/><rect x="7" y="10" width="3" height="1" fill="#F2C14E"/><rect x="8" y="11" width="1" height="1" fill="#F2C14E"/></symbol>
@@ -575,6 +591,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp]):not([hidden])) 
     <button class="ic" data-open="contact"><svg><use href="#i-mail"/></svg><span>Contact</span></button>
     <button class="ic" data-open="agent"><svg><use href="#i-bot"/></svg><span>XZ-1 Agent</span></button>
     <a class="ic" href="portal/" style="text-decoration:none"><svg><use href="#i-key"/></svg><span>Client Login</span></a>
+    <button class="ic" data-open="max"><svg><use href="#i-max"/></svg><span>1-Rep Max</span></button>
     <button class="ic" data-open="paint"><svg><use href="#i-paint"/></svg><span>XZ Paint</span></button>
     <button class="ic" data-open="kart"><svg><use href="#i-kart"/></svg><span>XZ Kart</span></button>
     <button class="ic" data-open="guestbook"><svg><use href="#i-book"/></svg><span>Guestbook</span></button>
@@ -836,6 +853,20 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp]):not([hidden])) 
     </div>
     <div class="status"><span id="gbstatus">Be nice. Cayd reads every one.</span><span>No links. Public.</span></div>
   </section>
+  <section class="win" data-id="max" data-icon="i-max" data-title="1RM.exe - 1-Rep Max Calculator" data-w="880" data-h="700" data-x="c" data-y="14" aria-label="1-rep max calculator">
+    <div class="wb in rm"><div class="rmin">
+      <form class="rmform" id="rmform" onsubmit="return false">
+        <div class="rmseg" role="group" aria-label="Units"><button type="button" data-unit="lb">Pounds (lb)</button><button type="button" data-unit="kg">Kilos (kg)</button></div>
+        <label>Lift<select id="rmlift"><option>Back squat</option><option>Front squat</option><option>Bench press</option><option>Deadlift</option><option>Trap bar deadlift</option><option>Overhead press</option><option>Other lift</option></select></label>
+        <label><span id="rmwl">Weight you lifted (lb)</span><input id="rmw" inputmode="decimal" autocomplete="off" maxlength="7" value="225"></label>
+        <div><label for="rmr">Reps you got</label><div class="rmstep"><button type="button" data-step="-1" aria-label="One less rep">-</button><input id="rmr" inputmode="numeric" autocomplete="off" maxlength="2" value="5"><button type="button" data-step="1" aria-label="One more rep">+</button></div></div>
+        <label>How many more could you have done?<select id="rmleft"><option value="0">None, all out</option><option value="1">1 more</option><option value="2">2 more</option><option value="3">3 more</option><option value="4">4 more</option></select></label>
+        <p class="rmtip" id="rmtip" role="status"></p>
+      </form>
+      <div class="rmout" id="rmout"></div>
+    </div></div>
+    <div class="status"><span>An estimate from 7 formulas, not a promise</span><span>Use a spotter</span></div>
+  </section>
   <section class="win" data-id="notepad" data-icon="i-note" data-title="notes.txt - XZ Notepad" data-w="520" data-h="420" data-x="r" data-y="60" aria-label="XZ Notepad">
     <div class="npbar"><button class="btn" id="npnew">New</button><button class="btn" id="npsave">Save .txt</button><label><input type="checkbox" id="npwrap" checked> Word wrap</label><span id="npinfo"></span></div>
     <div class="wb in np"><textarea id="nptext" spellcheck="false" aria-label="Notepad text"></textarea></div>
@@ -904,6 +935,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp]):not([hidden])) 
     <button data-open="journal" role="menuitem"><svg><use href="#i-news"/></svg>Journal</button>
     <button data-open="watch" role="menuitem"><svg><use href="#i-tv"/></svg>The Weekly Rep</button>
     <button data-open="about" role="menuitem"><svg><use href="#i-id"/></svg>About Me</button>
+    <button data-open="max" role="menuitem"><svg><use href="#i-max"/></svg>1-Rep Max Calculator</button>
     <button data-open="paint" role="menuitem"><svg><use href="#i-paint"/></svg>XZ Paint</button>
     <button data-open="kart" role="menuitem"><svg><use href="#i-kart"/></svg>XZ Kart<small>Solo or online</small></button>
     <button data-open="guestbook" role="menuitem"><svg><use href="#i-book"/></svg>Guestbook</button>
@@ -1146,6 +1178,76 @@ function openProgram(id) {
   openWin("viewer");
   doc.parentElement.scrollTop = 0;
 }
+
+/* ============================================================ 1-rep max calculator */
+(() => {
+  const KG = 0.45359237, KEY = "xz_max", E = Math.exp;
+  // w = weight, n = reps to failure (reps done plus reps left in the tank)
+  const FORMULAS = [["Epley", (w, n) => w * (1 + n / 30)], ["Brzycki", (w, n) => (w * 36) / (37 - n)], ["Lander", (w, n) => (100 * w) / (101.3 - 2.67123 * n)], ["Lombardi", (w, n) => w * n ** 0.1],
+    ["Mayhew", (w, n) => (100 * w) / (52.2 + 41.9 * E(-0.055 * n))], ["O'Conner", (w, n) => w * (1 + n / 40)], ["Wathan", (w, n) => (100 * w) / (48.8 + 53.8 * E(-0.075 * n))]];
+  const REPS = { 100: "1", 95: "2", 90: "3-4", 85: "5-6", 80: "7-8", 75: "9-10", 70: "11-12", 65: "14-16", 60: "17-20", 55: "20+", 50: "20+" };
+  const WARM = [["Empty bar", 0, 8], ["", 40, 5], ["", 55, 3], ["", 70, 2], ["", 80, 1], ["", 90, 1]];
+  const PLATES = { lb: [45, 35, 25, 10, 5, 2.5], kg: [25, 20, 15, 10, 5, 2.5, 1.25] }, BARS = { lb: [45, 35, 15], kg: [20, 15, 10] }, STEP = { lb: 5, kg: 2.5 };
+  const HUE = { lb: { 45: "#2F5D9B", 35: "#8A6A0C", 25: "#2F7044", 10: "#4A443C", 5: "#6B665E", 2.5: "#8A3A23" }, kg: { 25: "#B3261E", 20: "#2F5D9B", 15: "#8A6A0C", 10: "#2F7044", 5: "#6B665E", 2.5: "#8A3A23", 1.25: "#4A443C" } };
+  const TALL = { lb: { 45: 124, 35: 108, 25: 92, 10: 70, 5: 56, 2.5: 46 }, kg: { 25: 124, 20: 124, 15: 110, 10: 92, 5: 72, 2.5: 56, 1.25: 46 } };
+  let data = {}; try { data = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  let unit = data.unit === "kg" ? "kg" : "lb", log = Array.isArray(data.log) ? data.log : [], tab = "pct", pick = 80, bar = { lb: 45, kg: 20 };
+  let raw = { v: unit === "kg" ? 100 : 225, u: unit };
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ unit, log })); return true; } catch (e) { return false; } };
+  const conv = (v, from, to) => (from === to ? v : from === "lb" ? v * KG : v / KG), tidy = (v, d = 1) => String(+v.toFixed(d));
+  const show = (v, u) => (u === "lb" ? tidy(v, 0) : tidy(Math.round(v * 2) / 2)), load = (v, u) => Math.round(v / STEP[u] + 1e-9) * STEP[u];
+  const wEl = $("#rmw"), rEl = $("#rmr"), out = $("#rmout"), tip = $("#rmtip");
+  function max() {
+    const w = raw.v, reps = +rEl.value, n = reps + +$("#rmleft").value;
+    if (!(w > 0) || !Number.isInteger(reps) || reps < 1 || n > 12) return null;
+    const each = FORMULAS.map(([name, f]) => [name, conv(n === 1 ? w : f(w, n), raw.u, unit)]), v = each.map((x) => x[1]);
+    return { n, each, one: v.reduce((a, b) => a + b, 0) / v.length, low: Math.min(...v), high: Math.max(...v) };
+  }
+  function plates(total) {
+    const b = bar[unit]; let side = (total - b) / 2; const list = [];
+    if (side < 0) return null;
+    for (const p of PLATES[unit]) while (side >= p - 1e-9) { list.push(p); side -= p; }
+    return list;
+  }
+  function barbell(total, title) {
+    const list = plates(total), count = {}; (list || []).forEach((p) => (count[p] = (count[p] || 0) + 1));
+    const words = !list ? "That's lighter than this bar. Use a lighter bar or dumbbells." : !list.length ? "Just the bar." : "Each side: " + PLATES[unit].filter((p) => count[p]).map((p) => `${count[p]} x ${p}`).join(", ") + ` ${unit}`;
+    return `<div class="rmbar"><div class="top"><b>${title}: ${tidy(total, 2)} ${unit}</b><label>Bar <select id="rmbar">${BARS[unit].map((b) => `<option value="${b}"${b === bar[unit] ? " selected" : ""}>${b} ${unit}</option>`).join("")}</select></label></div>
+      <div class="rmplates" aria-hidden="true"><em></em>${(list || []).map((p) => `<i style="height:${TALL[unit][p]}px;background:${HUE[unit][p]}">${p}</i>`).join("")}</div><p>${words}</p></div>`;
+  }
+  function draw() {
+    $$(".rm [data-unit]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.unit === unit)); $("#rmwl").textContent = `Weight you lifted (${unit})`;
+    const m = max(), other = unit === "lb" ? "kg" : "lb";
+    if (!m) { tip.textContent = ""; out.innerHTML = `<p class="rmempty">${+rEl.value + +$("#rmleft").value > 12 ? "That set is too light to guess a max from. Go heavier and use a set of 12 reps or fewer." : "Enter a weight and 1 to 12 reps to see your max."}</p>`; return; }
+    tip.textContent = m.n === 1 ? "One rep with nothing left is your max. No math needed." : m.n > 8 ? "Sets over 8 reps give a rougher guess. A hard set of 3 to 6 works best." : m.n <= 6 ? "Good set to use. Low reps give the best estimate." : "Solid. A hard set of 3 to 6 is even more accurate.";
+    const at = (p) => load((m.one * p) / 100, unit), cell = (p, u) => tidy(load(conv((m.one * p) / 100, unit, u), u), 1);
+    let body = "";
+    if (tab === "pct") body = `${barbell(at(pick), pick + "%")}<p class="rmtip" style="margin-top:12px">Tap a percent to load the bar.</p><table><thead><tr><th>Percent</th><th>${unit}</th><th>${other}</th><th>Reps</th></tr></thead><tbody>${Object.keys(REPS).map(Number).sort((a, b) => b - a).map((p) => `<tr data-load="${p}"${p === pick ? ' class="sel"' : ""}><td><button type="button" aria-pressed="${p === pick}">${p}%</button></td><td class="on">${cell(p, unit)}</td><td>${cell(p, other)}</td><td>${REPS[p]}</td></tr>`).join("")}</tbody></table><p class="rmtip">Rounded to ${STEP.lb} lb and ${STEP.kg} kg jumps.</p>`;
+    if (tab === "warm") body = `<table><thead><tr><th>Warm-up set</th><th>${unit}</th><th>${other}</th><th>Reps</th></tr></thead><tbody>${WARM.map(([name, p, reps], i) => { const v = p ? Math.max(at(p), bar[unit]) : bar[unit]; return `<tr><td>${i + 1}. ${name || p + "%"}</td><td class="on">${tidy(v, 1)}</td><td>${tidy(p ? Math.max(+cell(p, other), bar[other]) : bar[other], 1)}</td><td>${reps}</td></tr>`; }).join("")}</tbody></table><p class="rmtip">Building to a heavy single. Rest 2 to 3 minutes before the last two. Skip any set that repeats the one before it.</p>`;
+    if (tab === "math") body = `<table><thead><tr><th>Formula</th><th>${unit}</th><th>${other}</th></tr></thead><tbody>${m.each.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="on">${tidy(v)}</td><td>${tidy(conv(v, unit, other))}</td></tr>`).join("")}<tr class="sel"><td><b>Average</b></td><td class="on">${tidy(m.one)}</td><td>${tidy(conv(m.one, unit, other))}</td></tr></tbody></table><p class="rmtip">Coaches use different formulas, and each one fits some lifters better than others. Your max here is the average of all 7.</p>`;
+    if (tab === "log") body = log.length ? `<table><thead><tr><th>Lift</th><th>Max (${unit})</th><th>Date</th><th></th></tr></thead><tbody>${log.map((x, i) => `<tr><td>${esc(String(x.lift))}</td><td class="on">${show(conv(+x.kg, "kg", unit), unit)}</td><td>${esc(String(x.date))}</td><td><button type="button" data-del="${i}" aria-label="Remove ${esc(String(x.lift))} from ${esc(String(x.date))}">Remove</button></td></tr>`).join("")}</tbody></table><p class="rmtip">Saved in this browser only.</p>` : '<p class="rmempty">Nothing saved yet. Press Save this max to start your list.</p>';
+    const TABS = [["pct", "Percents"], ["warm", "Warm-up"], ["math", "Formulas"], ["log", "Saved"]], span = m.high - m.low < 1 ? "" : `<span>Likely range: ${show(m.low, unit)} to ${show(m.high, unit)} ${unit}</span>`;
+    out.innerHTML = `<div class="rmbig"><div><span>${esc($("#rmlift").value)}: estimated 1-rep max</span><b>${show(m.one, unit)}<small>${unit}</small></b><span>${show(conv(m.one, unit, other), other)} ${other}</span>${span}</div><button type="button" class="cogo2" id="rmsave">Save this max</button></div>
+      <div class="rmtabs"><div class="rmseg" role="group" aria-label="Show">${TABS.map(([k, t]) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${t}</button>`).join("")}</div></div>${body}`;
+  }
+  wEl.value = tidy(raw.v);
+  wEl.oninput = () => { raw = { v: parseFloat(wEl.value.replace(",", ".")) || 0, u: unit }; if (raw.v > 2000) raw.v = 0; draw(); };
+  rEl.oninput = draw; $("#rmleft").onchange = draw; $("#rmlift").onchange = draw;
+  $("#rmform").onclick = (e) => {
+    const u = e.target.closest("[data-unit]"), st = e.target.closest("[data-step]");
+    if (u && u.dataset.unit !== unit) { unit = u.dataset.unit; wEl.value = raw.v ? tidy(conv(raw.v, raw.u, unit)) : ""; keep(); draw(); }
+    if (st) { rEl.value = Math.min(12, Math.max(1, (parseInt(rEl.value) || 0) + +st.dataset.step)); draw(); }
+  };
+  out.onclick = (e) => {
+    const t = e.target.closest("[data-tab]"), row = e.target.closest("[data-load]"), del = e.target.closest("[data-del]");
+    if (t) { tab = t.dataset.tab; draw(); out.querySelector(`[data-tab="${tab}"]`).focus({ preventScroll: true }); }
+    else if (row) { pick = +row.dataset.load; draw(); out.querySelector(`[data-load="${pick}"] button`).focus({ preventScroll: true }); }
+    else if (del) { log.splice(+del.dataset.del, 1); keep(); draw(); }
+    else if (e.target.id === "rmsave") { const m = max(); log.unshift({ lift: $("#rmlift").value, kg: +conv(m.one, unit, "kg").toFixed(3), date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) }); log = log.slice(0, 50); const ok = keep(); tab = "log"; draw(); if (!ok) tip.textContent = "This browser won't let me save it. Take a screenshot instead."; }
+  };
+  out.onchange = (e) => { if (e.target.id === "rmbar") { bar[unit] = +e.target.value; draw(); $("#rmbar").focus({ preventScroll: true }); } };
+  draw();
+})();
 
 /* ============================================================ WARP: private online training */
 $$("[data-wprice]").forEach((e) => (e.textContent = WARP.PRICE));
@@ -1493,6 +1595,7 @@ const INTENTS = [
   [/\b(clip|clippy|paperclip|assistant)\b/, () => { clipOn(); say("Clip is on duty. He's the paperclip in the corner with the LED visor."); }],
   [/guest ?book|\bsign (it|the|your)\b/, () => { openWin("guestbook", { sign: true }); say("The guestbook is open. Pick your pixel look and leave your mark."); }],
   [/\b(race|racing|kart|go-?kart|video ?game|play a game)\b/, () => { openWin("kart"); say("XZ Kart is open. Beat the Inner Critic. Arrows to drive, Space for items."); }],
+  [/\b(1 ?rm|one rep|1.rep|rep max|max calc\w*|calculator|percentages?|plates?)\b/, () => { openWin("max"); say("The 1-rep max calculator is open. Enter a hard set and it does the math in pounds and kilos."); }],
   [/\b(paint|draw|drawing|sketch|doodle)\b/, () => { openWin("paint"); say("XZ Paint is open. Make something, then download it or send it to Cayd."); }],
   [/login|portal|client|sign in/, () => { say("Taking you to the client portal..."); setTimeout(() => (location.href = "portal/"), 700); }],
   [/comfort/, () => { openWin("trash"); say("Your comfort zone is in the bin. Empty it."); }],
@@ -2059,7 +2162,7 @@ function resetIdle() {
   if (reduced || !finePointer.matches || B.on) return;
   idle = setTimeout(() => {
     const a = document.activeElement;
-    if (document.hidden || ["paint", "kart", "train", "coach", "guestbook", "notepad"].some((id) => !wins[id].hidden && wins[id].classList.contains("active")) || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
+    if (document.hidden || ["paint", "kart", "train", "coach", "guestbook", "notepad", "max"].some((id) => !wins[id].hidden && wins[id].classList.contains("active")) || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
     startSkit(false);
   }, 5000);
 }
