@@ -61,12 +61,19 @@ export function message() {
   m["Anything else"] = A.note || "Nothing added"; return m;
 }
 async function send(f, err) {
-  const b = $(".lbgo", f); b.disabled = true; b.textContent = "Sending...";
+  const b = $(".lbgo", f); b.disabled = true; b.textContent = "Sending (a few seconds)...";
   try {
-    if (H.demo) { window.gearSent = message(); await new Promise((r) => setTimeout(r, 300)); }
-    else {
-      const x = await fetch("https://formsubmit.co/ajax/" + TO, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: `Gym gear request: ${A.budget}, ${A.when.toLowerCase()}`, _template: "table", ...message() }) });
+    try {
+      if (H.demo) { window.gearSent = message(); if (H.demo === "fail") throw new Error("demo"); }
+      else {
+      const stop = new AbortController(); setTimeout(() => stop.abort(), 15000);
+      const x = await fetch("https://formsubmit.co/ajax/" + TO, { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: `Gym gear request: ${A.budget}, ${A.when.toLowerCase()}`, _template: "table", ...message() }) });
       const j = await x.json().catch(() => ({})); if (!x.ok || String(j.success) !== "true") throw new Error(j.message || x.status);
+      }
+    } catch (e) {
+      // The email service is down or not switched on yet: keep the request in Cayd's portal so it isn't lost.
+      console.warn("gear email", e); const m = message();
+      await H.backup({ name: A.name, email: A.email.toLowerCase(), phone: A.phone, goals: `Gym gear request: ${m["Interested in"]}. ${A.budget}, ${A.when.toLowerCase()}.`.slice(0, 300), parqYes: false, summary: ["Plan: Gym gear request (not a coaching sign-up)", ...Object.entries(m).map(([k, v]) => `${k}${/[?]$/.test(k) ? "" : ":"} ${v}`)].join("\n").slice(0, 8000), status: "new" });
     }
     sent = true; draw();
   } catch (e) {
