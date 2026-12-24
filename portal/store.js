@@ -1,7 +1,8 @@
 // Data layer for the Xitzone portal. Two backends with the same API:
 //   firebase: real logins + Firestore (used when config.js has an apiKey)
 //   demo:     everything in localStorage, for previewing without an account (?demo=1)
-import { FIREBASE, COACH_EMAIL, NOTIFY_EMAIL, SITE_URL } from "./config.js";
+import { FIREBASE, COACH_EMAIL, SITE_URL } from "./config.js";
+import { alertCayd } from "../mail.js?v=1";
 
 const norm = (e) => String(e || "").trim().toLowerCase();
 const isCoachEmail = (e) => norm(e) === norm(COACH_EMAIL);
@@ -130,16 +131,8 @@ async function firebaseStore() {
   };
 }
 
-// Emails Cayd a short notice through FormSubmit. Failures never block the client.
-async function notify(subject, lines) {
-  try {
-    await fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ _subject: subject, _template: "box", message: lines.join("\n") }),
-    });
-  } catch (e) { /* offline or blocked: the check-in is still saved */ }
-}
+// Emails Cayd a short alert with no client details. Failures never block the client.
+const notify = (kind) => alertCayd(kind);
 
 /* ------------------------------------------------------------------ Demo */
 function demoStore() {

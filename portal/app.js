@@ -1,5 +1,5 @@
 // Xitzone coaching portal: one coach (Cayd), a handful of online clients.
-import { createStore } from "./store.js?v=8";
+import { createStore } from "./store.js?v=9";
 import { TEMPLATES, WARMUP, COOLDOWN } from "./templates.js?v=2";
 import { COACH_EMAIL, SITE_URL } from "./config.js";
 import { VERSION, fullText } from "../waiver/text.js";
@@ -61,7 +61,7 @@ const programWeeks = (c) => c?.program?.weeks || [];
 const weekCount = (c) => programWeeks(c).length || 8;
 
 // Emails go through an outside service, so they only say who did what. The details stay behind the login.
-const ping = (what) => store.notify(`${me?.name ? firstName(me.name) : "A client"} ${what}`, ["Open the portal to see it:", SITE_URL]);
+const ping = (kind) => store.notify(kind);
 
 /* ------------------------------------------------------------------ state + boot */
 let bk = null;                      // booking hours and policy, when Cayd has set them
@@ -540,7 +540,7 @@ function logger({ client, day, logs, existing, logId, key, meta, eyebrow, back }
       const sorry = "Workout saved, but the photos didn't go through. Open it again to retry.";
       if (existing) { toast(picFail ? sorry : "Session updated"); location.hash = "#/"; return; }
       const prs = entries.filter((x) => { const b = bestLoad(x.sets), old = Math.max(0, ...logs.flatMap((l) => (l.entries || []).filter((q) => q.name === x.name).map((q) => bestLoad(q.sets)))); return old > 0 && b > old; }).map((x) => `${x.name}: ${bestLoad(x.sets)} lb`);
-      ping(`finished ${day.name}`);
+      ping("workout");
       guard = null; victory(day, entries, prs, [...logs, data]); if (picFail) toast(sorry);
     } catch (ex) { toast(authError(ex)); btn.disabled = false; }
   };
@@ -668,7 +668,7 @@ async function chatPage(email, root, side, name, id) {
   f.onsubmit = async (e) => {
     e.preventDefault(); const text = f.t.value.trim(); if (!text) return;
     const b = $("button", f); b.disabled = true;
-    try { await store.addMessage(email, side, text); f.t.value = ""; if (side === "client") ping("sent you a message"); }
+    try { await store.addMessage(email, side, text); f.t.value = ""; if (side === "client") ping("message"); }
     catch (ex) { toast(authError(ex)); }
     b.disabled = false; f.t.focus();
   };
@@ -891,7 +891,7 @@ async function checkinPage(id) {
     const btn = f.querySelector("[type=submit]"); btn.disabled = true;
     try {
       await store.addCheckin(user.email, data);
-      ping("sent a check-in");
+      ping("checkin");
       dirty = false; toast("Check-in sent to Cayd"); render();
     } catch (ex) { $("#cerr").textContent = authError(ex); btn.disabled = false; }
   };
@@ -1361,7 +1361,7 @@ async function bookPage(id) {
       const taken = (await store.listBusy(Date.now() - 24 * HOUR).catch(() => [])).some((x) => x.id === p.slot);
       if (id === renderId) { await render(); toast(taken ? "Someone just took that time. Pick another." : "That time can't be booked. Pick another or message Cayd."); } return;
     }
-    ping("booked a session");
+    ping("client");
     if (id !== renderId) return;
     app.innerHTML = `<div class="victory"><div class="eyebrow">You're booked</div><h1 class="display">${esc(atDay(p.at))}<br>${esc(atTime(p.at))}</h1><p class="muted">${sessLine(bk)}${tzNote(p.at)}</p><div class="stack" style="margin-top:22px"><button class="btn btn-primary btn-block" id="ics" type="button">Add to calendar</button><button class="btn btn-ghost btn-block" id="more" type="button">Done</button></div></div>`;
     window.scrollTo(0, 0); $("#ics").onclick = () => addToCalendar({ id: key, ...data }); $("#more").onclick = () => render();
@@ -1375,7 +1375,7 @@ async function bookPage(id) {
     else if (d.cancel) {
       const s = up.find((x) => x.id === d.cancel); if (!confirm(`Cancel ${atDay(s.at)} at ${atTime(s.at)}? The time opens up for someone else.`)) return;
       b.disabled = true;
-      try { await store.cancelSession(user.email, s); ping("cancelled a session"); await render(); toast("Session cancelled"); }
+      try { await store.cancelSession(user.email, s); ping("client"); await render(); toast("Session cancelled"); }
       catch (ex) { b.disabled = false; toast(String(ex?.code).includes("permission-denied") ? "It's too late to cancel here. Message Cayd." : authError(ex)); }
     }
   };
