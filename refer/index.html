@@ -25,7 +25,7 @@ ol,ul{padding-left:22px}li{margin-bottom:8px}ul{color:#4C4741;font-size:16px}
   <ul><li>Your link is for people who are new to coaching with Cayd.</li><li>There's no limit. Three friends means three free months.</li><li>Not paying monthly right now? Cayd will save your free month for you.</li><li>If you post your link, say you get a free month when someone joins. It's only fair to them.</li><li>Cayd can change or end this offer, but any free month you've already earned is yours.</li></ul>
 </section></main>
 <script type="module">
-import { friend, OFF } from "../coaching/plan.js?v=2";
+import { friend, OFF } from "../coaching/plan.js?v=3";
 const $ = (s) => document.querySelector(s), me = await friend(new URLSearchParams(location.search).get("me"));
 if (me) {
   const link = `https://www.xitzone.com/coaching/?ref=${me.code}`;
