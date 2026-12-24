@@ -4,7 +4,8 @@ import { TEASERS } from "./teasers.js?v=3";
 import { PRICE, BUY } from "./shop.js?v=2";
 import { esc, week, warmup, notes, peek } from "./view.js?v=3";
 import { VERSION, ACK, fullText } from "../waiver/text.js";
-import { FIREBASE, NOTIFY_EMAIL } from "../portal/config.js";
+import { FIREBASE } from "../portal/config.js";
+import { alertCayd } from "../mail.js?v=1";
 const slug = document.querySelector("main").dataset.slug, t = TEASERS.find((x) => x.id === slug), box = document.getElementById("gate");
 const demo = new URLSearchParams(location.search).has("demo"), KEY = "xz_week1_" + VERSION;
 const has = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]").includes(slug); } catch (e) { return false; } };
@@ -47,7 +48,7 @@ async function send(x) {
   if (demo) { const K = "xz_portal_demo_v1", d = JSON.parse(localStorage.getItem(K) || "null"); if (d) { (d.leads ||= {})["d" + Date.now()] = { ...x, created: Date.now() }; localStorage.setItem(K, JSON.stringify(d)); } return; }
   const V = "10.12.2", [{ initializeApp }, F] = await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`), import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore-lite.js`)]);
   await F.addDoc(F.collection(F.getFirestore(initializeApp(FIREBASE, "lead" + Date.now())), "leads"), { ...x, created: F.serverTimestamp() });
-  fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "Someone opened a free week 1", _template: "box", message: "Open the portal to see who:\nhttps://www.xitzone.com/portal/#/signups" }) }).catch(() => {});
+  alertCayd("week1");
 }
 const look = document.getElementById("peek");
 look.firstElementChild.innerHTML = `<div class="eyebrow">Look inside</div><h2 class="display">See what you'd be doing</h2>${peek(t, `<a class="btn btn-primary" href="#get">${has() ? "Go to week 1" : "Open all of week 1 free"}</a>`)}`;
