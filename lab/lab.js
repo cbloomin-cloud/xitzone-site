@@ -1,9 +1,13 @@
 /* Xitzone Health Lab: hub, Xitzone Score, Workout Builder, Engine Lab, Fix-It Mobility, Reset Room.
-   Everything is kept on the visitor's device. Only the "Send to Cayd" form sends anything, and only when they press it. */
+   Results are kept on the visitor's device. They are copied to the member's own account only if they turned that on (see member.js).
+   The "Send to Cayd" form sends only when they press it. */
 import { MOVES, HOLDS, WARM, COOL, AREAS, CARDIO, QS, PUSH, PLAN } from "./data.js?v=1";
-import { init as raceLab } from "./race.js?v=1";
+import { init as raceLab } from "./race.js?v=2";
 import { init as kitchenApp } from "./kitchen.js?v=1";
 import { init as gymApp } from "./gyms.js?v=1";
+import { init as moveApp, guideFor } from "./moves.js?v=1";
+import { init as combineApp } from "./combine.js?v=1";
+import { init as lockerApp } from "./locker.js?v=1";
 
 const KEY = "xz_lab", root = (id) => document.getElementById("lb-" + id), $ = (s, r) => r.querySelector(s), $$ = (s, r) => [...r.querySelectorAll(s)];
 let H, D = {};
@@ -85,7 +89,7 @@ const LOGS = { strength: "strength", cardio: "cardio", move: "mobility", sleep: 
 const upsell = (t) => t === "strength" || t === "cardio" ? `<h3>Want a plan instead of one-offs?</h3><p>Every 12-week program has a free first week.</p><button class="lbbtn" type="button" data-open="programs">See the programs</button>` : t === "calm" ? `<h3>Want to go deeper?</h3><p>WARP is six weeks of one-on-one brain and body training for people who perform under pressure.</p><button class="lbbtn" type="button" data-open="warp">See WARP</button>` : "";
 
 /* ------------------------------------------------------------------ Health Lab hub */
-const TILES = [["score", "i-score", "Xitzone Score", "Find your weak spot in about 4 minutes."], ["build", "i-build", "Workout Builder", "A full workout for your time, gear and goal."], ["engine", "i-engine", "Engine Lab", "Heart zones, race paces and guided cardio."], ["race", "i-race", "Race Lab", "Your own 5K, half or marathon plan, built in seconds."], ["fix", "i-fix", "Fix-It Mobility", "Tap what's stiff. Get a guided routine."], ["reset", "i-reset", "Reset Room", "Breathe, focus, test your reactions, sleep."], ["kitchen", "i-kitchen", "The Kitchen", "Spin up a healthy recipe that fits your goal."], ["macro", "i-macro", "Macros", "Dial in your calories and protein."], ["max", "i-max", "1-Rep Max", "Your max, percents and plate loader."], ["gyms", "i-gyms", "Gym Radar", "Find a gym near you and pick a good one."]];
+const TILES = [["score", "i-score", "Xitzone Score", "Find your weak spot in about 4 minutes."], ["locker", "i-locker", "My Locker", "Your scores, badges and next step in one place."], ["combine", "i-combine", "The Combine", "Six home fitness tests. Earn your player card."], ["moves", "i-moves", "Movement Library", "Learn the main lifts, step by step."], ["build", "i-build", "Workout Builder", "A full workout for your time, gear and goal."], ["engine", "i-engine", "Engine Lab", "Heart zones, race paces and guided cardio."], ["race", "i-race", "Race Lab", "Your own 5K, half or marathon plan, built in seconds."], ["fix", "i-fix", "Fix-It Mobility", "Tap what's stiff. Get a guided routine."], ["reset", "i-reset", "Reset Room", "Breathe, focus, test your reactions, sleep."], ["kitchen", "i-kitchen", "The Kitchen", "Spin up a healthy recipe that fits your goal."], ["macro", "i-macro", "Macros", "Dial in your calories and protein."], ["max", "i-max", "1-Rep Max", "Your max, percents and plate loader."], ["gyms", "i-gyms", "Gym Radar", "Find a gym near you and pick a good one."]];
 const tiles = (l) => `<div class="lbtiles">${l.map(([id, ic, t, d]) => `<button type="button" data-open="${id}"><svg aria-hidden="true"><use href="#${ic}"/></svg><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;
 const ring = (n) => `<div class="lbring" style="background:conic-gradient(#E9805F ${n}%,#3A3631 0)"><b>${n}<small>out of 100</small></b></div>`;
 const bars = (a) => { const low = Math.min(...Object.values(a)); return `<div class="lbareas">${Object.entries(a).map(([k, v]) => `<div class="${v === low ? "low" : ""}">${PLAN[k][0]}<span><i style="width:${v}%"></i></span><b>${v}</b></div>`).join("")}</div>`; };
@@ -103,9 +107,9 @@ function hub() {
     : `<div class="lbdark"><h2>Where should you start?</h2><p>Answer ${QS.length} quick questions about strength, cardio, movement, sleep, stress and food. You get a score, your weak spot, and a simple plan for the week.</p><div class="lbrow"><button class="lbgo" type="button" data-open="score">Get my Xitzone Score</button></div></div>`}
     <h3>Your tools</h3>${tiles(s ? TILES.slice(1) : TILES)}
     <h3>Ready for a real plan?</h3>${tiles([["programs", "i-folder", "12-week programs", "Eleven to pick from. Week 1 is free."], ["coach", "i-setup", "Train with Cayd", "Your own program and form checks."], ["warp", "i-warp", "WARP", "Private brain and body training."]])}
-    <p class="rmtip" style="margin-top:20px">Your answers and history stay on this device. This is fitness education, not medical care.${s || D.log.length ? ` <button class="lblink" type="button" data-wipe>Erase my Health Lab data</button>` : ""}</p></div>`;
+    <p class="rmtip" style="margin-top:20px">${H.keeps()} This is fitness education, not medical care.${s || D.log.length ? ` <button class="lblink" type="button" data-wipe>Erase my Health Lab data</button>` : ""}</p></div>`;
   if (s) wirePlan(r, () => { const y = r.scrollTop; hub(); r.scrollTop = y; });
-  const w = $("[data-wipe]", r); if (w) w.onclick = () => { if (w.dataset.sure) { D = { log: [] }; try { localStorage.removeItem(KEY); } catch (e) {} A = {}; step = -1; W = null; R = null; kitchen.wipe(); gyms.wipe(); race.wipe(); if (root("race").innerHTML) race.open(); hub(); if (root("score").innerHTML) score(); } else { w.dataset.sure = 1; w.textContent = "Tap again to erase it all"; } };
+  const w = $("[data-wipe]", r); if (w) w.onclick = () => { if (w.dataset.sure) { D = { log: [] }; try { localStorage.removeItem(KEY); } catch (e) {} A = {}; step = -1; W = null; R = null; kitchen.wipe(); gyms.wipe(); race.wipe(); combine.wipe(); if (root("race").innerHTML) race.open(); hub(); if (root("score").innerHTML) score(); } else { w.dataset.sure = 1; w.textContent = "Tap again to erase it all"; } };
 }
 
 /* ------------------------------------------------------------------ Xitzone Score */
@@ -129,7 +133,7 @@ function score() {
   const r = root("score");
   if (step < 0) {
     if (D.score) return results();
-    r.innerHTML = `<div class="pad lbq"><h2 tabindex="-1">Xitzone Score</h2><p>One number for how you're really doing, from six areas: strength, cardio, movement, sleep, stress and food.</p><ul><li>${QS.length} quick questions, about 4 minutes</li><li>See your weak spot and your strong suit</li><li>Get a simple plan for this week</li></ul><div class="lbrow"><button class="lbgo" type="button" data-go>Start</button></div><p class="rmtip">Your answers stay on this device unless you choose to send them to Cayd. It's a fitness check, not a medical test.</p></div>`;
+    r.innerHTML = `<div class="pad lbq"><h2 tabindex="-1">Xitzone Score</h2><p>One number for how you're really doing, from six areas: strength, cardio, movement, sleep, stress and food.</p><ul><li>${QS.length} quick questions, about 4 minutes</li><li>See your weak spot and your strong suit</li><li>Get a simple plan for this week</li></ul><div class="lbrow"><button class="lbgo" type="button" data-go>Start</button></div><p class="rmtip">${H.keeps()} Cayd only sees your answers if you send them. It's a fitness check, not a medical test.</p></div>`;
     $("[data-go]", r).onclick = () => { step = 0; ask(); }; return;
   }
   ask();
@@ -240,8 +244,9 @@ function list() {
   const o = $(".rmout", root("build"));
   if (!W) { o.innerHTML = `<h2>Never wonder what to do today</h2><p>Pick your goal, time and gear. You get a full workout in Cayd's style: warm-up, main lift, supersets, core and cool down.</p><ul><li>Swap any move you don't like</li><li>Press Start and it walks you through every set, with rest timers</li><li>Tell it what to go easy on and it works around it</li></ul>`; return; }
   o.innerHTML = `<div class="lbdark"><h2>${wname()}</h2><p>${F.focus === "full" ? "Total body" : F.focus === "upper" ? "Upper body" : "Lower body"}, about ${Math.round(total(W))} minutes. ${F.gear === "b" || F.goal === "burn" ? "Move well first, then move fast." : "Pick weights that leave about 2 good reps in the tank."}</p><div class="lbrow"><button class="lbgo" type="button" data-start>Start workout</button><button class="lbbtn" type="button" data-copy>Copy it</button></div><p role="status" data-say style="margin:6px 0 0"></p></div>
-    ${W.map((b, i) => `<section class="lbblock"><h4>${b.title}<span>${fmtBlock(b)}</span></h4>${b.note ? `<div><span>${b.note.replace(/\.$/, "")}.</span></div>` : ""}${b.moves.map((m, j) => `<div><b>${m.name}</b><em>${amt(b, m)}</em><span>${m.cue} ${b.kind === "timed" ? "" : `<a href="${yt(m.name)}" target="_blank" rel="noopener" aria-label="Watch how to do ${m.name}">Watch how</a>`}</span>${b.kind === "timed" ? "" : `<button class="lblink" type="button" data-swap="${i},${j}" aria-label="Swap ${m.name}">Swap</button>`}</div>`).join("")}</section>`).join("")}
+    ${W.map((b, i) => `<section class="lbblock"><h4>${b.title}<span>${fmtBlock(b)}</span></h4>${b.note ? `<div><span>${b.note.replace(/\.$/, "")}.</span></div>` : ""}${b.moves.map((m, j) => `<div><b>${m.name}</b><em>${amt(b, m)}</em><span>${m.cue} ${b.kind === "timed" ? "" : guideFor(m.name) ? `<button class="lblink mvin" type="button" data-how="${m.name}" aria-label="How to do ${m.name}">How to</button>` : `<a href="${yt(m.name)}" target="_blank" rel="noopener" aria-label="Watch how to do ${m.name}">Watch how</a>`}</span>${b.kind === "timed" ? "" : `<button class="lblink" type="button" data-swap="${i},${j}" aria-label="Swap ${m.name}">Swap</button>`}</div>`).join("")}</section>`).join("")}
     <p class="rmtip">Stop if you feel sharp pain, dizzy or short of breath.</p>`;
+  $$("[data-how]", o).forEach((b) => (b.onclick = () => H.go("moves", b.dataset.how)));
   $("[data-start]", o).onclick = () => ready("build", startWorkout);
   $("[data-copy]", o).onclick = async () => { const t = `${wname()} (xitzone.com/#build)\n\n` + W.map((b) => `${b.title}: ${fmtBlock(b)}\n${b.moves.map((m) => `- ${m.name}, ${amt(b, m)}`).join("\n")}`).join("\n\n"); let ok = true; try { await navigator.clipboard.writeText(t); } catch (e) { ok = false; } $("[data-say]", o).textContent = ok ? "Copied. Paste it in your notes." : "Your browser blocked copying. Take a screenshot instead."; };
   $$("[data-swap]", o).forEach((b) => (b.onclick = () => { const [i, j] = b.dataset.swap.split(",").map(Number), used = new Set(W.flatMap((x) => x.moves.map((m) => m.name))), old = W[i].moves[j], m = MOVES.some((x) => x.p === old.p) ? pickMove(old.p, used) : null; if (m) { W[i].moves[j] = m; const y = root("build").scrollTop; list(); root("build").scrollTop = y; $(`[data-swap="${i},${j}"]`, root("build"))?.focus({ preventScroll: true }); } }));
@@ -349,7 +354,7 @@ function reset() {
     $$("[data-f]", b).forEach((x) => (x.onclick = () => play("reset", "Focus block", [{ name: "Focus", sec: x.dataset.f * 60, cue: "One thing. Everything else can wait." }, { name: "Break", sec: 300, rest: 1, cue: "Stand up, walk, look far away." }], "focus")));
   }
   if (rtab === "react") {
-    b.innerHTML = `<h3>How quick are you today?</h3><p>Tap the box the moment it turns green. Five tries.</p><button class="lbreact" type="button">Tap to start</button><p role="status" data-say></p><p class="rmtip">${D.react ? `Your best average on this device: ${D.react} ms. ` : ""}Screens add a little delay, so only compare with yourself on the same device. Slower than normal? You may need sleep.</p>`;
+    b.innerHTML = `<h3>How quick are you today?</h3><p>Tap the box the moment it turns green. Five tries.</p><button class="lbreact" type="button">Tap to start</button><p role="status" data-say></p><p class="rmtip">${D.react ? `Your best average: ${D.react} ms. ` : ""}Screens add a little delay, so only compare with yourself on the same device. Slower than normal? You may need sleep.</p>`;
     react($(".lbreact", b), $("[data-say]", b));
   }
   if (rtab === "sleep") {
@@ -387,21 +392,21 @@ function react(b, say) {
 }
 
 /* ------------------------------------------------------------------ wiring */
-let race, kitchen, gyms;
-const APPS = { lab: hub, score, build: builder, engine, fix, reset, race: () => race.open(), kitchen: () => kitchen.open(), gyms: () => gyms.open() };
+let race, kitchen, gyms, library, combine, locker;
+const APPS = { lab: hub, score, build: builder, engine, fix, reset, race: () => race.open(), kitchen: () => kitchen.open(), gyms: () => gyms.open(), moves: () => library.open(), combine: () => combine.open(), locker: () => locker.open() };
 export function init(h) {
-  H = h; const ctx = { H, data: () => D, save, esc, mmss, opts, tabs, ready, play, log }; race = raceLab(ctx); kitchen = kitchenApp(ctx); gyms = gymApp(ctx);
+  H = h; const ctx = { H, data: () => D, save, esc, mmss, opts, tabs, ready, play, log, day, beep, awake }; race = raceLab(ctx); kitchen = kitchenApp(ctx); gyms = gymApp(ctx); library = moveApp(ctx); combine = combineApp(ctx); locker = lockerApp(ctx);
   return {
     open(id) { if (P?.id === id) return P.on ? draw() : draw(); APPS[id](); },
-    close(id) { if (P?.id === id) hold(); if (id === "race") race.stop(); if (id === "gyms") gyms.stop(); if (id === "reset") { if (B) { quiet(); reset(); } clearTimeout(T); } },
+    close(id) { if (P?.id === id) hold(); if (id === "race") race.stop(); if (id === "gyms") gyms.stop(); if (id === "combine") combine.stop(); if (id === "reset") { if (B) { quiet(); reset(); } clearTimeout(T); } },
     // Opens an app at the right spot. Used by Clip and XZ-1.
     go(id, opt) {
       if (P?.id === id) return draw();
       if (id === "fix" && AREAS[opt]) { R = opt; return flags(); }
       if (id === "build" && opt && Object.keys(opt).length) { F = { goal: "strength", time: 30, gear: D.gear == null ? "d" : ["g", "d", "b"][D.gear], level: 1, focus: "full", phase: "", avoid: "", ...opt }; W = build(); builder(); $(".rmout", root(id)).scrollIntoView({ block: "start" }); return; }
-      if (id === "race") return race.go(opt); if (id === "kitchen") return kitchen.go(opt); if (id === "gyms") return gyms.go(opt);
+      if (id === "race") return race.go(opt); if (id === "kitchen") return kitchen.go(opt); if (id === "gyms") return gyms.go(opt); if (id === "moves") return library.go(opt); if (id === "combine") return combine.go(); if (id === "locker") return locker.go(opt);
       want = typeof opt === "string" ? opt : ""; APPS[id]();
     },
-    test: { MOVES, AREAS, build: (f) => { F = f; return { w: build(), min: 0 }; }, total, vdot, raceTime, race: () => race.test, grade: (a) => { A = a; return grade(); }, program, state: () => ({ P, D }) },
+    test: { MOVES, AREAS, build: (f) => { F = f; return { w: build(), min: 0 }; }, total, vdot, raceTime, race: () => race.test, moves: () => library.test, combine: () => combine.test, won: () => locker.won(), grade: (a) => { A = a; return grade(); }, program, state: () => ({ P, D }) },
   };
 }
