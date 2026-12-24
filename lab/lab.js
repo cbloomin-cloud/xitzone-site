@@ -1,6 +1,7 @@
 /* Xitzone Health Lab: hub, Xitzone Score, Workout Builder, Engine Lab, Fix-It Mobility, Reset Room.
    Everything is kept on the visitor's device. Only the "Send to Cayd" form sends anything, and only when they press it. */
 import { MOVES, HOLDS, WARM, COOL, AREAS, CARDIO, QS, PUSH, PLAN } from "./data.js?v=1";
+import { init as raceLab } from "./race.js?v=1";
 
 const KEY = "xz_lab", root = (id) => document.getElementById("lb-" + id), $ = (s, r) => r.querySelector(s), $$ = (s, r) => [...r.querySelectorAll(s)];
 let H, D = {};
@@ -36,8 +37,8 @@ function ready(id, go) {
 
 /* ------------------------------------------------------------------ guided player. Steps: {name, sec} counts down, {name, big} waits for Done */
 let P = null;
-function play(id, title, steps, t) {
-  stop(); P = { id, title, steps, t, i: -1, on: true, t0: Date.now(), away: 0, last: 0 };
+function play(id, title, steps, t, cb) {
+  stop(); P = { id, title, steps, t, cb, i: -1, on: true, t0: Date.now(), away: 0, last: 0 };
   beep(1, 1); awake(true); go(0); P.timer = setInterval(tick, 200);
 }
 function stop() { if (!P) return; clearInterval(P.timer); P = null; awake(false); }
@@ -71,8 +72,8 @@ function tick() {
   if (s <= 3 && s !== P.last) { P.last = s; beep(560, 90); }
 }
 function finish() {
-  const { id, title, t, t0, away } = P, min = Math.round((Date.now() - t0 - away) / 60000), r = root(id), counted = Date.now() - t0 - away > 60000; stop();
-  if (counted) log(t, title, Math.max(1, min));
+  const { id, title, t, t0, away, cb } = P, min = Math.round((Date.now() - t0 - away) / 60000), r = root(id), counted = Date.now() - t0 - away > 60000; stop();
+  if (counted) { log(t, title, Math.max(1, min)); cb?.(); }
   beep(784, 200); setTimeout(() => beep(1046, 400), 200);
   const key = Object.keys(PLAN).find((k) => LOGS[k] === t), mv = key && D.score?.plan.includes(key) ? PLAN[key] : null;
   r.innerHTML = `<div class="pad"><div class="lbdark"><h2 tabindex="-1">Nice work.</h2><p>${counted ? `${esc(title)} is done. ${Math.max(1, min)} ${min > 1 ? "minutes" : "minute"} in the bank.` : `You skipped through ${esc(title)}, so it won't count toward your week.`}</p>${mv && counted ? `<p><b style="color:#fff">${mv[0]}: ${Math.min(did(t), mv[2])} of ${mv[2]} this week.</b></p>` : ""}<div class="lbrow"><button class="lbgo" type="button" data-open="lab">See my week</button><button class="lbbtn" type="button" data-back>Do another</button></div></div>${upsell(t)}</div>`;
@@ -82,7 +83,7 @@ const LOGS = { strength: "strength", cardio: "cardio", move: "mobility", sleep: 
 const upsell = (t) => t === "strength" || t === "cardio" ? `<h3>Want a plan instead of one-offs?</h3><p>Every 12-week program has a free first week.</p><button class="lbbtn" type="button" data-open="programs">See the programs</button>` : t === "calm" ? `<h3>Want to go deeper?</h3><p>WARP is six weeks of one-on-one brain and body training for people who perform under pressure.</p><button class="lbbtn" type="button" data-open="warp">See WARP</button>` : "";
 
 /* ------------------------------------------------------------------ Health Lab hub */
-const TILES = [["score", "i-score", "Xitzone Score", "Find your weak spot in about 4 minutes."], ["build", "i-build", "Workout Builder", "A full workout for your time, gear and goal."], ["engine", "i-engine", "Engine Lab", "Heart zones, race paces and guided cardio."], ["fix", "i-fix", "Fix-It Mobility", "Tap what's stiff. Get a guided routine."], ["reset", "i-reset", "Reset Room", "Breathe, focus, test your reactions, sleep."], ["macro", "i-macro", "Macros", "Dial in your calories and protein."], ["max", "i-max", "1-Rep Max", "Your max, percents and plate loader."]];
+const TILES = [["score", "i-score", "Xitzone Score", "Find your weak spot in about 4 minutes."], ["build", "i-build", "Workout Builder", "A full workout for your time, gear and goal."], ["engine", "i-engine", "Engine Lab", "Heart zones, race paces and guided cardio."], ["race", "i-race", "Race Lab", "Your own 5K, half or marathon plan, built in seconds."], ["fix", "i-fix", "Fix-It Mobility", "Tap what's stiff. Get a guided routine."], ["reset", "i-reset", "Reset Room", "Breathe, focus, test your reactions, sleep."], ["macro", "i-macro", "Macros", "Dial in your calories and protein."], ["max", "i-max", "1-Rep Max", "Your max, percents and plate loader."]];
 const tiles = (l) => `<div class="lbtiles">${l.map(([id, ic, t, d]) => `<button type="button" data-open="${id}"><svg aria-hidden="true"><use href="#${ic}"/></svg><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;
 const ring = (n) => `<div class="lbring" style="background:conic-gradient(#E9805F ${n}%,#3A3631 0)"><b>${n}<small>out of 100</small></b></div>`;
 const bars = (a) => { const low = Math.min(...Object.values(a)); return `<div class="lbareas">${Object.entries(a).map(([k, v]) => `<div class="${v === low ? "low" : ""}">${PLAN[k][0]}<span><i style="width:${v}%"></i></span><b>${v}</b></div>`).join("")}</div>`; };
@@ -102,7 +103,7 @@ function hub() {
     <h3>Ready for a real plan?</h3>${tiles([["programs", "i-folder", "12-week programs", "Eleven to pick from. Week 1 is free."], ["coach", "i-setup", "Train with Cayd", "Your own program and form checks."], ["warp", "i-warp", "WARP", "Private brain and body training."]])}
     <p class="rmtip" style="margin-top:20px">Your answers and history stay on this device. This is fitness education, not medical care.${s || D.log.length ? ` <button class="lblink" type="button" data-wipe>Erase my Health Lab data</button>` : ""}</p></div>`;
   if (s) wirePlan(r, () => { const y = r.scrollTop; hub(); r.scrollTop = y; });
-  const w = $("[data-wipe]", r); if (w) w.onclick = () => { if (w.dataset.sure) { D = { log: [] }; try { localStorage.removeItem(KEY); } catch (e) {} A = {}; step = -1; W = null; R = null; hub(); if (root("score").innerHTML) score(); } else { w.dataset.sure = 1; w.textContent = "Tap again to erase it all"; } };
+  const w = $("[data-wipe]", r); if (w) w.onclick = () => { if (w.dataset.sure) { D = { log: [] }; try { localStorage.removeItem(KEY); } catch (e) {} A = {}; step = -1; W = null; R = null; race.wipe(); if (root("race").innerHTML) race.open(); hub(); if (root("score").innerHTML) score(); } else { w.dataset.sure = 1; w.textContent = "Tap again to erase it all"; } };
 }
 
 /* ------------------------------------------------------------------ Xitzone Score */
@@ -284,7 +285,7 @@ function engine() {
     b.innerHTML = `<h3>Turn one race into every pace</h3><div class="lbf lbg"><label>A recent race or time trial<select data-e="d">${opts(DIST, E.d)}</select></label>${inp("h", "Hours", 'placeholder="0"')}${inp("m", "Minutes")}${inp("s", "Seconds", 'placeholder="0"')}<label>Show pace per<select data-e="unit">${opts([["mi", "Mile"], ["km", "Kilometer"]], E.unit)}</select></label></div><div data-out></div>`;
     live(() => { const o = $("[data-out]", b), t = num(E.h) * 60 + num(E.m) + num(E.s) / 60, d = +E.d, V = t ? vdot(d, t) : 0; if (!t) { o.innerHTML = `<p class="rmempty">Enter your time to see your race predictions and training paces.</p>`; return; } if (num(E.s) >= 60 || !(V >= 15 && V <= 86)) { o.innerHTML = `<p class="rmempty">That time doesn't look right for that distance. Check it and try again.</p>`; return; }
       const u = E.unit === "km" ? 1000 : 1609.34, pc = (x) => mmss((u / vel(V * x)) * 60);
-      o.innerHTML = `<table><thead><tr><th>Training pace</th><th>Per ${E.unit === "km" ? "km" : "mile"}</th></tr></thead><tbody>${[["Easy days", `${pc(0.74)} to ${pc(0.62)}`], ["Threshold (comfortably hard)", pc(0.88)], ["Intervals (3 to 5 minutes hard)", pc(0.98)], ["Short fast reps", pc(1.05)]].map(([a, c]) => `<tr><td>${a}</td><td class="on">${c}</td></tr>`).join("")}</tbody></table><table><thead><tr><th>Race prediction</th><th>Time</th><th>Pace</th></tr></thead><tbody>${DIST.map(([m, n]) => { const x = raceTime(+m, V); return `<tr${m === E.d ? ' class="sel"' : ""}><td>${n}</td><td class="on">${mmss(x * 60)}</td><td>${mmss((x * 60 * u) / m)}</td></tr>`; }).join("")}</tbody></table><p class="rmtip">Uses the Daniels and Gilbert running formula. Longer predictions only hold up if you've trained for that distance.</p><div class="lbrow"><button class="lbbtn" type="button" data-run>See the running programs</button></div>`;
+      o.innerHTML = `<table><thead><tr><th>Training pace</th><th>Per ${E.unit === "km" ? "km" : "mile"}</th></tr></thead><tbody>${[["Easy days", `${pc(0.74)} to ${pc(0.62)}`], ["Threshold (comfortably hard)", pc(0.88)], ["Intervals (3 to 5 minutes hard)", pc(0.98)], ["Short fast reps", pc(1.05)]].map(([a, c]) => `<tr><td>${a}</td><td class="on">${c}</td></tr>`).join("")}</tbody></table><table><thead><tr><th>Race prediction</th><th>Time</th><th>Pace</th></tr></thead><tbody>${DIST.map(([m, n]) => { const x = raceTime(+m, V); return `<tr${m === E.d ? ' class="sel"' : ""}><td>${n}</td><td class="on">${mmss(x * 60)}</td><td>${mmss((x * 60 * u) / m)}</td></tr>`; }).join("")}</tbody></table><p class="rmtip">Uses the Daniels and Gilbert running formula. Longer predictions only hold up if you've trained for that distance.</p><div class="lbrow"><button class="lbbtn" type="button" data-open="race">Build my race plan</button><button class="lblink" type="button" data-run>See the running programs</button></div>`;
       $("[data-run]", o).onclick = () => H.openProgram(t && d >= 10000 ? "threshold-run" : "run-strong"); });
   }
   if (etab === "test") {
@@ -384,19 +385,21 @@ function react(b, say) {
 }
 
 /* ------------------------------------------------------------------ wiring */
-const APPS = { lab: hub, score, build: builder, engine, fix, reset };
+let race;
+const APPS = { lab: hub, score, build: builder, engine, fix, reset, race: () => race.open() };
 export function init(h) {
-  H = h;
+  H = h; race = raceLab({ H, data: () => D, save, esc, mmss, opts, tabs, ready, play, log });
   return {
     open(id) { if (P?.id === id) return P.on ? draw() : draw(); APPS[id](); },
-    close(id) { if (P?.id === id) hold(); if (id === "reset") { if (B) { quiet(); reset(); } clearTimeout(T); } },
+    close(id) { if (P?.id === id) hold(); if (id === "race") race.stop(); if (id === "reset") { if (B) { quiet(); reset(); } clearTimeout(T); } },
     // Opens an app at the right spot. Used by Clip and XZ-1.
     go(id, opt) {
       if (P?.id === id) return draw();
       if (id === "fix" && AREAS[opt]) { R = opt; return flags(); }
       if (id === "build" && opt && Object.keys(opt).length) { F = { goal: "strength", time: 30, gear: D.gear == null ? "d" : ["g", "d", "b"][D.gear], level: 1, focus: "full", phase: "", avoid: "", ...opt }; W = build(); builder(); $(".rmout", root(id)).scrollIntoView({ block: "start" }); return; }
+      if (id === "race") return race.go(opt);
       want = typeof opt === "string" ? opt : ""; APPS[id]();
     },
-    test: { MOVES, AREAS, build: (f) => { F = f; return { w: build(), min: 0 }; }, total, vdot, raceTime, grade: (a) => { A = a; return grade(); }, program, state: () => ({ P, D }) },
+    test: { MOVES, AREAS, build: (f) => { F = f; return { w: build(), min: 0 }; }, total, vdot, raceTime, race: () => race.test, grade: (a) => { A = a; return grade(); }, program, state: () => ({ P, D }) },
   };
 }
