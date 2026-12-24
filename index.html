@@ -1336,10 +1336,12 @@ function openProgram(id) {
 
 /* ============================================================ Health Lab apps (lab/lab.js, loaded the first time one opens) */
 let labApp = null;
-const loadLab = () => (labApp ||= import("./lab/lab.js?v=2").then((m) => m.init({ esc, openWin, openProgram, PROGS, reduced, send: async (x) => {
+const loadLab = () => (labApp ||= import("./lab/lab.js?v=2").then((m) => m.init({ esc, openWin, openProgram, PROGS, reduced, send: (x) => intake(x, "Someone sent you their Xitzone Score", "Their score and answers are in the portal, behind your login:") })).catch((e) => { labApp = null; throw e; }));
+// Saves to portal Sign-ups, then emails an alert with no personal details in it.
+async function intake(x, subject, text) {
   await wzSave(x);
-  if (!location.search.includes("wzdemo")) fetch("https://formsubmit.co/ajax/caydrick@xitzone.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "Someone sent you their Xitzone Score", _template: "box", message: "Their score and answers are in the portal, behind your login:\nhttps://www.xitzone.com/portal/#/signups" }) }).catch(() => {});
-} })).catch((e) => { labApp = null; throw e; }));
+  if (!location.search.includes("wzdemo")) fetch("https://formsubmit.co/ajax/caydrick@xitzone.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: subject, _template: "box", message: text + "\nhttps://www.xitzone.com/portal/#/signups" }) }).catch(() => {});
+}
 for (const id of ["lab", "score", "build", "engine", "fix", "reset"]) {
   onOpen[id] = () => loadLab().then((x) => x.open(id)).catch((e) => { console.warn("lab", e); $("#lb-" + id).innerHTML = '<div class="pad"><h2>This didn\'t load</h2><p>Check your connection, then close this window and open it again.</p></div>'; });
   onClose[id] = () => labApp?.then((x) => x.close(id)).catch(() => {});
@@ -1347,7 +1349,7 @@ for (const id of ["lab", "score", "build", "engine", "fix", "reset"]) {
 
 /* Gym Gear Finder (gear/gear.js) */
 let gearApp = null;
-const loadGear = () => (gearApp ||= import("./gear/gear.js?v=1").then((m) => m.init({ esc, demo: location.search.includes("wzdemo") })).catch((e) => { gearApp = null; throw e; }));
+const loadGear = () => (gearApp ||= import("./gear/gear.js?v=2").then((m) => m.init({ esc, demo: location.search.includes("gearfail") ? "fail" : location.search.includes("wzdemo"), backup: (x) => intake(x, "New gym gear request", "Someone wants help with gym equipment. Their answers are in the portal, behind your login:") })).catch((e) => { gearApp = null; throw e; }));
 onOpen.gear = () => loadGear().then((x) => x.open()).catch((e) => { console.warn("gear", e); $("#lb-gear").innerHTML = '<div class="pad"><h2>This didn\'t load</h2><p>Check your connection, then close this window and open it again.</p></div>'; });
 
 /* ============================================================ macro calculator */
