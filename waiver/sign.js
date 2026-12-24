@@ -3,7 +3,7 @@
 import { VERSION, TITLE, INTRO, SECTIONS, ACK, fullText } from "./text.js";
 import { printCopy } from "./copy.js";
 import { FIREBASE, NOTIFY_EMAIL } from "../portal/config.js";
-import { PRICE, BUY, OFF, FIRST, sentBy, payLink } from "../coaching/plan.js?v=2";
+import { PRICE, BUY, OFF, FIRST, sentBy, payLink, WARP } from "../coaching/plan.js?v=3";
 const $ = (s) => document.querySelector(s), f = $("#f"), el = f.elements, demo = new URLSearchParams(location.search).has("demo");
 $("#demo").hidden = !demo; $("#ack").textContent = ACK;
 
@@ -54,13 +54,13 @@ f.onsubmit = async (e) => {
   catch (err) { console.warn(err); fail("That didn't save. Check your connection and tap Sign again."); b.disabled = false; b.textContent = "Sign the waiver"; }
 };
 /* Came here from the coaching sign-up: fill in their name and email, and offer payment once they've signed. */
-const coaching = new URLSearchParams(location.search).get("next") === "coaching" && BUY;
-if (coaching) {
+const next = new URLSearchParams(location.search).get("next"), warp = next === "warp" && WARP.BUY, coaching = next === "coaching" && BUY;
+if (coaching || warp) {
   try { const [n, m] = JSON.parse(sessionStorage.getItem("xz_coach_who") || "[]"); if (n) el.name.value = n; if (m) el.email.value = m; } catch (e) {}
-  $("#price").textContent = PRICE; $("#paygo").href = BUY; $("#pay").hidden = false; $("#save").classList.add("alt");
+  $("#price").textContent = warp ? WARP.PRICE : PRICE; $("#paygo").href = warp || BUY; if (warp) { $("#paygo").textContent = "Start WARP"; $("#what").textContent = "start WARP"; } $("#pay").hidden = false; $("#save").classList.add("alt");
   $("#dh").textContent = "Waiver signed"; $("#dnote").textContent = "Cayd has your signed waiver.";
   sentBy().then((r) => {
-    if (!r) return;
+    if (!r || warp) return;
     $("#paygo").href = payLink(r); $("#price").textContent = FIRST;
     $("#per").textContent = ` for your first month ($${OFF} off, thanks to ${r.name}), then ${PRICE} a month. You can cancel anytime.`;
   });
