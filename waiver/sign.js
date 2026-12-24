@@ -2,7 +2,8 @@
 // Add ?demo to practice without sending anything.
 import { VERSION, TITLE, INTRO, SECTIONS, ACK, fullText } from "./text.js";
 import { printCopy } from "./copy.js";
-import { FIREBASE, NOTIFY_EMAIL } from "../portal/config.js";
+import { FIREBASE } from "../portal/config.js";
+import { alertCayd } from "../mail.js?v=1";
 import { PRICE, BUY, OFF, FIRST, sentBy, payLink, WARP } from "../coaching/plan.js?v=4";
 const $ = (s) => document.querySelector(s), f = $("#f"), el = f.elements, demo = new URLSearchParams(location.search).has("demo");
 $("#demo").hidden = !demo; $("#ack").textContent = ACK;
@@ -43,7 +44,7 @@ async function send(x) {
   const { id, created, ...data } = x, ref = F.doc(F.collection(F.getFirestore(initializeApp(FIREBASE, id)), "waivers"), id);
   await F.setDoc(ref, { ...data, created: F.serverTimestamp() });
   // The email only says that one came in. The details stay behind Cayd's login.
-  fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "New signed waiver", _template: "box", message: "Open the portal to see it:\nhttps://www.xitzone.com/portal/#/signups" }) }).catch(() => {});
+  alertCayd("waiver");
 }
 let signed = null;
 f.onsubmit = async (e) => {
