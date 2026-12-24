@@ -120,6 +120,7 @@ async function firebaseStore() {
     listIntakes: async () => (await all(F.collection(db, "intakes"))).map((x) => ({ ...x, created: x.created?.toMillis ? x.created.toMillis() : x.created || 0 })).sort((a, b) => b.created - a.created),
     updateIntake: (id, data) => F.updateDoc(F.doc(db, "intakes", id), data),
     listWaivers: async () => (await all(F.collection(db, "waivers"))).map((x) => ({ ...x, created: x.created?.toMillis ? x.created.toMillis() : 0 })).sort((a, b) => b.created - a.created),
+    listMembers: async () => (await all(F.collection(db, "members"))).map((x) => ({ ...x, created: x.created?.toMillis ? x.created.toMillis() : 0, last: x.last?.toMillis ? x.last.toMillis() : 0 })).sort((a, b) => b.created - a.created),
     listLeads: async () => (await all(F.collection(db, "leads"))).map((x) => ({ ...x, created: x.created?.toMillis ? x.created.toMillis() : 0 })).sort((a, b) => b.created - a.created),
     // The full 12-week programs. Only Cayd can list them.
     listTemplates: () => all(F.collection(db, "fullprograms")),
@@ -201,6 +202,7 @@ function demoStore() {
 
     async listIntakes() { return Object.entries(db.intakes).map(([id, v]) => ({ id, ...v })).sort((a, b) => b.created - a.created); },
     async updateIntake(id, data) { db.intakes[id] = { ...(db.intakes[id] || {}), ...data }; save(); },
+    async listMembers() { const d = Date.now(); return [{ id: "a", name: "Sam", email: "sam@example.com", how: "google", tips: true, verified: true, visits: 6, tools: { score: 4, build: 9, race: 2 }, created: d - 864e5, last: d }, { id: "b", name: "Alex", email: "alex@example.com", how: "email", tips: false, verified: false, visits: 1, tools: { kitchen: 1 }, created: d - 6e8, last: d - 5e8 }]; },
     async listLeads() { return Object.entries(db.leads).map(([id, v]) => ({ ...v, id })).sort((a, b) => b.created - a.created); },
     async listTemplates() { const { TEASERS } = await import("../programs/teasers.js?v=2"); return TEASERS.map((t) => ({ ...t, weeks: Array.from({ length: 12 }, () => t.weeks[0]) })); }, // demo repeats week 1
     async listWaivers() { return Object.entries(db.waivers).map(([id, v]) => ({ ...v, id })).sort((a, b) => b.created - a.created); },
