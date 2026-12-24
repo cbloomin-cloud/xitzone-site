@@ -7,7 +7,7 @@ import { init as kitchenApp } from "./kitchen.js?v=1";
 import { init as gymApp } from "./gyms.js?v=1";
 import { init as moveApp, guideFor } from "./moves.js?v=1";
 import { init as combineApp } from "./combine.js?v=1";
-import { init as lockerApp } from "./locker.js?v=1";
+import { init as lockerApp } from "./locker.js?v=2";
 
 const KEY = "xz_lab", root = (id) => document.getElementById("lb-" + id), $ = (s, r) => r.querySelector(s), $$ = (s, r) => [...r.querySelectorAll(s)];
 let H, D = {};

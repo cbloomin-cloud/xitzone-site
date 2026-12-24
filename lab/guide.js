@@ -97,6 +97,7 @@ export const TIPS = {
   contact: () => ({ text: "Tell Cayd what you're training for, how many days you have and any injuries. You'll get a better answer.", chips: [] }),
   journal: () => ({ text: "Done reading? Put it to work. I can build you a workout in one click.", chips: [go("Build one", "build")] }),
   watch: () => ({ text: "Planning a space of your own? Cayd can help you pick the gear.", chips: [["Plan my gym", () => H.gear()]] }),
+  quest: () => ({ text: "Beat the Inner Critic in there, then beat him at the gym. Week 1 of any program is free.", chips: [win("Pick a free week", "programs")] }),
   kart: () => ({ text: "Quick hands help here. Want to test your reaction time first?", chips: [go("Test me", "reset", "react")] }),
   fun: () => ({ text: "Rest days count. A 5-minute stretch between races counts too.", chips: [go("Loosen up", "fix")] }),
   trash: () => ({ text: "It's mostly excuses in there. Empty it, then pick one small thing to do today.", chips: [["What should I do?", () => H.reply(next())]] }),

@@ -94,7 +94,7 @@ const say = (t, ok) => { const e = $(".sierr"); if (e) { e.textContent = t; e.cl
 const WHY = { "auth/popup-closed-by-user": "The Google window closed before you finished. Try again.", "auth/cancelled-popup-request": "", "auth/popup-blocked": "Your browser blocked the Google window. Allow pop-ups for this site, or use your email below.", "auth/invalid-credential": "That email and password don't match. If you normally use Google, use the button above.", "auth/wrong-password": "That email and password don't match.", "auth/user-not-found": "That email and password don't match.", "auth/invalid-email": "Check your email address.", "auth/email-already-in-use": "You already have an account. Sign in instead.", "auth/weak-password": "Use at least 8 characters.", "auth/too-many-requests": "Too many tries. Wait a few minutes and try again.", "auth/network-request-failed": "You seem to be offline. Check your connection.", "auth/account-exists-with-different-credential": "You already have an account with this email. Sign in with your email and password." };
 const why = (e) => WHY[e?.code] ?? "That didn't work. Try again in a minute.";
 
-let mode = "in", mail = "";
+let mode = "in", mail = ""; try { mail = JSON.parse(get("xz_who") || "{}").email || ""; } catch (e) {} // from the free week form, so they don't type it twice
 function card(inner) { root().innerHTML = `<div class="sibox"><div class="silogo">XIT<i>ZONE</i></div>${inner}</div>`; root().scrollTop = 0; }
 function door() {
   const up = mode === "up";
@@ -158,12 +158,12 @@ export function init(h) {
     async set(k, on) { await connect(); if (!U) throw { code: "signed-out" }; await B.change(M.uid, { [k]: on }); M[k] = on; if (k === "sync") { delete M.synced; delete M.cloudAt; if (on) { remember(); await push(); } else await B.empty(M.uid); } remember(); },
     async rename(n) { await connect(); await B.change(M.uid, { name: n }); M.name = n; remember(); tellMe(); },
     async verify() { await connect(); await B.verify(); },
-    async out() { busy = true; await connect(); if (M.sync) await push().catch(() => {}); const h = mine(); if (some(h) && (!M.sync || print(h) !== M.synced)) put(`xz_stash_${M.uid}`, JSON.stringify(h)); write({}); await B.out(); M = null; remember(); H.fresh(); },
+    async out() { busy = true; await connect(); if (M.sync) await push().catch(() => {}); const h = mine(); if (some(h) && (!M.sync || print(h) !== M.synced)) put(`xz_stash_${M.uid}`, JSON.stringify(h)); write({}); put("xz_who", ""); await B.out(); M = null; remember(); H.fresh(); },
     async facts() { await connect(); const d = await B.member(M.uid), clean = (x) => x?.toMillis ? new Date(x.toMillis()).toISOString() : x; const c = Object.fromEntries(Object.entries(mine()).map(([k, v]) => { try { return [k, JSON.parse(v || "null")]; } catch (e) { return [k, v]; } })); return { account: Object.fromEntries(Object.entries(d || {}).map(([k, v]) => [k, clean(v)])), results: c }; },
     // Erases the account, its saved copy and the results on this device. Google or the password confirms it's really them.
     async erase(pw) {
       busy = true;
-      try { await connect(); if (!U) throw { code: "signed-out" }; const keep = U.email === COACH_EMAIL || (await B.client(U.email).catch((e) => e?.code !== "permission-denied")); await B.again(U.google ? null : pw); await B.empty(M.uid).catch(() => {}); await B.leave(M.uid); if (keep) await B.out(); else await B.gone(); write({}); put(`xz_stash_${M.uid}`, ""); M = null; remember(); return keep; } finally { busy = false; }
+      try { await connect(); if (!U) throw { code: "signed-out" }; const keep = U.email === COACH_EMAIL || (await B.client(U.email).catch((e) => e?.code !== "permission-denied")); await B.again(U.google ? null : pw); await B.empty(M.uid).catch(() => {}); await B.leave(M.uid); if (keep) await B.out(); else await B.gone(); write({}); put(`xz_stash_${M.uid}`, ""); put("xz_who", ""); M = null; remember(); return keep; } finally { busy = false; }
     },
     why,
   };

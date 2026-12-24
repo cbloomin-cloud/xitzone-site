@@ -1,5 +1,6 @@
 /* My Locker: everything a member has done here in one place, with badges, unlocks, their next step and their account settings. */
 import { card } from "./combine.js?v=1";
+import { TEASERS } from "../programs/teasers.js?v=3";
 let X, tab = "card";
 const root = () => document.getElementById("lb-locker"), $ = (s) => root().querySelector(s), $$ = (s) => [...root().querySelectorAll(s)], D = () => X.data(), js = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const maxes = () => js("xz_max")?.log || [], count = (t) => (D().log || []).filter((x) => x.t === t).length, mins = (a = 0) => (D().log || []).filter((x) => x.at >= a).reduce((s, x) => s + (x.min || 0), 0), runs = () => Object.values(D().race?.done || {}).filter(Boolean).length;
@@ -19,10 +20,12 @@ function stats() {
   return [["score", "Xitzone Score", d.score ? `${d.score.total}` : "", "Find your weak spot"], ["combine", "Combine rating", c ? `${card(c).all}` : "", "Test yourself at home"], ["race", "Race plan", r ? (go > 0 ? `${go} ${go === 1 ? "day" : "days"} to go` : go === 0 ? "Race day!" : "Plan saved") : "", "Train for a 5K or more"], ["lab", "This week", wk ? `${wk} min` : "", "Log your first session"],
     ["max", "Heaviest max", best ? `${Math.round(u === "kg" ? best.kg : best.kg / 0.45359237)} ${u}` : "", "Find your one-rep max", best?.lift], ["macro", "Daily calories", m ? Math.round(m.k).toLocaleString("en-US") : "", "Dial in your food", m && `${Math.round(m.p)} g protein`], ["kitchen", "Cookbook", book ? `${book} ${book === 1 ? "recipe" : "recipes"}` : "", "Spin up a meal"], ["reset", "Best reactions", d.react ? `${d.react} ms` : "", "How quick are you?"]];
 }
+const weeks = () => { try { return [...new Set(Object.keys(localStorage).filter((k) => k.startsWith("xz_week1_")).flatMap((k) => js(k) || []))].map((id) => TEASERS.find((t) => t.id === id)).filter(Boolean); } catch (e) { return []; } };
 function main(b) {
   const n = X.H.next?.(), a = won(), got = new Set(a.map((x) => x[0])), up = UNLOCK.find((u) => a.length < u[0]), nx = LEVELS.find((l) => a.length < l[0]);
   b.innerHTML = `${n ? `<div class="lknext"><div><b>Your next step</b><p>${X.esc(n.text)}</p></div><div class="lbrow"></div></div>` : ""}
   <h3>Your numbers</h3><div class="lkstats">${stats().map(([id, t, v, e, s]) => `<button type="button" data-open="${id}" class="${v ? "" : "no"}"><span>${t}</span><b>${v ? X.esc(v) : "Not yet"}</b><small>${v ? X.esc(s || "Open") : e}</small></button>`).join("")}</div>
+  <h3>My free weeks</h3>${weeks().length ? `<div class="lbrow">${weeks().map((t) => `<a class="lbbtn mvyt" href="programs/${t.id}.html#get">${X.esc(t.title)}</a>`).join("")}</div>` : "<p>Week 1 of all eleven programs is free. You're signed in, so there's no form.</p>"}<div class="lbrow"><button class="lbbtn" type="button" data-open="programs">${weeks().length ? "Pick another" : "Pick a free week"}</button></div>
   <h3>Badges: ${a.length} of ${BADGES.length}</h3><p>${nx ? `${nx[0] - a.length} more to reach ${nx[1]}.` : "You reached the top level."} ${up ? `${up[0] - a.length} more to unlock ${up[1]}, a ${up[2].replace("for ", "ride for ")}.` : "Everything is unlocked."}</p>
   <div class="lkb">${BADGES.map(([id, t, how]) => `<div class="${got.has(id) ? "on" : ""}"><canvas width="32" height="32" aria-hidden="true"></canvas><b>${t}</b><span>${got.has(id) ? "Earned" : how}</span></div>`).join("")}</div>
   <h3>Unlocks</h3><div class="lkun">${UNLOCK.map(([k, t, w], i) => `<div class="${a.length >= k ? "on" : ""}"><b>${t}</b><span>${a.length >= k ? w : `${w}, at ${k} badges`}</span>${a.length >= k ? `<button class="lbbtn" type="button" data-un="${i}">${i === 1 ? (X.H.goldKart() ? "Use normal kart" : "Use it") : "Use it"}</button>` : ""}</div>`).join("")}</div>`;
