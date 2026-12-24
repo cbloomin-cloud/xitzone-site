@@ -521,6 +521,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
 /* sign-up questions, bigger */
 .wzstep h2{font:400 27px/1.15 Anton,Impact,sans-serif}.wzsub{font-size:15px}.wzf,.wzrow,.wzrow b,.wzq,.wzagree,.wzreview,.wzlist,.wzstep p{font-size:14.5px}.wzsmall{font-size:13.5px!important}.wzf input:not([type=range]),.wzf select,.wzf textarea{font-size:16px;padding:8px}.wzc span{font-size:14px;padding:7px 11px}.wzsteps{font-size:13px}.wzbtns .btn{font-size:15px;min-height:40px;padding:6px 20px}#wzerr{font-size:14px}.wzprog{font-size:13px}
 /* WARP pop-up */
+#wfilm .fposter{background-image:url(film/programs/warp.jpg)}
 .warp .cohero{background:#0F0F0E}.warp .cohero img.wbg{object-position:50% 8%;width:62%;margin-left:38%;height:470px;display:block}
 .warp .cohero:after{background:linear-gradient(90deg,#0F0F0E 38%,rgba(15,15,14,.55) 58%,rgba(15,15,14,0) 78%)}
 .warp .cohero>div{max-width:430px;bottom:28px}.warp .cohero h2{font-size:54px}.warp .wbadge{width:104px;height:104px;margin-bottom:12px;display:block}
@@ -740,6 +741,11 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
       <header class="cohero"><img class="wbg" src="images/warp-hero.jpg" alt="Cayd doing a WARP eye drill, arm out with his thumb up" width="1007" height="1100" decoding="sync">
         <div><img class="wbadge" src="images/warp-badge.png" alt="WARP badge" width="360" height="360" decoding="sync" style="object-fit:contain"><h2>Train your brain like you train your body.</h2><p>The Warrior Athlete Resilience Protocol. Six weeks, one on one with Cayd, all online.</p>
         <button class="cogo" data-wstart>Start WARP</button></div></header>
+      <div class="film" id="wfilm">
+        <video playsinline preload="none" width="1280" height="720" aria-label="WARP video"><source src="film/programs/warp.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="film/programs/warp.vtt" default></video>
+        <button type="button" class="fposter" aria-label="Play the WARP video, 32 seconds, with sound"><span class="fgo">See WARP in action 0:32</span></button>
+        <div class="fend" hidden><b>Ready to train your brain?</b><div><button type="button" class="cogo" data-wstart>Start WARP</button><button type="button" class="btn" data-freplay>Watch again</button></div></div>
+      </div>
       <h3>What you get</h3>
       <ul class="coget" id="wget"></ul>
       <h3>Your 6 weeks</h3>
