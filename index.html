@@ -505,7 +505,7 @@ details.warm li{margin:3px 0 3px 18px}
 .cobar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 24px;background:#1B1917;color:#fff}.cobar p{display:flex;align-items:baseline;gap:10px;font-size:16px;line-height:1.25}.cobar b{font-size:36px;line-height:1}
 @container (max-width:700px){.cohero img{height:520px;object-position:58% 0}.cohero:after{background:linear-gradient(0deg,rgba(12,10,9,.94) 20%,rgba(12,10,9,.55) 52%,rgba(12,10,9,0) 78%)}.cohero>div{left:20px;right:20px;bottom:24px}.cohero h2{font-size:46px}.co h3{padding:30px 20px 14px;font-size:30px}.coget{grid-template-columns:1fr;padding:0 20px}.pic{height:210px}.cohow{grid-template-columns:1fr 1fr;padding:0 20px}.cofaq{grid-template-columns:1fr;padding:32px 20px 0;gap:18px}.cofaq img{height:220px}.cofound{margin:20px 20px 28px}.coref{padding:12px 20px;font-size:16px}}
 @media (max-width:720px){.cobar{padding:10px 14px}.cobar p{display:block;font-size:13.5px}.cobar b{display:block;font-size:28px}.cobar .cogo{padding:16px 22px;font-size:17px}}
-body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max]):not([hidden])) #clip{display:none}
+body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[data-id=macro]):not([hidden])) #clip{display:none}
 .journey{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);background:#1B1917;color:#CFC8BC;font-size:13px}.journey li{padding:9px 6px;text-align:center}.journey li.on{background:#C2451F;color:#fff;font-weight:700}
 /* sign-up questions, bigger */
 .wzstep h2{font:400 27px/1.15 Anton,Impact,sans-serif}.wzsub{font-size:15px}.wzf,.wzrow,.wzrow b,.wzq,.wzagree,.wzreview,.wzlist,.wzstep p{font-size:14.5px}.wzsmall{font-size:13.5px!important}.wzf input:not([type=range]),.wzf select,.wzf textarea{font-size:16px;padding:8px}.wzc span{font-size:14px;padding:7px 11px}.wzsteps{font-size:13px}.wzbtns .btn{font-size:15px;min-height:40px;padding:6px 20px}#wzerr{font-size:14px}.wzprog{font-size:13px}
@@ -540,6 +540,17 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max]):n
 .rmplates i{font:700 13px/1 var(--ui);font-style:normal;display:grid;place-items:center;flex:0 1 34px;min-width:16px;border:1px solid rgba(0,0,0,.45);border-radius:4px;color:#fff}
 .rmempty{padding:26px 4px;font-size:17px;color:#5B554C}
 @container (max-width:640px){.rmin{grid-template-columns:minmax(0,1fr)}.rmform{border-right:0;border-bottom:1px solid #D3CBBC}.rmout{padding:16px 14px 24px}.rmbig b{font-size:54px}.rm td,.rm th{padding-left:5px;padding-right:5px}.rmtabs .rmseg button{font-size:14px}}
+/* macro calculator (shares the 1-rep max styles) */
+.mc fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;min-width:0}.mc legend{font:400 22px/1.2 Anton,Impact,sans-serif;padding:0;margin:0 0 10px}.mc fieldset+fieldset{margin-top:10px}
+.mc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}.mc .rmform select{font-size:16px;padding:10px 6px}.mc [hidden]{display:none!important}
+.mc label.ck{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-weight:400;font-size:15px;cursor:pointer}.mc label.ck input{width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0}
+.mcgo{display:none;border:0;border-radius:6px;background:#B8432A;color:#fff;font:700 17px/1 var(--ui);min-height:50px;cursor:pointer}
+.mctri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.mctri div{color:#fff;border-radius:8px;padding:12px 14px}.mctri b{font:400 34px/1.1 Anton,Impact,sans-serif;display:block}.mctri span{display:block;font-size:14.5px}
+.mcsplit{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:12px}.mcnote{background:#FDF3D7;border:1px solid #E4CB7F;border-radius:8px;padding:12px 14px;margin-top:12px}.mcstop{background:#fff;border:2px solid #B8432A;border-radius:8px;padding:18px 20px}
+.mc h4{margin:18px 0 4px;font:700 18px/1.3 var(--ui)}.mc .rmout p{margin:8px 0}.mc .rmout p.mcnote{margin:12px 0 0}.mc .rmout ul{margin:8px 0;padding-left:20px}.mc .rmout li{margin:6px 0}
+.mcpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.mcpick select,.mcpick input{width:100%;font:700 16px/1.2 var(--ui);min-height:46px;padding:8px;margin-top:5px;border:2px inset #D9D3C6;background:#fff;color:var(--ink)}
+.mcact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.mcact button,.mcbtn{border:2px solid var(--dk);border-radius:6px;background:#fff;color:var(--ink);font:700 16px/1 var(--ui);padding:0 16px;min-height:46px;cursor:pointer}
+@container (max-width:640px){.mcgo{display:block}.mc .rmtabs .rmseg button{border:0;box-shadow:0 0 0 1px var(--dk)}.mc .rmtabs .rmseg button:last-child{grid-column:1/-1}.mctri{gap:6px}.mctri div{padding:10px}.mctri b{font-size:28px}.mctri span{font-size:14px}.mcpick{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="programs/peek.css?v=1">
 </head>
@@ -561,6 +572,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max]):n
     <symbol id="i-trash" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="2" width="10" height="2" fill="#8C867A"/><rect x="6" y="1" width="4" height="1" fill="#8C867A"/><rect x="3" y="4" width="10" height="11" fill="#E6E1D6"/><rect x="5" y="6" width="1" height="7" fill="#8C867A"/><rect x="8" y="6" width="1" height="7" fill="#8C867A"/><rect x="11" y="6" width="1" height="7" fill="#8C867A"/><rect x="3" y="14" width="10" height="1" fill="#8C867A"/></symbol>
     <symbol id="i-xz" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="0" y="0" width="16" height="16" fill="#141414"/><rect x="2" y="3" width="2" height="2" fill="#F3EFE8"/><rect x="4" y="5" width="2" height="2" fill="#F3EFE8"/><rect x="6" y="7" width="2" height="2" fill="#F3EFE8"/><rect x="4" y="9" width="2" height="2" fill="#F3EFE8"/><rect x="2" y="11" width="2" height="2" fill="#F3EFE8"/><rect x="8" y="3" width="6" height="2" fill="#B8432A"/><rect x="10" y="5" width="2" height="2" fill="#B8432A"/><rect x="8" y="7" width="2" height="2" fill="#B8432A"/><rect x="8" y="9" width="2" height="2" fill="#B8432A"/><rect x="8" y="11" width="6" height="2" fill="#B8432A"/></symbol>
     <symbol id="i-info" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="14" fill="#26231F"/><rect x="1" y="3" width="14" height="10" fill="#26231F"/><rect x="2" y="3" width="12" height="10" fill="#B8432A"/><rect x="4" y="2" width="8" height="12" fill="#B8432A"/><rect x="7" y="4" width="2" height="2" fill="#fff"/><rect x="7" y="7" width="2" height="5" fill="#fff"/></symbol>
+    <symbol id="i-macro" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="1" width="8" height="1" fill="#8C867A"/><rect x="2" y="2" width="12" height="2" fill="#F3EFE8"/><rect x="1" y="4" width="14" height="8" fill="#F3EFE8"/><rect x="2" y="12" width="12" height="2" fill="#F3EFE8"/><rect x="4" y="14" width="8" height="1" fill="#8C867A"/><rect x="4" y="4" width="4" height="8" fill="#B8432A"/><rect x="8" y="4" width="4" height="4" fill="#F2C14E"/><rect x="8" y="8" width="4" height="4" fill="#5E8C3A"/><rect x="3" y="5" width="1" height="6" fill="#B8432A"/><rect x="12" y="5" width="1" height="3" fill="#F2C14E"/><rect x="12" y="8" width="1" height="3" fill="#5E8C3A"/></symbol>
     <symbol id="i-max" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="0" y="7" width="16" height="2" fill="#8C867A"/><rect x="2" y="3" width="2" height="10" fill="#B8432A"/><rect x="4" y="4" width="1" height="8" fill="#26231F"/><rect x="12" y="3" width="2" height="10" fill="#B8432A"/><rect x="11" y="4" width="1" height="8" fill="#26231F"/><rect x="6" y="7" width="4" height="2" fill="#E6E1D6"/><rect x="2" y="3" width="1" height="10" fill="#E08466"/><rect x="12" y="3" width="1" height="10" fill="#E08466"/></symbol>
     <symbol id="i-paint" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="12" height="11" fill="#26231F"/><rect x="2" y="4" width="10" height="9" fill="#F3EFE8"/><rect x="3" y="5" width="2" height="2" fill="#B8432A"/><rect x="6" y="5" width="2" height="2" fill="#3E5670"/><rect x="9" y="5" width="2" height="2" fill="#F2C14E"/><rect x="3" y="8" width="2" height="2" fill="#5E8C3A"/><rect x="6" y="8" width="2" height="2" fill="#A9D8DE"/><rect x="11" y="0" width="2" height="2" fill="#8C867A"/><rect x="10" y="2" width="2" height="2" fill="#8C867A"/><rect x="9" y="4" width="2" height="2" fill="#B8432A"/><rect x="13" y="1" width="2" height="2" fill="#8A3A23"/><rect x="12" y="3" width="2" height="2" fill="#8A3A23"/></symbol>
     <symbol id="i-kart" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="3" fill="#4A3426"/><rect x="6" y="2" width="4" height="1" fill="#3E5670"/><rect x="7" y="4" width="2" height="2" fill="#D9A27E"/><rect x="3" y="7" width="10" height="4" fill="#B8432A"/><rect x="4" y="6" width="8" height="1" fill="#B8432A"/><rect x="6" y="8" width="4" height="1" fill="#F2C14E"/><rect x="1" y="10" width="4" height="4" fill="#141414"/><rect x="11" y="10" width="4" height="4" fill="#141414"/><rect x="2" y="11" width="2" height="2" fill="#8C867A"/><rect x="12" y="11" width="2" height="2" fill="#8C867A"/><rect x="0" y="14" width="16" height="1" fill="#F3EFE8"/></symbol>
@@ -592,6 +604,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max]):n
     <button class="ic" data-open="agent"><svg><use href="#i-bot"/></svg><span>XZ-1 Agent</span></button>
     <a class="ic" href="portal/" style="text-decoration:none"><svg><use href="#i-key"/></svg><span>Client Login</span></a>
     <button class="ic" data-open="max"><svg><use href="#i-max"/></svg><span>1-Rep Max</span></button>
+    <button class="ic" data-open="macro"><svg><use href="#i-macro"/></svg><span>Macros</span></button>
     <button class="ic" data-open="paint"><svg><use href="#i-paint"/></svg><span>XZ Paint</span></button>
     <button class="ic" data-open="kart"><svg><use href="#i-kart"/></svg><span>XZ Kart</span></button>
     <button class="ic" data-open="guestbook"><svg><use href="#i-book"/></svg><span>Guestbook</span></button>
@@ -867,6 +880,34 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max]):n
     </div></div>
     <div class="status"><span>An estimate from 7 formulas, not a promise</span><span>Use a spotter</span></div>
   </section>
+  <section class="win" data-id="macro" data-icon="i-macro" data-title="MACROS.exe - Macro Calculator" data-w="960" data-h="740" data-x="c" data-y="8" aria-label="Macro calculator">
+    <div class="wb in rm mc"><div class="rmin">
+      <form class="rmform" id="mcform" onsubmit="return false">
+        <fieldset><legend>1. You</legend>
+          <div class="rmseg" role="group" aria-label="Units"><button type="button" data-mu="lb">lb, feet</button><button type="button" data-mu="kg">kg, cm</button></div>
+          <div class="two"><label>Sex<select id="mcsex"><option value="">Pick</option><option value="m">Male</option><option value="f">Female</option></select></label><label>Age<input id="mcage" inputmode="numeric" maxlength="3" autocomplete="off"></label></div>
+          <div class="two" id="mcftin"><label>Feet<input id="mcft" inputmode="numeric" maxlength="1" autocomplete="off"></label><label>Inches<input id="mcin" inputmode="decimal" maxlength="4" autocomplete="off"></label></div>
+          <label id="mccml">Height (cm)<input id="mccm" inputmode="decimal" maxlength="5" autocomplete="off"></label>
+          <div class="two"><label><span id="mcwl">Weight (lb)</span><input id="mcw" inputmode="decimal" maxlength="6" autocomplete="off"></label><label>Body fat %<input id="mcbf" inputmode="decimal" maxlength="4" autocomplete="off" placeholder="Optional"></label></div>
+        </fieldset>
+        <fieldset><legend>2. How you move</legend>
+          <label>Your normal day<select id="mclife"><option value="1.3">Mostly sitting</option><option value="1.45">Some walking around</option><option value="1.6">On my feet most of it</option><option value="1.8">Hard physical work</option></select></label>
+          <div class="two"><label>Workouts a week<select id="mcdays"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label><label>Minutes each<select id="mcmin"><option>30</option><option selected>45</option><option>60</option><option>75</option><option>90</option><option>120</option></select></label></div>
+          <label>How hard are they?<select id="mchard"><option value="3">Easy. I can chat</option><option value="5" selected>Medium. Most lifting</option><option value="7">Hard. Running, circuits</option></select></label>
+        </fieldset>
+        <fieldset><legend>3. Your goal</legend>
+          <label>Goal<select id="mcgoal"><option value="lose">Lose fat</option><option value="keep">Stay the same weight</option><option value="gain">Build muscle</option></select></label>
+          <label id="mcpacel">Pace<select id="mcpace"></select></label>
+          <label>Eating style<select id="mcstyle"><option value="0.3">Balanced</option><option value="0.23">More carbs</option><option value="0.4">Fewer carbs</option></select></label>
+          <label>Meals a day<select id="mcmeals"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+          <label class="ck"><input type="checkbox" id="mchealth"><span>I'm pregnant or breastfeeding, or I have diabetes, kidney disease, another condition that affects how I eat, or a history of an eating disorder.</span></label>
+        </fieldset>
+        <button type="button" class="mcgo" id="mcgo">See my numbers</button>
+      </form>
+      <div class="rmout" id="mcout" tabindex="-1"></div>
+    </div></div>
+    <div class="status"><span>A starting point for healthy adults, not medical advice</span><span>18+</span></div>
+  </section>
   <section class="win" data-id="notepad" data-icon="i-note" data-title="notes.txt - XZ Notepad" data-w="520" data-h="420" data-x="r" data-y="60" aria-label="XZ Notepad">
     <div class="npbar"><button class="btn" id="npnew">New</button><button class="btn" id="npsave">Save .txt</button><label><input type="checkbox" id="npwrap" checked> Word wrap</label><span id="npinfo"></span></div>
     <div class="wb in np"><textarea id="nptext" spellcheck="false" aria-label="Notepad text"></textarea></div>
@@ -936,6 +977,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max]):n
     <button data-open="watch" role="menuitem"><svg><use href="#i-tv"/></svg>The Weekly Rep</button>
     <button data-open="about" role="menuitem"><svg><use href="#i-id"/></svg>About Me</button>
     <button data-open="max" role="menuitem"><svg><use href="#i-max"/></svg>1-Rep Max Calculator</button>
+    <button data-open="macro" role="menuitem"><svg><use href="#i-macro"/></svg>Macro Calculator</button>
     <button data-open="paint" role="menuitem"><svg><use href="#i-paint"/></svg>XZ Paint</button>
     <button data-open="kart" role="menuitem"><svg><use href="#i-kart"/></svg>XZ Kart<small>Solo or online</small></button>
     <button data-open="guestbook" role="menuitem"><svg><use href="#i-book"/></svg>Guestbook</button>
@@ -1246,6 +1288,130 @@ function openProgram(id) {
     else if (e.target.id === "rmsave") { const m = max(); log.unshift({ lift: $("#rmlift").value, kg: +conv(m.one, unit, "kg").toFixed(3), date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) }); log = log.slice(0, 50); const ok = keep(); tab = "log"; draw(); if (!ok) tip.textContent = "This browser won't let me save it. Take a screenshot instead."; }
   };
   out.onchange = (e) => { if (e.target.id === "rmbar") { bar[unit] = +e.target.value; draw(); $("#rmbar").focus({ preventScroll: true }); } };
+  draw();
+})();
+
+/* ============================================================ macro calculator */
+(() => {
+  const LB = 0.45359237, KEY = "xz_macro", KCAL_KG = 7700, out = $("#mcout"), v = (id) => $("#mc" + id).value, num = (id) => parseFloat(String(v(id)).replace(",", ".")) || 0;
+  const r5 = (x) => Math.round(x / 5) * 5, r10 = (x) => Math.round(x / 10) * 10, n0 = (x) => Math.round(x).toLocaleString("en-US"), half = (x) => Math.round(x * 2) / 2, hue = { p: "#A63816", c: "#7A5A06", f: "#3F6B22" };
+  const PACE = { lose: [["0.004", "Easy. Least hunger"], ["0.007", "Steady. Best for most"], ["0.01", "Fast. Short term only"]], gain: [["0.05", "Lean. Slower, less fat"], ["0.1", "Standard"], ["0.15", "Bigger. New lifters"]], keep: [] };
+  // name, protein, carbs, fat per 100 g (USDA FoodData Central), unit, grams in one unit
+  const FOODS = {
+    p: [["Chicken breast, cooked", 31, 0, 3.6], ["Turkey breast, cooked", 30.1, 0, 2.1], ["90% lean beef, cooked", 26.1, 0, 11.7], ["Salmon, cooked", 22.1, 0, 12.4], ["Cod, cooked", 22.8, 0, 0.9], ["Shrimp, cooked", 24, 0.2, 0.3], ["Whole eggs", 12.6, 1.1, 10.6, "egg", 50], ["Nonfat Greek yogurt", 9.5, 3.4, 0.2, "cup", 245], ["Firm tofu", 17.3, 2.8, 8.7]],
+    c: [["White rice, cooked", 2.7, 28.2, 0.3, "cup", 158], ["Baked potato", 2.5, 21.2, 0.1], ["Sweet potato, baked", 2, 20.7, 0.2], ["Oats, dry", 13.2, 67.7, 6.5, "cup", 81], ["Pasta, cooked", 5.8, 30.9, 0.9, "cup", 140], ["Quinoa, cooked", 4.4, 21.3, 1.9, "cup", 185], ["Black beans, cooked", 8.9, 23.7, 0.5, "cup", 172], ["Lentils, cooked", 9, 20.1, 0.4, "cup", 198], ["Whole wheat bread", 12.4, 42.7, 3.5], ["Banana", 1.1, 22.8, 0.3, "medium", 118]],
+    f: [["Olive oil", 0, 0, 100, "tbsp", 13.5], ["Avocado", 2, 8.5, 14.7], ["Almonds", 21.2, 21.6, 49.9], ["Peanut butter", 22.2, 22.3, 51.4, "tbsp", 16], ["Cheddar cheese", 22.9, 3.4, 33.3]],
+  };
+  const FORM = ["sex", "age", "ft", "in", "cm", "w", "bf", "life", "days", "min", "hard", "goal", "pace", "style", "meals"];
+  let unit = "lb", tab = "day", pick = { p: 0, c: 0, f: 0 }, real = 0, adj = {}, saved = false, last = null;
+
+  function paces(keep) {
+    const list = PACE[v("goal")], el = $("#mcpace"); $("#mcpacel").hidden = !list.length;
+    el.innerHTML = list.map(([k, t]) => `<option value="${k}">${t}</option>`).join(""); if (list.length) el.value = keep && list.some((x) => x[0] === keep) ? keep : list[1][0] === "0.007" ? "0.007" : "0.1";
+  }
+  const kgOf = () => num("w") * (unit === "lb" ? LB : 1), cmOf = () => (unit === "lb" ? (num("ft") * 12 + num("in")) * 2.54 : num("cm")), wt = (kg, d = 1) => +(unit === "lb" ? kg / LB : kg).toFixed(d) + " " + unit;
+
+  // Everything the page shows comes from here.
+  function plan() {
+    const sex = v("sex"), age = num("age"), kg = kgOf(), cm = cmOf(), bf = num("bf"), goal = v("goal");
+    if (age && age < 18) return age < 10 && v("age").length < 2 ? { ask: 1 } : { stop: "This one is for adults", why: "Teens are still growing, so a calorie target isn't a good idea. Eat regular meals with protein, carbs, fruit and veggies, and talk to a parent and your doctor about food goals." };
+    if ($("#mchealth").checked) return { stop: "Let's not guess on this one", why: "Your food needs are different, and a calculator can't see the whole picture. A doctor or registered dietitian can set numbers that are safe for you." };
+    if (!sex || !age || !kg || !cm) return { ask: 1 };
+    if (age > 90 || kg < 35 || kg > 300 || cm < 130 || cm > 225 || (unit === "lb" && num("in") >= 12) || (v("bf") && (bf < 4 || bf > 65))) return { ask: 2 };
+    const m2 = (cm / 100) ** 2, bmi = kg / m2, lean = bf ? kg * (1 - bf / 100) : 0;
+    if (bmi < 18.5 && goal === "lose") return { stop: "Losing weight isn't the right goal here", why: "Your weight is already below the healthy range for your height. Pick Stay the same weight or Build muscle, and check in with your doctor if you've been losing weight without trying." };
+    const bmr = bf ? 370 + 21.6 * lean : 10 * kg + 6.25 * cm - 5 * age + (sex === "m" ? 5 : -161);
+    const days = +v("days"), train = (+v("hard") * kg * (+v("min") / 60) * days) / 7, est = bmr * +v("life") + train, tdee = real || est;
+    const floor = sex === "m" ? 1500 : 1200, notes = []; let kcal = tdee;
+    if (goal === "lose") {
+      const want = (+v("pace") * kg * KCAL_KG) / 7, cut = Math.min(want, tdee * 0.25, 1000); kcal = tdee - cut;
+      if (cut < want * 0.9) notes.push("That pace is too fast for how much you burn, so this is a slower one. Cutting harder costs you muscle and energy.");
+      if (kcal < floor) { kcal = floor; notes.push(`This stops at ${n0(floor)} calories. Going lower makes it hard to get the vitamins and minerals you need. Move more instead of eating less.`); }
+      if (kcal > tdee - 100) return { stop: "There's no safe room to cut here", why: `You burn about ${n0(r10(tdee))} calories a day, so eating less could leave you short on what your body needs. Pick Stay the same weight, add some walking and lifting, or see a registered dietitian.` };
+      if (bmi < 20) notes.push("You're already near the low end of a healthy weight. Building muscle may get you the look you want faster than losing more.");
+    }
+    if (goal === "gain") { kcal = tdee * (1 + +v("pace")); if (days < 2) notes.push("Extra food only builds muscle if you lift. Get in at least 2 lifting days a week, or most of it turns into fat."); }
+    if (real) notes.push("These numbers use your real results, not the formula.");
+    // Protein: off lean mass when body fat is known. Otherwise off body weight, counting only part of the weight above BMI 30.
+    const ref = bmi > 30 ? 30 * m2 + 0.25 * (kg - 30 * m2) : kg;
+    let p = lean ? lean * { lose: 2.4, keep: 2, gain: 2.2 }[goal] : ref * { lose: 2, keep: 1.6, gain: 1.8 }[goal]; p = Math.min(p, (kcal * 0.4) / 4);
+    const f = Math.max((kcal * +v("style")) / 9, 0.6 * ref), P = r5(p), F = r5(f), raw = (kcal - P * 4 - F * 9) / 4, C = Math.max(0, kcal <= floor ? Math.ceil(raw / 5) * 5 : r5(raw));
+    const total = P * 4 + C * 4 + F * 9, week = ((total - tdee) * 7) / KCAL_KG;
+    return { sex, kg, bmi, bmr, train, est, tdee, goal, days, P, C, F, total, week, notes, floor, meals: +v("meals"), lean, ref };
+  }
+  const tri = (p, c, f, small) => `<div class="mctri">${[["p", "Protein", p], ["c", "Carbs", c], ["f", "Fat", f]].map(([k, t, g]) => `<div style="background:${hue[k]}"><span>${t}</span><b>${Math.round(g)} g</b>${small ? "" : `<span>${n0(g * (k === "f" ? 9 : 4))} calories</span>`}</div>`).join("")}</div>`;
+
+  // Finds amounts of 3 foods that come closest to a meal's protein, carbs and fat. Never goes below zero.
+  function plate(t) {
+    const fs = ["p", "c", "f"].map((k) => FOODS[k][pick[k]]), w = [16, 16, 81], g = [1, 1, 0.1], T = [t.p, t.c, t.f];
+    for (let n = 0; n < 3000; n++) for (let i = 0; i < 3; i++) {
+      let a = 0, b = 0;
+      for (let m = 0; m < 3; m++) { const x = fs[i][m + 1], rest = T[m] - fs.reduce((q, y, j) => q + (j === i ? 0 : g[j] * y[m + 1]), 0); a += w[m] * x * rest; b += w[m] * x * x; }
+      g[i] = Math.max(0, a / b);
+    }
+    const grams = g.map((x, i) => (i === 2 ? Math.round(x * 100) : r5(x * 100))), sum = [1, 2, 3].map((m) => fs.reduce((q, y, i) => q + (grams[i] / 100) * y[m], 0));
+    const near = [1, 2, 3].every((m, i) => Math.abs(sum[i] - T[i]) <= Math.max(4, T[i] * 0.12));
+    return { fs, grams, sum, near };
+  }
+  const amount = (food, g) => { if (!g) return "None needed"; const oz = `${+(g / 28.35).toFixed(1)} oz`; if (!food[4]) return oz; const u = g / food[5], q = food[4] === "tbsp" || food[4] === "cup" ? Math.round(u * 4) / 4 : half(u); return q ? `about ${q} ${food[4]}${q > 1 && food[4] !== "tbsp" && food[4] !== "medium" ? "s" : ""}` : oz; };
+  const portion = (x, one, many) => { const h = half(x); return h < 0.5 ? `Less than half a ${one}` : `${h} ${h > 1 ? many : one}`; };
+
+  function answer(m) {
+    const d = +adj.d, a = +adj.a, z = +adj.z, k = +adj.k, f = unit === "lb" ? LB : 1; if (!d || !a || !z || !k) return "<p>Fill in all four and your real number shows up here.</p>";
+    if (d < 14) return "<p>Give it at least 14 days. Water weight hides the truth before that.</p>";
+    const t = k - ((z - a) * f * KCAL_KG) / d; if (d > 120 || k < 800 || k > 7000 || Math.abs(z - a) * f > m.kg * 0.15 || t < m.bmr * 0.9 || t > m.bmr * 3) return "<p>Those numbers don't add up. Check for a typo, and check that you logged every day, drinks and oils included.</p>";
+    const off = r10(t) - r10(m.est);
+    return `<p><b>You really burn about ${n0(r10(t))} calories a day.</b> ${Math.abs(off) < 60 ? "The formula was right on." : `That's ${n0(Math.abs(off))} ${off > 0 ? "more" : "less"} than the formula guessed.`}</p><button type="button" class="mcbtn" data-use="${Math.round(t)}">Use my real number</button>`;
+  }
+  function draw() {
+    $$("[data-mu]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.mu === unit)); $("#mcftin").hidden = unit !== "lb"; $("#mccml").hidden = unit === "lb"; $("#mcwl").textContent = `Weight (${unit})`;
+    const m = (last = plan());
+    if (m.stop) { out.innerHTML = `<div class="mcstop" role="status"><h4 style="margin-top:0">${m.stop}</h4><p>${m.why}</p></div>`; return; }
+    if (m.ask) { out.innerHTML = m.ask === 2 ? '<p class="rmempty">One of those numbers looks off. Check your age, height, weight and body fat.</p>' : '<h4 style="margin-top:0;font-size:22px">Dial in your food</h4><p>Fill in your sex, age, height and weight. You get:</p><ul><li>Your daily calories, protein, carbs and fat</li><li>Training day and rest day numbers</li><li>A plate builder that tells you how much to put on the scale</li><li>A 2-week check that corrects the math to your body</li></ul><p class="rmtip">Your answers stay on this device. Nothing gets sent to Cayd or anyone else.</p>'; return; }
+    const { P, C, F, total, meals } = m, wk = Math.abs(m.week), pct = [P * 4, C * 4, F * 9].map((x) => (x / total) * 100), trend = wk < 0.03 ? "Your weight should hold steady" : `Expect to ${m.week < 0 ? "lose" : "gain"} about ${wt(wk)} a week`;
+    const TABS = [["day", "My day"], ["train", "Training days"], ["plate", "Plate builder"], ["fix", "2-week check"], ["math", "The math"]]; let body = "";
+    if (tab === "day") body = `<h4>Each meal, if you eat ${meals} a day</h4>${tri(P / meals, C / meals, F / meals, 1)}
+      <table><thead><tr><th>No scale? Use your hand</th><th>Each meal</th></tr></thead><tbody><tr><td>Protein: your palm</td><td class="on">${portion(P / meals / 25, "palm", "palms")}</td></tr><tr><td>Carbs: your cupped hand</td><td class="on">${portion(C / meals / 25, "handful", "handfuls")}</td></tr><tr><td>Fat: your thumb</td><td class="on">${portion(F / meals / 10, "thumb", "thumbs")}</td></tr><tr><td>Veggies: your fist</td><td class="on">1 to 2 fists</td></tr></tbody></table>
+      <h4>Every day</h4><ul><li><b>Fiber:</b> about ${r5((total / 1000) * 14) } g. Veggies, fruit, beans and oats get you there.</li><li><b>Water:</b> ${unit === "lb" ? `about ${r5(m.kg * 30 / 29.57)} to ${r5(m.kg * 35 / 29.57)} oz` : `about ${(m.kg * 0.03).toFixed(1)} to ${(m.kg * 0.035).toFixed(1)} liters`}, plus more when you sweat.</li><li><b>Hit protein and calories first.</b> Within 5 to 10 g on protein is a win. Carbs and fat can trade places.</li></ul>`;
+    if (tab === "train") {
+      const n = m.days, gap = r10(total * 0.15), rest = total - (gap * n) / 7, rc = r5((rest - P * 4 - F * 9) / 4), tc = n ? r5((C * 7 - rc * (7 - n)) / n) : 0, rk = P * 4 + rc * 4 + F * 9, tk = P * 4 + tc * 4 + F * 9;
+      body = !n || n === 7 ? `<p style="margin-top:14px">${n ? "You train every day, so eat the same numbers every day." : "Add some workouts on the form and this splits your week for you."}</p>` : rk < m.floor || rc < 50 ? '<p style="margin-top:14px">Your numbers are best kept the same every day. Eat more of your carbs in the meals before and after you train.</p>'
+        : `<h4>Training days (${n} a week): ${n0(tk)} calories</h4>${tri(P, tc, F, 1)}<h4>Rest days (${7 - n} a week): ${n0(rk)} calories</h4>${tri(P, rc, F, 1)}<p>Same weekly total, with more carbs on the days you use them. This is optional. Eating the same every day works too.</p><h4>Around your workout</h4><ul><li><b>1 to 3 hours before:</b> a normal meal with carbs and protein, and not much fat.</li><li><b>In the few hours after:</b> a meal with ${r5(Math.max(25, Math.min(40, m.ref * 0.3)))} g of protein or more.</li></ul>`;
+    }
+    if (tab === "plate") {
+      const t = { p: P / meals, c: C / meals, f: F / meals }, x = plate(t), sel = (k, name) => `<label>${name}<select data-food="${k}">${FOODS[k].map((y, i) => `<option value="${i}"${i === pick[k] ? " selected" : ""}>${y[0]}</option>`).join("")}</select></label>`;
+      body = `<h4>Build one of your ${meals} meals</h4><div class="mcpick">${sel("p", "Protein")}${sel("c", "Carb")}${sel("f", "Fat")}</div><table><thead><tr><th>Put on your plate</th><th>Grams</th><th>Or</th></tr></thead><tbody>${x.fs.map((y, i) => `<tr><td>${y[0]}</td><td class="on">${x.grams[i]} g</td><td>${amount(y, x.grams[i])}</td></tr>`).join("")}<tr><td>Veggies</td><td class="on">Your pick</td><td>1 to 2 fists</td></tr></tbody></table>
+      <table><thead><tr><th></th><th>Protein</th><th>Carbs</th><th>Fat</th></tr></thead><tbody><tr><td>This plate</td>${x.sum.map((y) => `<td class="on">${Math.round(y)} g</td>`).join("")}</tr><tr><td>Your target</td>${[t.p, t.c, t.f].map((y) => `<td>${Math.round(y)} g</td>`).join("")}</tr></tbody></table><p class="mcnote">${x.near ? "This plate fits your numbers." : "Close as these 3 foods can get. Try a leaner protein or swap the carb to get nearer."}</p><p class="rmtip">Food values come from the USDA. Brands vary, so check your label.</p>`;
+    }
+    if (tab === "fix") body = `<h4>Make it fit your body</h4><p>Every formula is a guess at first. Log your food and weigh in most mornings for 2 weeks or more. Then put in what really happened.</p><div class="mcpick" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${[["d", "Days you tracked"], ["k", "Average calories a day"], ["a", `Starting weight (${unit})`], ["z", `Weight now (${unit})`]].map(([k, t]) => `<label>${t}<input data-adj="${k}" inputmode="decimal" maxlength="6" autocomplete="off" value="${esc(String(adj[k] || ""))}"></label>`).join("")}</div><p class="rmtip">Use the average of 3 mornings for each weight if you can.</p><div class="mcnote" id="mcans" role="status">${answer(m)}</div>${real ? '<p><button type="button" class="mcbtn" data-use="0">Go back to the formula</button></p>' : ""}`;
+    if (tab === "math") body = `<table><tbody><tr><td>Resting burn (${m.lean ? "Katch-McArdle, uses body fat" : "Mifflin-St Jeor"})</td><td class="on">${n0(m.bmr)}</td></tr><tr><td>Your normal day (x ${v("life")})</td><td class="on">+ ${n0(m.bmr * +v("life") - m.bmr)}</td></tr><tr><td>Workouts, spread over the week</td><td class="on">+ ${n0(m.train)}</td></tr><tr class="sel"><td><b>The formula's guess at your daily burn</b></td><td class="on">${n0(m.est)}</td></tr>${real ? `<tr class="sel"><td><b>Your real burn, from your 2-week check</b></td><td class="on">${n0(real)}</td></tr>` : ""}<tr><td>Change for your goal</td><td class="on">${total >= m.tdee ? "+" : "-"} ${n0(Math.abs(total - m.tdee))}</td></tr><tr class="sel"><td><b>Your calories</b></td><td class="on">${n0(total)}</td></tr></tbody></table>
+      <h4>Where this comes from</h4><ul><li><b>Resting burn:</b> <a href="https://pubmed.ncbi.nlm.nih.gov/15883556/" target="_blank" rel="noopener">a review of the common formulas</a> found Mifflin-St Jeor lands within 10% most often. It can still miss for any one person.</li><li><b>Protein:</b> the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/" target="_blank" rel="noopener">International Society of Sports Nutrition</a> suggests 1.4 to 2.0 g per kg a day for people who train. You're at ${(P / m.kg).toFixed(1)}.</li><li><b>Pace:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/" target="_blank" rel="noopener">research on lifters</a> suggests losing 0.5% to 1% of your weight a week to hold on to muscle.</li><li><b>Weight change:</b> uses about 3,500 calories a pound. Real loss slows down over time, so run the 2-week check again each month.</li><li><b>Food values:</b> <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a>.</li></ul>`;
+    out.innerHTML = `<div class="rmbig"><div><span>Eat this many calories a day</span><b>${n0(total)}</b><span>You burn about ${real ? n0(r10(m.tdee)) : `${n0(r10(m.tdee * 0.9))} to ${n0(r10(m.tdee * 1.1))}`} a day</span><span>${trend}</span></div></div>${tri(P, C, F)}<div class="mcsplit" aria-hidden="true">${["p", "c", "f"].map((k, i) => `<i style="width:${pct[i]}%;background:${hue[k]}"></i>`).join("")}</div>
+      ${m.notes.map((x) => `<p class="mcnote">${x}</p>`).join("")}<div class="rmtabs"><div class="rmseg" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))" role="group" aria-label="Show">${TABS.map(([k, t]) => `<button type="button" data-mt="${k}" aria-pressed="${k === tab}">${t}</button>`).join("")}</div></div>${body}
+      <div class="mcact"><button type="button" id="mccopy">Copy my plan</button><button type="button" id="mcsave">${saved ? "Update my saved numbers" : "Save on this device"}</button>${saved ? '<button type="button" id="mcforget">Delete my saved numbers</button>' : ""}<button type="button" data-open="programs">Find a training program</button></div><p class="rmtip" id="mcsay" role="status"></p>`;
+  }
+  const say2 = (t) => { const x = $("#mcsay"); if (x) x.textContent = t; };
+  const text = (m) => `MY MACROS (xitzone.com/#macro)\n${n0(m.total)} calories a day\nProtein ${m.P} g, carbs ${m.C} g, fat ${m.F} g\n\nEach meal (${m.meals} a day): about ${Math.round(m.P / m.meals)} g protein, ${Math.round(m.C / m.meals)} g carbs, ${Math.round(m.F / m.meals)} g fat\n\nCheck again after 2 weeks. This is a starting point, not medical advice.`;
+  function swap(u) {
+    if (u === unit) return; const kg = kgOf(), cm = cmOf(), f = u === "kg" ? LB : 1 / LB; unit = u;
+    if (kg) $("#mcw").value = +(u === "lb" ? kg / LB : kg).toFixed(1);
+    if (cm) { if (u === "lb") { const t = Math.round(cm / 2.54 * 2) / 2; $("#mcft").value = Math.floor(t / 12); $("#mcin").value = t % 12; } else $("#mccm").value = +cm.toFixed(1); }
+    ["a", "z"].forEach((k) => { if (+adj[k]) adj[k] = String(+(adj[k] * f).toFixed(1)); });
+  }
+  $("#mcform").oninput = (e) => { if (e.target.id === "mcgoal") paces(); if (["mcsex", "mcage", "mclife", "mcdays", "mcmin", "mchard", "mcbf"].includes(e.target.id)) real = 0; draw(); };
+  $("#mcform").onclick = (e) => { const u = e.target.closest("[data-mu]"); if (u) { swap(u.dataset.mu); draw(); } if (e.target.id === "mcgo") { out.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); out.focus({ preventScroll: true }); } };
+  out.oninput = (e) => { const k = e.target.dataset.adj; if (k) { adj[k] = e.target.value.replace(/,/g, ""); $("#mcans").innerHTML = answer(last); } };
+  out.onchange = (e) => { const k = e.target.dataset.food; if (k) { pick[k] = +e.target.value; draw(); out.querySelector(`[data-food="${k}"]`).focus({ preventScroll: true }); } };
+  out.onclick = async (e) => {
+    const t = e.target.closest("[data-mt]"), use = e.target.closest("[data-use]"), id = e.target.id;
+    if (t) { tab = t.dataset.mt; draw(); out.querySelector(`[data-mt="${tab}"]`).focus({ preventScroll: true }); }
+    else if (use) { real = +use.dataset.use; draw(); out.scrollIntoView({ block: "start" }); out.focus({ preventScroll: true }); }
+    else if (id === "mccopy") { try { await navigator.clipboard.writeText(text(last)); say2("Copied. Paste it into your notes or a text."); } catch (x) { say2("Your browser blocked copying. Take a screenshot instead."); } }
+    else if (id === "mcsave") { try { localStorage.setItem(KEY, JSON.stringify({ unit, real, f: Object.fromEntries(FORM.map((k) => [k, v(k)])) })); saved = true; draw(); say2("Saved on this device only."); } catch (x) { say2("This browser won't let me save it. Take a screenshot instead."); } }
+    else if (id === "mcforget") { try { localStorage.removeItem(KEY); } catch (x) {} saved = false; draw(); say2("Deleted."); }
+  };
+  paces();
+  try { const d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d && d.f) { unit = d.unit === "kg" ? "kg" : "lb"; FORM.forEach((k) => { if (k !== "pace" && d.f[k] != null) $("#mc" + k).value = d.f[k]; }); paces(d.f.pace); real = +d.real || 0; saved = true; } } catch (e) {}
   draw();
 })();
 
@@ -1595,6 +1761,7 @@ const INTENTS = [
   [/\b(clip|clippy|paperclip|assistant)\b/, () => { clipOn(); say("Clip is on duty. He's the paperclip in the corner with the LED visor."); }],
   [/guest ?book|\bsign (it|the|your)\b/, () => { openWin("guestbook", { sign: true }); say("The guestbook is open. Pick your pixel look and leave your mark."); }],
   [/\b(race|racing|kart|go-?kart|video ?game|play a game)\b/, () => { openWin("kart"); say("XZ Kart is open. Beat the Inner Critic. Arrows to drive, Space for items."); }],
+  [/\b(macros?|calories?|nutrition|diet|protein|carbs?|tdee|macro calc\w*|food)\b/, () => { openWin("macro"); say("The macro calculator is open. Tell it about you and your goal and it works out your calories, protein, carbs and fat."); }],
   [/\b(1 ?rm|one rep|1.rep|rep max|max calc\w*|calculator|percentages?|plates?)\b/, () => { openWin("max"); say("The 1-rep max calculator is open. Enter a hard set and it does the math in pounds and kilos."); }],
   [/\b(paint|draw|drawing|sketch|doodle)\b/, () => { openWin("paint"); say("XZ Paint is open. Make something, then download it or send it to Cayd."); }],
   [/login|portal|client|sign in/, () => { say("Taking you to the client portal..."); setTimeout(() => (location.href = "portal/"), 700); }],
@@ -2162,7 +2329,7 @@ function resetIdle() {
   if (reduced || !finePointer.matches || B.on) return;
   idle = setTimeout(() => {
     const a = document.activeElement;
-    if (document.hidden || ["paint", "kart", "train", "coach", "guestbook", "notepad", "max"].some((id) => !wins[id].hidden && wins[id].classList.contains("active")) || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
+    if (document.hidden || ["paint", "kart", "train", "coach", "guestbook", "notepad", "max", "macro"].some((id) => !wins[id].hidden && wins[id].classList.contains("active")) || a?.matches?.("input,textarea,select") || !$("#boot").hidden || !$("#shut").hidden) return resetIdle();
     startSkit(false);
   }, 5000);
 }
