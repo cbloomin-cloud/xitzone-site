@@ -268,7 +268,7 @@ const pct = (t) => 0.8 + 0.1894393 * Math.exp(-0.012778 * t) + 0.2989558 * Math.
 const raceTime = (d, V) => { let a = d / 700, b = d / 25; for (let i = 0; i < 70; i++) { const m = (a + b) / 2; vdot(d, m) > V ? (a = m) : (b = m); } return a; }, vel = (x) => (-0.182258 + Math.sqrt(0.182258 ** 2 + 4 * 0.000104 * (4.6 + x))) / (2 * 0.000104);
 const DIST = [["1609.34", "1 mile"], ["3000", "3K"], ["5000", "5K"], ["10000", "10K"], ["21097.5", "Half marathon"], ["42195", "Marathon"]];
 function engine() {
-  if (want === "go") { etab = "go"; want = ""; }
+  if (["zones", "race", "test", "go"].includes(want)) { etab = want; want = ""; }
   const r = root("engine"); if (E.age == null && D.age) E.age = D.age;
   r.innerHTML = `<div class="pad">${tabs([["zones", "Heart zones"], ["race", "Race paces"], ["test", "Fitness test"], ["go", "Guided cardio"]], etab)}<div data-body></div></div>`;
   $$("[data-tab]", r).forEach((b) => (b.onclick = () => { etab = b.dataset.tab; engine(); $(`[data-tab="${etab}"]`, r).focus(); }));
@@ -332,7 +332,7 @@ function routine() {
 let rtab = "breathe", B = null, T = null, X = null, wake = "06:30";
 const BREATH = { calm: ["Slow and Steady", "In for 4, out for 6. Good any time.", [["Breathe in", 4, 1], ["Breathe out", 6, 0.45]]], sigh: ["The Sigh", "Two breaths in, one long breath out. Best when you're wound up.", [["Breathe in", 3, 0.85], ["Sip in more", 1.5, 1], ["Long breath out", 6.5, 0.45]]], box: ["Box Breathing", "4 in, 4 hold, 4 out, 4 hold. Steady before a big moment.", [["Breathe in", 4, 1], ["Hold", 4, 1], ["Breathe out", 4, 0.45], ["Hold", 4, 0.45]]] };
 function reset() {
-  if (want === "sleep" || want === "breathe") { rtab = want; want = ""; }
+  if (["sleep", "breathe", "focus", "react"].includes(want)) { rtab = want; want = ""; }
   const r = root("reset"); quiet();
   r.innerHTML = `<div class="pad">${tabs([["breathe", "Breathe"], ["focus", "Focus"], ["react", "Reactions"], ["sleep", "Sleep"]], rtab)}<div data-body></div></div>`;
   $$("[data-tab]", r).forEach((b) => (b.onclick = () => { rtab = b.dataset.tab; reset(); $(`[data-tab="${rtab}"]`, r).focus(); }));
@@ -390,6 +390,13 @@ export function init(h) {
   return {
     open(id) { if (P?.id === id) return P.on ? draw() : draw(); APPS[id](); },
     close(id) { if (P?.id === id) hold(); if (id === "reset") { if (B) { quiet(); reset(); } clearTimeout(T); } },
+    // Opens an app at the right spot. Used by Clip and XZ-1.
+    go(id, opt) {
+      if (P?.id === id) return draw();
+      if (id === "fix" && AREAS[opt]) { R = opt; return flags(); }
+      if (id === "build" && opt && Object.keys(opt).length) { F = { goal: "strength", time: 30, gear: D.gear == null ? "d" : ["g", "d", "b"][D.gear], level: 1, focus: "full", phase: "", avoid: "", ...opt }; W = build(); builder(); $(".rmout", root(id)).scrollIntoView({ block: "start" }); return; }
+      want = typeof opt === "string" ? opt : ""; APPS[id]();
+    },
     test: { MOVES, AREAS, build: (f) => { F = f; return { w: build(), min: 0 }; }, total, vdot, raceTime, grade: (a) => { A = a; return grade(); }, program, state: () => ({ P, D }) },
   };
 }
