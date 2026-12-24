@@ -490,6 +490,7 @@ details.warm li{margin:3px 0 3px 18px}
 .co h2,.co h3,.cobar b,.cohow li:before{font-family:Anton,Impact,sans-serif;font-weight:400}
 .coref{background:#1F5B3A;color:#fff;padding:12px 24px;font-size:17px;font-weight:700}
 .cohero{position:relative;color:#fff;background:#141414}.cohero img{width:100%;height:430px;object-fit:cover;object-position:62% 22%}
+#cofilm .fposter{background-image:url(film/training-poster.jpg)}.cotxt:after{display:none}.cotxt>div{position:static!important;max-width:none!important;padding:26px 32px 30px}.cotxt h2 br{display:none}.cotxt h2{font-size:46px!important}
 .cohero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,9,.88),rgba(12,10,9,.62) 42%,rgba(12,10,9,0) 70%)}
 .cohero>div{position:absolute;z-index:1;left:32px;bottom:32px;max-width:370px}.cohero h2{font-size:62px;line-height:1.02;margin-bottom:12px}.cohero p{font-size:18px;margin-bottom:20px}
 .cogo{background:#C2451F;color:#fff;border:0;border-radius:6px;font:700 18px/1 var(--ui);padding:17px 30px;cursor:pointer;white-space:nowrap}.cogo:hover{background:#A63816}.cogo:focus-visible{outline:3px solid #F2C14E;outline-offset:2px}
@@ -512,7 +513,7 @@ details.warm li{margin:3px 0 3px 18px}
 .cofaq{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:40px 32px 0;align-items:start}.cofaq img{width:100%;height:270px;object-fit:cover;object-position:62% 20%;border-radius:8px}.cofaq h4{font-size:18px;margin-bottom:2px}.cofaq p{margin-bottom:14px;color:#4C4741}
 .cofound{margin:26px 32px 34px;font-size:18px;font-weight:700}
 .cobar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 24px;background:#1B1917;color:#fff}.cobar p{display:flex;align-items:baseline;gap:10px;font-size:16px;line-height:1.25}.cobar b{font-size:36px;line-height:1}
-@container (max-width:700px){.cohero img{height:520px;object-position:58% 0}.cohero:after{background:linear-gradient(0deg,rgba(12,10,9,.94) 20%,rgba(12,10,9,.55) 52%,rgba(12,10,9,0) 78%)}.cohero>div{left:20px;right:20px;bottom:24px}.cohero h2{font-size:46px}.co h3{padding:30px 20px 14px;font-size:30px}.coget{grid-template-columns:1fr;padding:0 20px}.pic{height:210px}.cohow{grid-template-columns:1fr 1fr;padding:0 20px}.cofaq{grid-template-columns:1fr;padding:32px 20px 0;gap:18px}.cofaq img{height:220px}.cofound{margin:20px 20px 28px}.coref{padding:12px 20px;font-size:16px}}
+@container (max-width:700px){.cotxt>div{padding:22px 20px 26px}.cotxt h2 br{display:inline}.cohero img{height:520px;object-position:58% 0}.cohero:after{background:linear-gradient(0deg,rgba(12,10,9,.94) 20%,rgba(12,10,9,.55) 52%,rgba(12,10,9,0) 78%)}.cohero>div{left:20px;right:20px;bottom:24px}.cohero h2{font-size:46px}.co h3{padding:30px 20px 14px;font-size:30px}.coget{grid-template-columns:1fr;padding:0 20px}.pic{height:210px}.cohow{grid-template-columns:1fr 1fr;padding:0 20px}.cofaq{grid-template-columns:1fr;padding:32px 20px 0;gap:18px}.cofaq img{height:220px}.cofound{margin:20px 20px 28px}.coref{padding:12px 20px;font-size:16px}}
 @media (max-width:720px){.cobar{padding:10px 14px}.cobar p{display:block;font-size:13.5px}.cobar b{display:block;font-size:28px}.cobar .cogo{padding:16px 22px;font-size:17px}}
 @media (max-width:640px){body:has(.win[data-id=agent].active:not([hidden])) :is(#clip,#clipbub){display:none!important}}
 body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[data-id=macro],[data-id=lab],[data-id=score],[data-id=build],[data-id=engine],[data-id=race],[data-id=signin],[data-id=locker],[data-id=combine],[data-id=moves],[data-id=kitchen],[data-id=gyms],[data-id=fix],[data-id=reset],[data-id=gear],[data-id=quest],[data-id=kart]):not([hidden])) #clip:not(.talk){display:none}
@@ -999,8 +1000,13 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
   <section class="win" data-id="coach" data-icon="i-setup" data-title="Train with Cayd" data-w="960" data-h="760" data-x="c" data-y="8" aria-label="Online coaching with Cayd">
     <div class="wb co"><div class="coin" id="coin" tabindex="-1">
       <p class="coref" id="coref" hidden></p>
-      <header class="cohero"><img src="images/coach-hero.jpg" alt="Cayd kneeling with a kettlebell" width="1200" height="800" decoding="async">
-        <div><h2>Your coach.<br>Your plan.<br>Any gym.</h2><p>Cayd writes your training, checks your form and keeps you moving. All online.</p>
+      <div class="film" id="cofilm">
+        <video playsinline preload="none" width="1280" height="720" aria-label="How online training works video"><source src="film/xitzone-online-training.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="film/training.vtt" default></video>
+        <button class="fposter" aria-label="Play how online training works, 1 minute, with sound"><span class="fgo">See how it works 1:00</span></button>
+        <div class="fend" hidden><b>Ready to plug in?</b><div><button class="btn primary" data-start>Start now</button><button class="btn" data-freplay>Watch again</button></div></div>
+      </div>
+      <header class="cohero cotxt">
+        <div><h2>Your coach. <br>Your plan. <br>Any gym.</h2><p>Cayd writes your training, checks your form and keeps you moving. All online.</p>
         <button class="cogo" data-start>Start now</button></div></header>
       <h3>What you get</h3>
       <ul class="coget" id="coget"></ul>
@@ -1162,7 +1168,7 @@ function openWin(id, opts = {}) {
   if (GATED.has(id) && !MEM.ok()) { MEM.ask(id, () => openWin(id, opts)); return; }
   if (GATED.has(id)) MEM.used(id);
   $("#startmenu").hidden = true; $("#startbtn").setAttribute("aria-expanded", "false");
-  if (id !== "welcome") filmV.pause();
+  films.forEach((v) => { if (!w.contains(v)) v.pause(); });
   const was = !w.hidden;
   w.hidden = false;
   if (!w.dataset.placed && !phone()) { place(w); w.dataset.placed = 1; }
@@ -2451,13 +2457,15 @@ function stopSkit() {
   }, 1100);
 }
 /* ---------- welcome video: loads only when someone presses play ---------- */
-const filmBox = $("#film"), filmV = $("video", filmBox), filmP = $(".fposter", filmBox), filmE = $(".fend", filmBox);
-function filmPlay() { filmP.hidden = filmE.hidden = true; filmV.controls = true; if (filmV.ended) filmV.currentTime = 0; clipDone(); filmV.play().catch(() => {}); filmV.focus({ preventScroll: true }); }
-filmP.onclick = $("[data-freplay]", filmBox).onclick = filmPlay;
-filmV.onplay = () => { filmE.hidden = true; document.body.classList.add("filming"); };
-filmV.onpause = () => { document.body.classList.remove("filming"); };
-filmV.onended = () => { filmV.controls = false; if (document.fullscreenElement === filmV) document.exitFullscreen(); filmE.hidden = false; };
-new IntersectionObserver(([e]) => { if (!e.isIntersecting && !wins.welcome.contains(document.fullscreenElement)) filmV.pause(); }).observe(filmBox); // closed, minimized or scrolled away
+const films = $$(".film video");
+$$(".film").forEach((box) => {
+  const v = $("video", box), p = $(".fposter", box), end = $(".fend", box);
+  p.onclick = $("[data-freplay]", box).onclick = () => { p.hidden = end.hidden = true; v.controls = true; if (v.ended) v.currentTime = 0; clipDone(); v.play().catch(() => {}); v.focus({ preventScroll: true }); };
+  v.onplay = () => { films.forEach((o) => { if (o !== v) o.pause(); }); end.hidden = true; document.body.classList.add("filming"); };
+  v.onpause = () => { if (films.every((o) => o.paused)) document.body.classList.remove("filming"); };
+  v.onended = () => { v.controls = false; if (document.fullscreenElement === v) document.exitFullscreen(); end.hidden = false; };
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && document.fullscreenElement !== v) v.pause(); }).observe(box); // closed, minimized or scrolled away
+});
 
 let lastXY = [0, 0];
 addEventListener("pointermove", (e) => {
