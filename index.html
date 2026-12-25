@@ -521,6 +521,7 @@ body:has(.win:is([data-id=coach],[data-id=train],[data-id=warp],[data-id=max],[d
 /* sign-up questions, bigger */
 .wzstep h2{font:400 27px/1.15 Anton,Impact,sans-serif}.wzsub{font-size:15px}.wzf,.wzrow,.wzrow b,.wzq,.wzagree,.wzreview,.wzlist,.wzstep p{font-size:14.5px}.wzsmall{font-size:13.5px!important}.wzf input:not([type=range]),.wzf select,.wzf textarea{font-size:16px;padding:8px}.wzc span{font-size:14px;padding:7px 11px}.wzsteps{font-size:13px}.wzbtns .btn{font-size:15px;min-height:40px;padding:6px 20px}#wzerr{font-size:14px}.wzprog{font-size:13px}
 /* WARP pop-up */
+#pfilm{margin-top:16px;max-width:510px}
 #wfilm .fposter{background-image:url(film/programs/warp.jpg)}
 .warp .cohero{background:#0F0F0E}.warp .cohero img.wbg{object-position:50% 8%;width:62%;margin-left:38%;height:470px;display:block}
 .warp .cohero:after{background:linear-gradient(90deg,#0F0F0E 38%,rgba(15,15,14,.55) 58%,rgba(15,15,14,0) 78%)}
@@ -1174,7 +1175,7 @@ function openWin(id, opts = {}) {
   if (GATED.has(id) && !MEM.ok()) { MEM.ask(id, () => openWin(id, opts)); return; }
   if (GATED.has(id)) MEM.used(id);
   $("#startmenu").hidden = true; $("#startbtn").setAttribute("aria-expanded", "false");
-  films.forEach((v) => { if (!w.contains(v)) v.pause(); });
+  films().forEach((v) => { if (!w.contains(v)) v.pause(); });
   const was = !w.hidden;
   w.hidden = false;
   if (!w.dataset.placed && !phone()) { place(w); w.dataset.placed = 1; }
@@ -1304,12 +1305,18 @@ function openProgram(id) {
       <p class="lead">${esc(p.tag)}</p>
       <div class="pills"><span class="tag r">Week 1 free</span><span class="tag">12 weeks</span><span class="tag">${esc(p.days)} / week</span><span class="tag">${esc(p.mins)}</span><span class="tag">All levels, scalable</span></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn primary" href="programs/${p.id}.html#get">Get week 1 free</a><button class="btn" data-open="coach">Want it coached?</button></div>
+      <div class="film" id="pfilm">
+        <video playsinline preload="none" width="1280" height="720" aria-label="${esc(p.title)} video"><source src="film/programs/${p.id}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="film/programs/${p.id}.vtt" default></video>
+        <button type="button" class="fposter" style="background-image:url(film/programs/${p.id}.jpg)" aria-label="Play the ${esc(p.title)} video, 32 seconds, with sound"><span class="fgo">Watch it 0:32</span></button>
+        <div class="fend" hidden><b>Ready to start?</b><div><a class="btn primary" href="programs/${p.id}.html#get">Get week 1 free</a><button type="button" class="btn" data-freplay>Watch again</button></div></div>
+      </div>
       ${peek(t, `<a class="btn primary" href="programs/${p.id}.html#get">Open all of week 1 free</a>`)}
       <div class="wnote" style="font-size:15px;margin-top:18px"><b>How it works:</b> tell me your name and email, check the waiver box, and week 1 opens right away. Like it? The full 12 weeks are ${esc(PRICE)}.</div>
       <h3 style="margin-top:16px;font:700 12px var(--px)">Coach's notes</h3>
       <ul class="notes">${t.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
       <p class="fine" style="margin-top:14px">General fitness education, not medical advice. Check with a healthcare provider before starting, stop anything that causes pain, and scale every movement to your level.</p>`;
   $("#viewer-status").textContent = "Week 1 free · full 12 weeks " + PRICE;
+  wireFilm($("#pfilm"));
   openWin("viewer");
   doc.parentElement.scrollTop = 0;
 }
@@ -2463,15 +2470,16 @@ function stopSkit() {
   }, 1100);
 }
 /* ---------- welcome video: loads only when someone presses play ---------- */
-const films = $$(".film video");
-$$(".film").forEach((box) => {
+const films = () => $$(".film video");
+function wireFilm(box) {
   const v = $("video", box), p = $(".fposter", box), end = $(".fend", box);
   p.onclick = $("[data-freplay]", box).onclick = () => { p.hidden = end.hidden = true; v.controls = true; if (v.ended) v.currentTime = 0; clipDone(); v.play().catch(() => {}); v.focus({ preventScroll: true }); };
-  v.onplay = () => { films.forEach((o) => { if (o !== v) o.pause(); }); end.hidden = true; document.body.classList.add("filming"); };
-  v.onpause = () => { if (films.every((o) => o.paused)) document.body.classList.remove("filming"); };
+  v.onplay = () => { films().forEach((o) => { if (o !== v) o.pause(); }); end.hidden = true; document.body.classList.add("filming"); };
+  v.onpause = () => { if (films().every((o) => o.paused)) document.body.classList.remove("filming"); };
   v.onended = () => { v.controls = false; if (document.fullscreenElement === v) document.exitFullscreen(); end.hidden = false; };
   new IntersectionObserver(([e]) => { if (!e.isIntersecting && document.fullscreenElement !== v) v.pause(); }).observe(box); // closed, minimized or scrolled away
-});
+}
+$$(".film").forEach(wireFilm);
 
 let lastXY = [0, 0];
 addEventListener("pointermove", (e) => {
