@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xitzone | Under construction</title>
+<meta name="description" content="Xitzone is being rebuilt for 2027. The crew is working on it.">
+<meta property="og:site_name" content="Xitzone"><meta property="og:title" content="Xitzone is under construction">
+<meta property="og:description" content="Rebuilding for 2027. The crew is working on it.">
+<meta property="og:image" content="https://www.xitzone.com/under-construction.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.xitzone.com/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161513">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23161513'/%3E%3Cpath d='M7 2h2v3H7zM6 5h4v3H6zM5 8h6v3H5z' fill='%23E8762C'/%3E%3Cpath d='M6 6h4v1H6zM5 9h6v1H5z' fill='%23F3EFE8'/%3E%3Cpath d='M3 11h10v2H3z' fill='%23B8432A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#161513}
+body{color:#F3EFE8;font:16px/1.5 Tahoma,Verdana,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:fixed;z-index:2;pointer-events:none;transition:opacity .5s}
+.ui a{pointer-events:auto;color:#F3EFE8;text-underline-offset:3px}
+.ui a:focus-visible{outline:2px solid #F2C230;outline-offset:3px}
+.top{left:clamp(20px,5vw,72px);top:max(clamp(22px,5vh,56px),env(safe-area-inset-top));right:20px}
+.logo{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.logo b{font-weight:400;color:#E26A4C}
+h1{font:400 clamp(52px,8.4vw,128px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:clamp(14px,2.6vh,26px) 0 14px}
+.lead{font-size:clamp(16px,1.5vw,20px);max-width:29em;color:#E1DACD}
+.foot{left:0;right:0;bottom:0;padding:11px clamp(20px,5vw,72px) max(11px,env(safe-area-inset-bottom));background:#161513;border-top:6px solid;border-image:repeating-linear-gradient(-45deg,#F2C230 0 12px,#161513 12px 24px) 6;display:flex;flex-wrap:wrap;gap:2px 28px;justify-content:space-between;font-size:14px;color:#D9D3C6}
+body.mx .ui{opacity:0}body.mx .ui a{pointer-events:none}body.mx{cursor:none}
+@media(max-width:700px){h1{font-size:clamp(46px,16vw,84px)}.lead{max-width:none}}
+@media(max-height:480px){h1{font-size:44px;margin:8px 0 6px}.lead{font-size:14px;max-width:23em}.top{top:12px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main class="ui top">
+  <p class="logo">Xit<b>zone</b></p>
+  <h1>Under<br>construction</h1>
+  <p class="lead">We're rebuilding for 2027. The crew says it's going great. Please don't look too closely.</p>
+</main>
+<footer class="ui foot"><span>Already a client? Your workouts are still in TrueCoach.</span><a href="mailto:caydrick@xitzone.com">caydrick@xitzone.com</a></footer>
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s), C = $("#c"), G = C.getContext("2d");
+const B = document.createElement("canvas"), b = B.getContext("2d", { willReadFrequently: true });
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const WAIT = 10000;
+let W, H, px, dpr, gy, y1, y2, FX, F0, cones = [];
+const R = (x, y, w, h, c) => { b.fillStyle = c; b.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const clamp = (v, a, z) => Math.max(a, Math.min(z, v)), ease = (v) => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }, mix = (a, z, v) => a + (z - a) * v;
+function L(x0, y0, x1, y1, c, t = 1) { x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1); const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); b.fillStyle = c; for (let i = 0; i <= n; i++) b.fillRect(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), t, t); }
+
+/* ---------- layout: everything is drawn on a small canvas, then scaled up ---------- */
+function size() {
+  dpr = Math.min(devicePixelRatio || 1, 2.5);
+  const w = innerWidth, h = innerHeight;
+  px = Math.max(1, Math.round(clamp(Math.min(w / 175, Math.max(h / 215, w / 420)), 1.6, 6) * dpr)) / dpr;
+  C.width = Math.round(w * dpr); C.height = Math.round(h * dpr);
+  W = B.width = Math.ceil(w / px); H = B.height = Math.ceil(h / px);
+  const foot = Math.ceil($(".foot").offsetHeight / px);
+  F0 = H - foot; y2 = F0 - 9; y1 = y2 - Math.round(clamp(H * .15, 24, 40)); gy = y1 - 5;
+  FX = Math.round(W < 230 ? W - 64 : W * .7);
+  sky(); mxSize();
+}
+const SKY = document.createElement("canvas");
+function sky() {
+  SKY.width = W; SKY.height = H; const s = SKY.getContext("2d");
+  const bands = ["#161513", "#1C1715", "#251A17", "#331E19", "#47241C", "#602B1F", "#7E3522"], n = bands.length, bay = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < gy; y++) for (let x = 0; x < W; x++) { const v = Math.pow(y / gy, 1.7) * (n - 1), k = Math.floor(v), up = (v - k) * 16 > bay[(y % 4) * 4 + x % 4]; s.fillStyle = bands[Math.min(n - 1, k + (up ? 1 : 0))]; s.fillRect(x, y, 1, 1); }
+  const box = $(".top").getBoundingClientRect(), hb = $("h1"), rg = document.createRange(); rg.selectNodeContents(hb); const tx = (Math.max(rg.getBoundingClientRect().right, $(".lead").getBoundingClientRect().right) + 12) / px, ty = (box.bottom + 8) / px;
+  let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < W * gy / 700; i++) { s.fillStyle = rnd() > .7 ? "#E1DACD" : "#6B5A50"; const x = Math.floor(rnd() * W), y = Math.floor(rnd() * gy * .6); if (x > tx || y > ty) s.fillRect(x, y, 1, 1); } // no stars behind the words
+  const ridge = (base, amp, c, seed, peak) => { s.fillStyle = c; for (let x = 0; x < W; x++) { const u = x / W; let y = base - amp * (.5 * Math.sin(u * 5 + seed) + .3 * Math.sin(u * 13 + seed * 2) + .12 * Math.sin(u * 41 + seed)); if (peak) y -= amp * 2.1 * Math.max(0, 1 - Math.abs(u - peak) * 4.6); s.fillRect(x, Math.round(y), 1, gy - Math.round(y)); } };
+  ridge(gy - 17, 9, "#3A221C", 1.2, .3); ridge(gy - 6, 5, "#241A17", 4);
+  s.fillStyle = "#4A3A30"; s.fillRect(0, gy, W, H - gy); s.fillStyle = "#5C483B"; s.fillRect(0, gy, W, 2);
+  for (let i = 0; i < W * (H - gy) / 34; i++) { s.fillStyle = rnd() > .5 ? "#3C2F27" : "#5C483B"; s.fillRect(Math.floor(rnd() * W), gy + 3 + Math.floor(rnd() * (H - gy)), 1 + Math.floor(rnd() * 3), 1); }
+}
+
+/* ---------- cast ---------- */
+const INK = "#1B1614", STEEL = "#C24E30", STEEL2 = "#8E3522", YEL = "#F2C230", ORG = "#E8762C", BONE = "#F3EFE8", GREY = "#8C867A";
+function man(x, y, o = {}) { // x = middle, y = feet
+  const s = o.skin || "#C98F68", st = o.step === undefined ? 0 : Math.sin(o.step) * 2.4, sq = o.squat || 0; y = Math.round(y); x = Math.round(x);
+  L(x - 1, y - 5 + sq, x - 1 - (sq ? 2 : st), y, "#33415A", 2); L(x, y - 5 + sq, x + (sq ? 2 : st), y, "#26324A", 2);
+  R(x - 2, y - 11 + sq, 5, 6, o.vest || ORG); R(x - 2, y - 8 + sq, 5, 1, "#F6EFA0"); R(x - 1, y - 14 + sq, 3, 3, s); R(x - 2, y - 16 + sq, 5, 2, o.hat || YEL); R(o.face === -1 ? x - 3 : x + 2, y - 15 + sq, 2, 1, o.hat || YEL);
+  (o.hands || []).forEach(([hx, hy]) => L(x + (hx > 0 ? 1 : -1), y - 10 + sq, x + hx, y + hy + sq, s, 1));
+}
+function cone(x, y, tip) { if (tip) { R(x - 4, y - 3, 1, 4, "#B8432A"); R(x - 3, y - 2, 3, 3, ORG); R(x, y - 1, 2, 2, BONE); R(x + 2, y - 1, 2, 1, ORG); return; } R(x - 3, y, 7, 1, "#B8432A"); R(x - 2, y - 2, 5, 2, ORG); R(x - 1, y - 4, 3, 2, BONE); R(x, y - 7, 1, 3, ORG); }
+const DIG = { 2: ["11111", "00001", "00001", "11111", "10000", "10000", "11111"], 0: ["11111", "10001", "10001", "10001", "10001", "10001", "11111"], 7: ["11111", "00001", "00001", "00010", "00100", "00100", "00100"] };
+function digit(d, x, y, z, c, flip) { DIG[d].forEach((r, j) => [...r].forEach((v, i) => { if (v === "1") { const a = flip ? 4 - i : i, e = flip ? 6 - j : j; R(x + a * z, y + e * z, z, z, c); R(x + a * z, y + e * z + z - 1, z, 1, "#A9A092"); } })); }
+let say = []; // speech for this frame: [x, y, text]
+
+function building(t) {
+  const w = 74, x = FX - 37, fl = 17, top = y1 - fl * 3, dy = top - 21, CY = 20, k = Math.floor(t / CY), p = t % CY;
+  for (let i = 0; i <= 3; i++) { R(x, y1 - i * fl, w, 2, STEEL); R(x, y1 - i * fl + 2, w, 1, STEEL2); }
+  for (let i = 0; i < 5; i++) R(x + i * (w - 2) / 4, top, 2, fl * 3, i % 2 ? STEEL2 : STEEL);
+  L(x + 2, y1 - 2, x + 18, y1 - fl + 2, "#6E2414"); L(x + 56, y1 - fl, x + 72, y1 - fl * 2 + 2, "#6E2414");
+  R(x + 20, y1 - fl * 2 + 6, 16, 11, "#D9D3C6"); R(x + 20, y1 - fl * 2 + 6, 9 + (Math.floor(t * .5) % 4) * 2, 11, "#B9B1A2"); // drywall, forever
+  digit(2, x + 1, dy, 3, BONE); digit(0, x + 20, dy, 3, BONE); digit(2, x + 39, dy, 3, BONE);
+  // crane
+  const cx = x + w + 13, ct = dy - 30, jib = x + 26;
+  for (let yy = ct; yy < y1; yy += 5) { R(cx, yy, 1, 5, YEL); R(cx + 5, yy, 1, 5, YEL); L(cx, yy, cx + 5, yy + 4, "#B98F18"); }
+  R(jib, ct, cx - jib + 18, 2, YEL); for (let xx = jib; xx < cx; xx += 6) L(xx, ct, xx + 3, ct - 3, "#B98F18"); R(jib + 3, ct - 3, cx - jib, 1, YEL); R(cx + 11, ct + 2, 7, 6, GREY); R(cx - 1, ct + 2, 8, 7, "#D7A71E"); R(cx, ct + 3, 4, 3, "#9CC4D4");
+  L(cx + 2, ct - 9, jib + 8, ct - 3, "#8A6B14"); R(cx + 2, ct - 9, 2, 9, YEL);
+  if (Math.floor(t * 1.5) % 2) R(cx + 2, ct - 11, 2, 2, "#FF5A3C");
+  // the seven: upside down, right way up, falls off, repeat
+  const sx = x + 58; let X = sx, Y = dy, flip = 0, rope = 1, show = 1, tilt = 0;
+  if (p < 3) { X = mix(cx - 16, sx, ease(p / 2)); Y = mix(ct + 12, dy, ease((p - 1.6) / 1.4)); flip = 1; }
+  else if (p < 6.4) { flip = 1; if (p > 3.6) say.push([FX - 8, dy - 4, "UPSIDE DOWN, KEVIN"]); }
+  else if (p < 8) { Y = mix(dy, ct + 11, ease((p - 6.4) / 1.4)); flip = p < 7.7; }
+  else if (p < 9.6) Y = mix(ct + 11, dy, ease((p - 8) / 1.4));
+  else if (p < 13) { rope = 0; if (p > 10) say.push([FX - 8, dy - 4, "NAILED IT"]); }
+  else if (p < 14.6) { rope = 0; const q = p - 13; tilt = q; Y = dy + Math.min(140 * q * q, y1 - dy - 21); X = sx + q * 9; }
+  else { rope = 0; show = 1; X = sx + 14; Y = y1 - 21 + 9; tilt = 2; if (p > 15.2) say.push([FX - 8, dy - 4, "TAKE " + (412 + k)]); if (p > 19) show = 0; }
+  if (rope) { L(X + 7, ct + 2, X + 7, Y - 1, "#CFC8BC"); R(X + 5, Y - 2, 5, 2, GREY); }
+  if (show) { if (tilt) { b.save(); b.translate(X + 7, Y + 10); b.rotate(Math.min(tilt * 1.5, 1.57)); digit(7, -7, -10, 3, BONE); b.restore(); } else digit(7, X, Y, 3, BONE, flip); }
+  if (p > 13.8 && p < 15.2) for (let i = 0; i < 12; i++) { const a = i / 12 * 6.3, q = (p - 13.8) * 16; R(X + 7 + Math.cos(a) * q, y1 - 2 - Math.abs(Math.sin(a)) * q * .6, 2, 2, "#A08A78"); }
+  // lunch on the beam
+  const lx = x + 10, ly = y1 - fl * 2; R(lx - 2, ly - 6, 5, 6, "#D9C24A"); R(lx - 1, ly - 9, 3, 3, "#8A5A3C"); R(lx - 2, ly - 11, 5, 2, BONE); L(lx - 1, ly, lx - 1 + Math.sin(t * 2) * 1.6, ly + 5, "#33415A"); L(lx + 2, ly, lx + 2 - Math.sin(t * 2) * 1.6, ly + 5, "#33415A");
+  const bite = Math.sin(t * 1.3) > .6; R(lx + 3, ly - (bite ? 8 : 4), 3, 2, "#E9D9A8");
+}
+const DX = () => Math.round(W < 230 ? 30 : W * .4);
+function digger(t) { // moves one scoop of dirt from the pile to the same pile
+  const x = DX(), y = y1, p = (t % 9) / 9, a = p < .5 ? ease(p * 2) : ease(2 - p * 2), pile = x - 27;
+  b.fillStyle = "#7A5C46"; for (let i = 0; i < 9; i++) b.fillRect(pile - 11 + i, y - 1 - i, 24 - i * 2, 2);
+  const lift = Math.sin(p * 6.28), ex = x - 15, ey = y - 23 - lift * 5, hx = pile + 2 + a * 3, hy = y - 13 - Math.abs(Math.sin(p * 6.28)) * 13;
+  L(x - 1, y - 11, ex, ey, "#D7A71E", 3); L(ex, ey, hx, hy, YEL, 2); R(hx - 4, hy, 7, 4, GREY); if (p > .08 && p < .55) R(hx - 3, hy - 2, 5, 2, "#7A5C46"); if (p > .52 && p < .66) R(hx - 1, hy + 4 + (p - .52) * 40, 3, 3, "#7A5C46");
+  R(x - 4, y - 14, 21, 9, YEL); R(x - 3, y - 22, 10, 9, "#D7A71E"); R(x - 1, y - 20, 6, 5, "#9CC4D4"); R(x + 1, y - 18, 3, 3, "#8A5A3C"); R(x + 1, y - 20, 3, 2, BONE);
+  R(x - 7, y - 5, 26, 5, INK); for (let i = 0; i < 6; i++) R(x - 5 + i * 4, y - 3, 2, 2, GREY); if (Math.floor(t * 4) % 2) R(x + 14, y - 17 - (t * 6 % 5), 2, 2, "#6B5A50");
+}
+const SX = () => Math.round(W < 230 ? 22 : W * .13), TX = () => Math.round(W < 230 ? 66 : W * .33), JX = () => Math.round(W < 230 ? 104 : W * .56), BX = () => Math.round(W < 230 ? W - 16 : W * .88);
+function squatter(t) { // squats a steel beam
+  const x = SX(), sq = Math.round((1 - Math.cos(t * 2.1)) * 1.8), yb = y2 - 12 + sq;
+  man(x, y2, { squat: sq, skin: "#8A5A3C", hands: [[-5, -11], [6, -11]] });
+  const bend = sq > 2 ? 1 : 0; R(x - 17, yb - 1 + bend, 7, 3, STEEL); R(x + 11, yb - 1 + bend, 7, 3, STEEL); R(x - 11, yb - 1, 23, 3, STEEL); R(x - 17, yb + bend, 7, 1, STEEL2); R(x + 11, yb + bend, 7, 1, STEEL2); R(x - 11, yb, 23, 1, STEEL2);
+}
+function runner(t) { // wheelbarrow, on a treadmill
+  const x = TX(), y = y2; R(x - 12, y - 2, 34, 3, "#2A2623"); for (let i = 0; i < 6; i++) R(x - 11 + ((i * 6 - t * 30) % 32 + 32) % 32, y - 2, 2, 1, GREY); R(x + 21, y - 15, 2, 15, "#5C5650"); R(x + 18, y - 17, 6, 3, "#2A2623"); R(x + 19, y - 16, 3, 1, "#B9E08A");
+  man(x - 5, y - 2, { step: t * 11, hands: [[5, -6]], hat: "#6FA8DC" }); L(x + 1, y - 7, x + 14, y - 5, "#7A5C46"); R(x + 4, y - 11, 12, 5, "#5E8A4A"); R(x + 6, y - 13 - (Math.floor(t * 9) % 2), 8, 2, "#7A5C46"); R(x + 13, y - 6, 4, 4, INK); R(x + 14 + (Math.floor(t * 12) % 2), y - 5 + (Math.floor(t * 12 + 1) % 2), 1, 1, GREY);
+}
+function jack(t) {
+  const on = t % 7 < 5, j = on ? (Math.floor(t * 28) % 2) : 0, x = JX() + (on ? Math.round(Math.sin(t * 41)) : 0), y = y2;
+  man(x, y - j, { hands: [[6, -9], [5, -8]], vest: "#C9DB3A", hat: ORG }); R(x + 4, y - 11 - j, 6, 2, GREY); R(x + 6, y - 9 - j, 2, 6, "#5C5650"); R(x + 6, y - 3 - j, 1, 3, GREY); R(x + 2, y, 10, 1, INK);
+  if (on) for (let i = 0; i < 5; i++) { const q = (t * 3 + i * .2) % 1; R(x + 7 + (i - 2) * q * 7, y - 6 * q * (1 - q) * 4 - 1, 1, 1, "#A08A78"); }
+}
+function boss(t) {
+  const x = BX(), p = t % 6, sip = p > 3.8 && p < 5; man(x, y2, { face: -1, vest: BONE, hat: BONE, skin: "#E0AC86", hands: [sip ? [-3, -13] : [-5, -8], p < 2 ? [-7, -12] : [4, -6]] });
+  R(x - (sip ? 5 : 7), y2 - (sip ? 14 : 9), 3, 3, "#FFFFFF"); if (p >= 2) { R(x + 3, y2 - 9, 4, 5, "#B98A5A"); R(x + 4, y2 - 8, 2, 3, BONE); }
+}
+const duckX = (t) => W + 20 - (t * 9 % (W + 90));
+function ducks(t) { // they have a permit
+  const x = duckX(t), y = F0 - 2; const one = (dx, z, i) => { const X = Math.round(x + dx), w = Math.floor(t * 6 + i) % 2; if (z) { R(X, y - 5, 7, 4, BONE); R(X + 6, y - 6, 2, 2, BONE); R(X - 1, y - 9, 4, 5, BONE); R(X - 3, y - 7, 2, 1, ORG); R(X, y - 8, 1, 1, INK); R(X - 2, y - 11, 6, 2, YEL); R(X + 2, y - 1, 1, 1 + w, ORG); R(X + 4, y - 1, 1, 2 - w, ORG); } else { R(X, y - 2, 4, 2, "#F6E27A"); R(X - 1, y - 4, 2, 3, "#F6E27A"); R(X - 2, y - 3, 1, 1, ORG); R(X - 1, y - 5, 2, 1, YEL); R(X + 1 + w, y, 1, 1, ORG); } }; one(0, 1, 0); one(13, 0, 1); one(20, 0, 0); one(27, 0, 1);
+}
+const LINES = [[() => SX(), 19, ["REP 9,412", "LIGHT WEIGHT", "IT'S LOAD-BEARING", "LEG DAY IS EVERY DAY"]], [() => TX(), 21, ["ALMOST THERE", "MILE 26", "ARE WE CLOSE?"]], [() => DX(), 32, ["SAME DIRT", "NEW SPOT. SAME SPOT", "PILE LOOKS GREAT"]], [() => BX(), 20, ["ON SCHEDULE", "WHO MEASURED THIS", "LOOKS LEVEL TO ME", "COFFEE FIRST"]], [() => JX(), 20, ["WHAT?", "CAN'T HEAR YOU"]]];
+let coneSay = -9;
+function scene(t, code) { // code = agent view: no sky or dirt, so the crew stands out
+  say = []; if (code) { R(0, 0, W, H, "#000"); R(0, y1 + 1, W, 1, "#6a6a6a"); for (let x = 3; x < W; x += 9) R(x, y2 + 1, 4, 1, "#555"); } else b.drawImage(SKY, 0, 0); building(t); digger(t);
+  if (W > 250) { const x = Math.round(W * .5); R(x - 1, y1 - 12, 2, 13, "#7A5C46"); R(x + 20, y1 - 12, 2, 13, "#7A5C46"); R(x - 5, y1 - 25, 31, 14, YEL); R(x - 4, y1 - 24, 29, 12, INK); }
+  const tip = duckX(t) < W * .74 && duckX(t) > W * .3; cone(Math.round(W * .72), F0 - 5, tip); cone(Math.round(W * .47), y2 + 1); cone(Math.round(W * .23), y2 + 3);
+  cones.filter((c) => c[1] < y2).forEach((c) => cone(c[0], c[1])); squatter(t); runner(t); jack(t); boss(t); cones.filter((c) => c[1] >= y2).forEach((c) => cone(c[0], c[1])); ducks(t);
+  const n = Math.floor(t / 4.5), q = t % 4.5, l = LINES[n * 2 % 5], tx = l[2][Math.floor(n / 5) % l[2].length];
+  if (t - coneSay < 2.4) say.push([BX(), y2 - 20, "WHO ORDERED CONES?"]); else if (q > .6 && q < 3.8) say.push([l[0](), (l[1] === 32 ? y1 : y2) - l[1], tx]);
+}
+function bubbles() {
+  const f = Math.round(clamp(px * 3.1, 9, 15)) * dpr, k = px * dpr; G.font = `${f}px Silkscreen,monospace`; G.textBaseline = "middle"; G.textAlign = "center";
+  const used = []; say.forEach(([x, y, s]) => { const w = G.measureText(s).width + f * 1.3, h = f * 1.9, X = clamp(x * k, w / 2 + 8, C.width - w / 2 - 8), Y = y * k - h; if (used.some((u) => Math.abs(u[0] - X) < (u[2] + w) / 2 && Math.abs(u[1] - Y) < h)) return; used.push([X, Y, w]); G.fillStyle = "#141414"; G.fillRect(X - w / 2 - k * .6, Y - k * .6, w + k * 1.2, h + k * 1.2); G.fillStyle = "#FBF9F5"; G.fillRect(X - w / 2, Y, w, h); G.fillRect(clamp(x * k, X - w / 2 + k, X + w / 2 - 2 * k), Y + h, k, k * 1.6); G.fillStyle = "#141414"; G.fillText(s, X, Y + h * .52); });
+  if (W > 250) { const x = (Math.round(W * .5) + 10.5) * k; G.fillStyle = YEL; G.font = `${k * 3}px Silkscreen,monospace`; G.fillText("DAYS SINCE", x, (y1 - 21.4) * k); G.fillText("OOPS: 0", x, (y1 - 16.4) * k); }
+}
+
+/* ---------- idle show: the agents take over ---------- */
+const M = { on: false, t0: 0, at: performance.now() }, S = document.createElement("canvas"), s = S.getContext("2d", { willReadFrequently: true }), T = document.createElement("canvas"), g = T.getContext("2d"), O = document.createElement("canvas"), o = O.getContext("2d");
+const GL = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワ0123456789XZ<>+=*#".split(""); let cw, ch, cols, rows, drops, blocks = [], logs = [], lastLog = 0;
+function mxSize() {
+  cw = Math.round(clamp(innerWidth / 150, 5.5, 9) * dpr); ch = Math.round(cw * 1.25); cols = Math.ceil(C.width / cw); rows = Math.ceil(C.height / ch); S.width = cols; S.height = rows; T.width = O.width = C.width; T.height = O.height = C.height;
+  g.fillStyle = "#000"; g.fillRect(0, 0, T.width, T.height); for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) glyph(x, y);
+  drops = Array.from({ length: cols }, () => ({ y: Math.random() * rows * 1.6 - rows * .4, v: 9 + Math.random() * 24, n: 9 + Math.random() * 20 })); plan();
+}
+function glyph(x, y) { g.fillStyle = "#000"; g.fillRect(x * cw, y * ch, cw, ch); g.fillStyle = "#fff"; g.font = `bold ${Math.round(ch * .95)}px ui-monospace,Menlo,monospace`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(GL[Math.floor(Math.random() * GL.length)], (x + .5) * cw, (y + .55) * ch, cw * 1.1); }
+function plan() { // every block of a giant 2027, bottom row first
+  blocks = []; const tall = C.height > C.width, wide = tall ? 11 : 23, z = Math.max(1, Math.floor(cols * .8 / wide)), zy = Math.max(1, Math.round(z * cw / ch)), x0 = Math.floor((cols - wide * z) / 2), yb = Math.floor(rows * .74); // phones stack it 20 over 27
+  "2027".split("").forEach((d, i) => DIG[d].forEach((r, j) => [...r].forEach((v, k) => { if (v === "1") blocks.push({ x: x0 + ((tall ? i % 2 : i) * 6 + k) * z, y: yb - (7 - j + (tall && i < 2 ? 8 : 0)) * zy, w: z, h: zy, j: tall && i < 2 ? j - 8 : j, r: Math.random(), side: Math.random() < .5 ? -1 : 1 }); })));
+  blocks.sort((a, c) => c.j - a.j || a.r - c.r); blocks.forEach((q, i) => q.at = i / blocks.length * 8.5); blocks.floor = yb;
+}
+const SHOTS = [["build", 16], ["wide", 7], ["sq", 6], ["run", 6], ["dig", 6], ["jack", 5], ["boss", 6]], TOTAL = SHOTS.reduce((a, q) => a + q[1], 0);
+const CARD = { sq: ["AGENT 04 / STRENGTH", "Lifting the beam to see if it needs lifting."], run: ["AGENT 07 / LOGISTICS", "Distance covered: 0 ft. Confidence: 100%."], dig: ["AGENT 11 / DIRT", "Moved dirt. Asked 3 agents to review the dirt."], jack: ["AGENT 02 / DEMOLITION", "Fixing a crack by making it bigger."], boss: ["AGENT 01 / MANAGER", "Managing. Do not disturb the managing."], wide: ["SITE OVERVIEW", "11 agents. 1 shovel. Everybody wants the shovel."], build: ["ALL AGENTS / BUILD 2027", "Laying one block at a time. Nobody bump it."] };
+const LOG = ["agent-03 moved a cone 2 inches left", "agent-08 moved it back", "agent-05 opened a ticket about the cone", "spawning 4 agents to hold 1 ladder", "agent-09 is measuring twice, cutting never", "agent-02 asked agent-06 to ask agent-02", "union break approved by agent-10", "agent-07 found the missing kettlebell", "duck.exe has a valid permit", "agent-12 deleted gravity. restoring gravity", "agent-01 scheduled a meeting about meetings", "blueprint loaded upside down. looks better", "agent-04 did 3 sets of drywall", "agent-06 painted itself into a corner", "running tests: 1 passed, 41 fell over", "agent-11 says it works on its job site", "coffee level critical. rerouting power", "agent-05 closed the cone ticket: works as coned"];
+function buildShot(p, t) { // agents carry blocks in, then the duck walks by
+  s.fillStyle = "#000"; s.fillRect(0, 0, cols, rows); const fall = p > 12.4 ? p - 12.4 : 0, fl = blocks.floor;
+  s.fillStyle = "#7a7a7a"; s.fillRect(0, fl, cols, 1);
+  blocks.forEach((q, i) => { const a = p - q.at; if (a < 0) return; let x = q.x, y = q.y; if (a < 1.5) { const e = ease(a / 1.5); x = mix(q.side < 0 ? -8 : cols + 8, q.x, e); y = mix(fl - 6, q.y, ease((a - .5) / 1)); const ax = Math.round(x + q.w / 2), ay = Math.round(y + q.h); s.fillStyle = "#fff"; s.fillRect(ax - 1, ay, 3, 3); s.fillRect(ax - 1 + (Math.floor(t * 9 + i) % 2) * 2, ay + 3, 1, 2); s.fillRect(ax, ay + 3, 1, 1); }
+    if (fall) { const d = Math.max(0, fall - (cols - q.x) / cols * .9); y = Math.min(fl - q.h * (q.r < .4 ? 2 : 1), y + d * d * rows * 1.1); x -= Math.min(d, 1) * (q.r * 26 - 6); }
+    s.fillStyle = a < 1.6 ? "#fff" : (i % 5 ? "#b8b8b8" : "#d8d8d8"); s.fillRect(Math.round(x), Math.round(y), Math.max(1, q.w - (q.w > 3 ? 1 : 0)), q.h); });
+  if (p > 9.6) { const z = Math.max(1, Math.round(cols / 110)), x = Math.round(cols + 6 - (p - 9.6) * cols * .2), y = fl; [[0, 5, 7, 4], [6, 6, 2, 2], [-1, 9, 4, 5], [-3, 7, 2, 1], [-2, 11, 6, 2]].forEach((q, i) => { s.fillStyle = i > 2 ? "#fff" : "#ccc"; s.fillRect(x + q[0] * z, y - q[1] * z, q[2] * z, q[3] * z); }); }
+}
+function mxFrame(now, t) {
+  const e = (now - M.t0) / 1000; let p = Math.max(0, e - 1) % TOTAL, k = 0; while (p > SHOTS[k][1]) p -= SHOTS[k++][1]; const shot = SHOTS[k][0], dt = Math.min(.05, (now - (M.last || now)) / 1000); M.last = now;
+  s.imageSmoothingEnabled = true;
+  if (shot === "build") buildShot(p, t); else {
+    scene(t * 1.7, true); const asp = C.width / C.height; let vh, cx, cy;
+    if (shot === "wide") { vh = Math.min(H, W / asp); cx = W / 2; cy = H - vh / 2; } else { const at = { sq: [SX(), y2 - 9], run: [TX() + 4, y2 - 9], dig: [DX() - 8, y1 - 13], jack: [JX() + 3, y2 - 8], boss: [BX(), y2 - 9] }[shot]; const vw = (asp < 1 ? (shot === "dig" ? 56 : 40) : shot === "dig" ? 84 : 62) * (1 - p * .012); vh = Math.max(vw / asp, 26); cx = at[0]; cy = at[1]; }
+    const vw = vh * asp; s.fillStyle = "#000"; s.fillRect(0, 0, cols, rows); s.drawImage(B, cx - vw / 2, cy - vh / 2, vw, vh, 0, 0, cols, rows);
+  }
+  const im = s.getImageData(0, 0, cols, rows), d = im.data, base = 0, cut = clamp(p * 3, 0, 1), gain = shot === "build" ? 1.5 : 2;
+  drops.forEach((q) => { q.y += q.v * dt; if (q.y - q.n > rows) { q.y = -Math.random() * rows * .5; q.v = 9 + Math.random() * 24; } });
+  for (let x = 0; x < cols; x++) { const q = drops[x], hy = Math.floor(q.y); for (let y = 0; y < rows; y++) { const i = (y * cols + x) * 4; let v = (d[i] * .35 + d[i + 1] * .5 + d[i + 2] * .15) / 255; v = clamp((v - base) * gain, 0, 1) * cut; const a = hy - y; let r = a >= 0 && a < q.n ? (1 - a / q.n) * .42 : 0; if (a === 0) r = .9; const l = Math.max(v, r), h = Math.max(0, l - .62) * 2.2; d[i] = 20 * l + 200 * h; d[i + 1] = 28 + 215 * l; d[i + 2] = 14 + 70 * l + 140 * h; d[i + 3] = 255; } }
+  s.putImageData(im, 0, 0); for (let i = 0; i < cols * rows / 160; i++) glyph(Math.floor(Math.random() * cols), Math.floor(Math.random() * rows));
+  o.globalCompositeOperation = "source-over"; o.imageSmoothingEnabled = false; o.drawImage(S, 0, 0, cols, rows, 0, 0, cols * cw, rows * ch); o.globalCompositeOperation = "multiply"; o.drawImage(T, 0, 0);
+  if (e < 1.7) { G.save(); G.beginPath(); for (let x = 0; x < cols; x++) { const f = (e * 1.25 - (x * 7919 % 97) / 97 * .75) * C.height; if (f > 0) G.rect(x * cw, 0, cw, f); } G.clip(); G.drawImage(O, 0, 0); G.restore(); } else G.drawImage(O, 0, 0);
+  if (e > 1.2) hud(shot, p, now);
+}
+function hud(shot, p, now) {
+  const u = clamp(innerWidth / 60, 17, 24) * dpr, m = clamp(innerWidth * .04, 14, 56) * dpr, [a, z] = CARD[shot]; G.textAlign = "left"; G.textBaseline = "top"; G.font = `${u}px VT323,ui-monospace,monospace`;
+  const type = z.slice(0, Math.floor(p * 34)); let ls = [""]; type.split(" ").forEach((w) => { const n = ls.length - 1, q = ls[n] ? ls[n] + " " + w : w; if (G.measureText(q).width > C.width - m * 2 - u) ls.push(w); else ls[n] = q; });
+  const bw = Math.max(G.measureText(a).width, ...ls.map((q) => G.measureText(q).width)) + u; G.fillStyle = "rgba(0,8,3,.86)"; G.fillRect(m, m, bw, u * (ls.length + 1) + u * .7); G.fillStyle = "#41FF7A"; G.fillRect(m, m, 3 * dpr, u * (ls.length + 1) + u * .7); G.fillText(a, m + u * .5, m + u * .3); G.fillStyle = "#D8FFE4"; ls.forEach((q, i) => G.fillText(q, m + u * .5, m + u * (1.3 + i)));
+  if (now - lastLog > 1500) { lastLog = now; M.n = ((M.n ?? Math.floor(Math.random() * LOG.length)) + 1) % LOG.length; logs.push(LOG[M.n]); if (logs.length > 5) logs.shift(); }
+  const hh = u * 5 + u * .6, y = C.height - m - hh, lw = Math.min(C.width - m * 2, u * 22); G.fillStyle = "rgba(0,8,3,.86)"; G.fillRect(m, y, lw, hh); logs.forEach((q, i) => { G.fillStyle = i === logs.length - 1 ? "#D8FFE4" : "#35C763"; G.fillText("> " + q + (i === logs.length - 1 && Math.floor(now / 400) % 2 ? "_" : ""), m + u * .5, y + u * (.3 + i), lw - u); });
+}
+function start() { if (M.on || still.matches) return; M.on = true; M.t0 = performance.now(); M.last = 0; M.from = null; logs = []; lastLog = 0; drops.forEach((q) => { q.y = -Math.random() * rows * .6; }); document.body.classList.add("mx"); }
+function stop() { M.at = performance.now(); if (!M.on) return; M.on = false; document.body.classList.remove("mx"); }
+addEventListener("pointermove", (e) => { if (!M.on) { M.at = performance.now(); return; } if (performance.now() - M.t0 < 400) return; M.from ||= [e.clientX, e.clientY]; if (Math.hypot(e.clientX - M.from[0], e.clientY - M.from[1]) > 3) stop(); });
+["keydown", "wheel", "touchstart"].forEach((n) => addEventListener(n, stop, { passive: true }));
+document.addEventListener("visibilitychange", stop);
+addEventListener("pointerdown", (e) => { const was = M.on; stop(); if (was || e.target.closest("a")) return; cones.push([Math.round(e.clientX / px), Math.round(clamp(e.clientY / px, y1 + 2, F0 - 2))]); if (cones.length > 24) cones.shift(); coneSay = clock; }); // click anywhere, get a cone
+let clock = 0, prev = 0, drawn = 0;
+function frame(now) {
+  requestAnimationFrame(frame); if (now - drawn < 30) return; drawn = now; clock += Math.min(.1, (now - prev) / 1000); prev = now;
+  if (still.matches) clock = 11; else if (!M.on && now - M.at > WAIT) start();
+  if (!M.on || now - M.t0 < 1800) { scene(clock); G.imageSmoothingEnabled = false; G.drawImage(B, 0, 0, W, H, 0, 0, W * px * dpr, H * px * dpr); bubbles(); }
+  if (M.on) mxFrame(now, clock);
+}
+addEventListener("resize", size); size(); document.fonts && document.fonts.ready.then(size); requestAnimationFrame((n) => { prev = n; frame(n); });
+</script>
+</body>
+</html>
